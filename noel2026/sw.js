@@ -1,5 +1,5 @@
 /* Cache local pour les berges : après une première ouverture, l’enquête reste disponible hors réseau. */
-const CACHE = 'bobine-noel-2026-v1';
+const CACHE = 'cadeaux-disparus-2026-v1';
 
 const ASSETS = [
   './',
@@ -11,12 +11,13 @@ const ASSETS = [
   './fonts/fraunces-italic.woff2',
   './fonts/nunito.woff2',
   './fonts/special-elite.woff2',
-  './portraits/mina.jpg',
-  './portraits/maxime.jpg',
-  './portraits/jean.jpg',
-  './portraits/edouard.jpg',
-  './portraits/audrey.jpg',
-  './portraits/margaux.jpg',
+  './portraits/suspect-01.jpg',
+  './portraits/suspect-02.jpg',
+  './portraits/suspect-03.jpg',
+  './portraits/suspect-04.jpg',
+  './portraits/suspect-05.jpg',
+  './portraits/suspect-06.jpg',
+  './poste4-photo-mystere.jpg',
   './audio/appel-endroit.mp3',
   './audio/appel-envers.mp3'
 ];

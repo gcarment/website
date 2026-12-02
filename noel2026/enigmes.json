@@ -1,538 +1,1416 @@
 {
+  "meta": {
+    "schemaVersion": 2,
+    "generatedBy": "Grok Bot",
+    "generatedAt": "2026-12-02",
+    "source": "src-v2/scenario.py",
+    "verification": {
+      "16 éléments (6+5+5)": true,
+      "13 éliminations exactes": true,
+      "chaque innocent éliminé exactement 1 fois": true,
+      "répartition 2+2+3+2+2+2": true,
+      "5 suspects, 4 moyens, 4 cachettes éliminés": true,
+      "le trio coupable n’est jamais éliminé": true,
+      "preuves : 1 rapport par élément éliminé": true,
+      "Épreuve 1 : ordre des 6 cartes rouges unique": true,
+      "Épreuve 1 : code 852379": true,
+      "Épreuve 1 : phrase secrète = mot de passe du témoin": true,
+      "Épreuve 1 : 10 cartes (6 rouges + 4 noires) toutes distinctes": true,
+      "Épreuve 2 : 6 indices -> 6 portraits distincts": true,
+      "Épreuve 2 : code SIRENE": true,
+      "Épreuve 3 : 7 cases distinctes": true,
+      "Épreuve 3 : masque à 7 trous -> ROSEAUX (ordre de lecture)": true,
+      "Épreuve 3 : les 7 énigmes de coordonnées donnent bien (ligne, colonne)": true,
+      "Épreuve 3 : grille 6×6, lettres de 'ROSEAUX' aux bons endroits": true,
+      "Épreuve 3 : ordre d’affichage = permutation des 7 énigmes": true,
+      "Épreuve 4 : logigramme 5 trains = solution unique": true,
+      "Épreuve 4 : solution = solution voulue": true,
+      "Épreuve 4 : mot-clé décodeur SAPIN4": true,
+      "Épreuve 4 : aucun indice superflu (minimal)": true,
+      "Épreuve 4 : indices vrais pour la solution": true,
+      "Épreuve 5 : 5 bons ballons (3 verts + 2 blancs), 3 pièges rouges": true,
+      "Épreuve 5 : code 9254": true,
+      "Épreuve 5 : 5 chiffres distincts, séquence de 4 symboles": true,
+      "Épreuve 6 : logigramme 6×6×6 = solution unique (518 400 cas testés)": true,
+      "Épreuve 6 : solution trouvée = solution prévue": true,
+      "Épreuve 6 : initiales des sports (dossiers 1→6) = TRESOR": true,
+      "Épreuve 6 : 12 indices": true,
+      "Épreuve 6 : tous les indices sont vrais": true,
+      "Épreuve 6 : aucun indice superflu": true,
+      "Équipes : 5+6+6 = 17 joueurs distincts (+ MJ + complice = 19)": true,
+      "ZÉRO prénom dans suspects / indices / preuves / lettre": true,
+      "aucune mention de « bobine » volée": true
+    },
+    "allChecksPassed": true,
+    "previousTitleReplaced": "L’Affaire de la Bobine de Noël"
+  },
   "game": {
-    "id": "affaire-bobine-de-noel",
-    "title": "L’Affaire de la Bobine de Noël",
-    "subtitle": "Cluedo géant en famille",
+    "id": "affaire-cadeaux-disparus",
+    "title": "L’Affaire des Cadeaux Disparus",
+    "subtitle": "Cluedo géant de Noël",
     "date": "2026-12-25",
     "timezone": "Europe/Paris",
-    "startTime": "14:30",
-    "endTime": "17:00",
-    "durationMinutes": 150,
     "hq": {
       "address": "3 chemin de Gage, 69380 Chazay-d’Azergues",
       "mapsUrl": "https://maps.google.com/?q=3+chemin+de+Gage+69380+Chazay-d%27Azergues"
     },
     "participants": 19,
+    "players": 17,
     "childrenAges": "7-13",
     "childrenCount": 5,
-    "app": "carment.fr",
+    "app": "https://carment.fr/noel2026/",
     "whatsappHq": true,
-    "theftWindow": "10:00-10:30",
-    "codeNormalization": "uppercase, no accents, no spaces, no punctuation"
+    "codeNormalization": "majuscules, sans accents, sans espaces, sans ponctuation",
+    "qgAccessCodes": [
+      "CHAZAY",
+      "NOEL26"
+    ],
+    "qgAccessCodesNote": "CHAZAY (principal) / NOEL26 (alternatif) : débloquent solutions, 6 codes, script du témoin, indices WhatsApp",
+    "noFirstNamesRule": "Les 6 suspects sont désignés UNIQUEMENT par leurs surnoms (UI, textes, preuves, noms de fichiers publics). Les prénoms n’apparaissent que dans teams[] (feuilles capitaines, sélection de brigade) et sur le paquet d’Arthur.",
+    "noBobbinRule": "Aucune mention d’une bobine volée : ce sont les cadeaux de Noël qui ont disparu."
   },
-  "solution": {
-    "secretUntil": "16:30",
-    "suspectId": "mina",
-    "objectId": "billet-tgv",
-    "placeId": "ping-pong",
-    "suspect": "Florence dite « Mina » — La Comtesse du Carton",
-    "object": "le vieux billet de TGV composté",
-    "place": "sous la table de ping-pong"
+  "timeline": [
+    {
+      "time": "13h30",
+      "title": "Accueil",
+      "detail": "Café au salon. Chacun dépose ses cadeaux sous le sapin. Le Super 8 est installé dans le garage. Le complice est briefé (il reste discret)."
+    },
+    {
+      "time": "14h00",
+      "title": "Séance Super 8 au garage",
+      "detail": "Tu invites les 19 personnes au garage pour un vieux film de famille (10–15 min). Le complice quitte la séance et vide le sapin."
+    },
+    {
+      "time": "14h20",
+      "title": "Sapin vide",
+      "detail": "Retour au salon : plus aucun cadeau, sauf un paquet au nom d’Arthur. Il l’ouvre, lit la lettre, distribue les 3 enveloppes. Les brigades filent dans leur QG."
+    },
+    {
+      "time": "14h30",
+      "title": "Épreuve 1 — QG privé",
+      "detail": "La partie truquée du Père Noël (10–12 min, dans la chambre). Code 852379 dans l’app : départ décalé des 3 brigades."
+    },
+    {
+      "time": "14h50",
+      "title": "Épreuves 2, 3, 4 — Balad’Azergues",
+      "detail": "Chaque brigade a son ordre : B1 → 2-3-4, B2 → 3-4-2, B3 → 4-2-3. 12–15 min par poste, environ 1 h au total, marche comprise."
+    },
+    {
+      "time": "16h00",
+      "title": "Épreuves 5 et 6 — Jardin",
+      "detail": "Poste 6 : les 3 brigades en même temps (3 enveloppes). Poste 5 (arc) : une brigade à la fois ; la première arrivée y va."
+    },
+    {
+      "time": "16h40",
+      "title": "Accusation finale",
+      "detail": "Chaque brigade remet son accusation (suspect + moyen + cachette)."
+    },
+    {
+      "time": "16h50",
+      "title": "Le coffre de La Baronne",
+      "detail": "Révélation, course vers la voiture, ouverture du coffre : retrouvailles avec les cadeaux. Fin avant la nuit (coucher du soleil vers 16h55)."
+    }
+  ],
+  "story": {
+    "premise": "Pendant la séance Super 8 dans le garage, le sapin a été vidé. Un seul paquet est resté, au nom d’Arthur. Les brigades doivent démasquer QUI (6 suspects), avec QUEL MOYEN (5) et OÙ les cadeaux sont cachés (5).",
+    "launch": [
+      "Tous les invités déposent leurs cadeaux sous le sapin dans la maison.",
+      "Guillaume invite les 19 personnes dans le garage pour un vieux film Super 8 (10–15 min).",
+      "Pendant la projection, le complice vide le sapin (2–3 grands sacs), charge le coffre de la voiture de La Baronne, laisse sous le sapin vide un unique paquet au nom d’Arthur, puis file aux berges de l’Azergues.",
+      "Retour au salon : sapin vide sauf le paquet d’Arthur. Arthur l’ouvre, lit la lettre du voleur à voix haute et distribue 3 enveloppes nominatives (Mina, Romain, Marine) : les 3 brigades se forment et filent dans leur QG privé."
+    ],
+    "thiefLetter": {
+      "to": "Arthur",
+      "paragraphs": [
+        "Chers détectives en pantoufles,",
+        "Pendant que vous riiez devant vos vieux films Super 8, j’ai fait le ménage : le sapin est vide, la maison est propre, et tous vos cadeaux ont pris la poudre d’escampette. Ils sont au sec, bien rangés, et ils n’y sont plus — inutile de fouiller la maison.",
+        "Si vous voulez les revoir avant la nuit, il vous faudra démasquer trois choses : QUI m’a aidé à les prendre (6 suspects), avec QUELLE RUSE (5 moyens) et OÙ ils sont cachés (5 cachettes).",
+        "Voici les règles : trois brigades, trois enveloppes. Celui qui ouvre ce paquet les distribue tout de suite. Chaque brigade file dans son QG secret, sans un bruit, et ne le dit à personne. Six épreuves vous attendent, sur la Balad’Azergues puis au jardin. Chaque épreuve réussie innocentera un ou plusieurs suspects, une ou plusieurs ruses, et une ou plusieurs cachettes. Quand il n’en restera qu’un de chaque : accusez !",
+        "Et ne comptez pas sur moi pour vous aider : j’ai un alibi en béton.",
+        "Joyeux Noël (quand même),",
+        "Le Voleur de Noël"
+      ],
+      "postScriptumForArthur": "P.-S. Arthur : ce paquet porte ton nom parce que tu es désormais le Maître des Enveloppes. Lis cette lettre à voix haute, puis appelle les trois noms : chacun récupère son enveloppe. Et félicitations pour ton premier rôle de détective !"
+    },
+    "finalReveal": "BRAVO, BRIGADE ! Le voleur est La Baronne ! Pour faire accuser La Contrôleuse, elle avait collé un vieux billet de TGV composté sur un sac comme fausse étiquette de bagage. Son complice, le « témoin » des berges, a fait le reste pendant la séance de cinéma : tous les cadeaux sont dans le COFFRE DE SA VOITURE ! Tout le monde dehors, direction la voiture de La Baronne !",
+    "culpritExplanation": "Pour faire accuser La Contrôleuse, La Baronne a collé un vieux billet de TGV composté sur un sac comme fausse étiquette de bagage ; son complice a chargé tous les cadeaux dans le coffre de sa voiture."
   },
+  "teams": [
+    {
+      "n": 1,
+      "envelopeName": "Mina",
+      "captain": "Mina",
+      "members": [
+        "Mina",
+        "Alexandra",
+        "Jean",
+        "Margaux",
+        "Édouard"
+      ],
+      "size": 5,
+      "qg": "Chambre d’Amélie",
+      "outdoorOrder": [
+        2,
+        3,
+        4
+      ],
+      "then": [
+        5,
+        6
+      ],
+      "firstAccessMode": "Radar « Chaud-Froid »",
+      "fullRoute": [
+        1,
+        2,
+        3,
+        4,
+        "5/6 (ordre libre selon disponibilité)"
+      ]
+    },
+    {
+      "n": 2,
+      "envelopeName": "Romain",
+      "captain": "Romain",
+      "members": [
+        "Maxime",
+        "Romain",
+        "Juliette",
+        "Romane",
+        "Camille",
+        "Paul"
+      ],
+      "size": 6,
+      "qg": "Chambre de Paul",
+      "outdoorOrder": [
+        3,
+        4,
+        2
+      ],
+      "then": [
+        5,
+        6
+      ],
+      "firstAccessMode": "Coordonnées GPS à trous",
+      "fullRoute": [
+        1,
+        3,
+        4,
+        2,
+        "5/6 (ordre libre selon disponibilité)"
+      ]
+    },
+    {
+      "n": 3,
+      "envelopeName": "Marine",
+      "captain": "Marine",
+      "members": [
+        "Audrey",
+        "Marine",
+        "Matthieu",
+        "Amélie",
+        "Arthur",
+        "Thibault"
+      ],
+      "size": 6,
+      "qg": "Chambre parentale",
+      "outdoorOrder": [
+        4,
+        2,
+        3
+      ],
+      "then": [
+        5,
+        6
+      ],
+      "firstAccessMode": "Photo Mystère",
+      "fullRoute": [
+        1,
+        4,
+        2,
+        3,
+        "5/6 (ordre libre selon disponibilité)"
+      ]
+    }
+  ],
+  "teamsNote": "17 joueurs (5+6+6) + Guillaume (QG) + 1 complice = 19. Poste 6 : les 3 brigades en même temps ; poste 5 (arc) : une brigade à la fois, la première arrivée y va.",
   "elements": [
     {
-      "id": "mina",
+      "id": "baronne",
       "type": "suspect",
-      "name": "Florence dite « Mina » — La Comtesse du Carton",
-      "shortName": "Mina",
+      "name": "La Baronne",
+      "dossier": "01",
       "guilty": true,
-      "eliminatedBy": null
+      "eliminatedByPuzzle": null,
+      "portraitSource": "suspects/mina.jpg",
+      "publicPortraitName": "suspect-01.jpg",
+      "bio": "Grand-mère de la maison, fan inconditionnelle de la Corse, fraîchement installée en appartement. On la reconnaît à son trench, à ses cartons de déménagement… et à son sourire en coin.",
+      "alibi": "« Je cherchais dans quel carton de déménagement j’avais rangé ma valise pour l’été ! »"
     },
     {
-      "id": "maxime",
+      "id": "colonel-rh",
       "type": "suspect",
-      "name": "Maxime — L’Inspecteur RH",
-      "shortName": "Maxime",
+      "name": "Colonel RH",
+      "dossier": "02",
       "guilty": false,
-      "eliminatedBy": 3
+      "eliminatedByPuzzle": 3,
+      "portraitSource": "suspects/maxime.jpg",
+      "publicPortraitName": "suspect-02.jpg",
+      "bio": "45 ans, responsable RH, conscience sociale bien accrochée. Tampon à la main, dossiers sous le bras : il inspecte les heures supplémentaires comme d’autres inspectent une scène de crime.",
+      "alibi": "« Je négociais un accord de branche avec les lutins pour limiter les heures sup du réveillon ! »"
     },
     {
-      "id": "jean",
+      "id": "boris",
       "type": "suspect",
-      "name": "Jean — Le Glisseur de l’Azergues",
-      "shortName": "Jean",
+      "name": "Boris, roi d’la gliss",
+      "dossier": "03",
       "guilty": false,
-      "eliminatedBy": 1
+      "eliminatedByPuzzle": 1,
+      "portraitSource": "suspects/jean.jpg",
+      "publicPortraitName": "suspect-03.jpg",
+      "bio": "13 ans, champion de tie-break et partenaire de skimboard. Sourire de vainqueur, raquette d’époque et planche sous le bras : le roi d’la gliss officiel de l’Azergues.",
+      "alibi": "« Je vérifiais juste si les berges étaient assez lisses pour une session de skimboard après mon tie-break ! »"
     },
     {
-      "id": "edouard",
+      "id": "professeur",
       "type": "suspect",
-      "name": "Édouard — Le Cerveau Tranquille",
-      "shortName": "Édouard",
+      "name": "Le Professeur",
+      "dossier": "04",
       "guilty": false,
-      "eliminatedBy": 6
+      "eliminatedByPuzzle": 6,
+      "portraitSource": "suspects/edouard.jpg",
+      "publicPortraitName": "suspect-04.jpg",
+      "bio": "15 ans, observateur redoutable qui ne rate rien. Œil de lynx, carnet à portée de main : c’est le meilleur analyste de cette enquête — à condition qu’il daigne parler.",
+      "alibi": "« J’ai tout vu depuis le salon, mais je ne parlerai qu’en présence de mon avocat ! »"
     },
     {
-      "id": "audrey",
+      "id": "controleuse",
       "type": "suspect",
-      "name": "Audrey — Lady Skate & TGV",
-      "shortName": "Audrey",
+      "name": "La Contrôleuse",
+      "dossier": "05",
       "guilty": false,
-      "eliminatedBy": 4
+      "eliminatedByPuzzle": 4,
+      "portraitSource": "suspects/audrey.jpg",
+      "publicPortraitName": "suspect-05.jpg",
+      "bio": "Ex-skateuse devenue ultra-chic, la SNCF dans la peau. Lunettes sur la tête, skate sous le bras, et ce sourire de voyageuse qui a toujours douze minutes de retard réglementaire.",
+      "alibi": "« Impossible que ce soit moi, j’avais 12 minutes de retard réglementaire… et on ne fait pas de kickflip en tenue de fête ! »"
     },
     {
-      "id": "margaux",
+      "id": "libero",
       "type": "suspect",
-      "name": "Margaux — La Capitaine Sirène",
-      "shortName": "Margaux",
+      "name": "Commandant Libéro",
+      "dossier": "06",
       "guilty": false,
-      "eliminatedBy": 2
-    },
-    {
-      "id": "carton-corse",
-      "type": "object",
-      "name": "le carton de déménagement « Corse »",
-      "shortName": "carton Corse",
-      "guilty": false,
-      "eliminatedBy": 5
-    },
-    {
-      "id": "skimboard",
-      "type": "object",
-      "name": "la planche de skimboard",
-      "shortName": "skimboard",
-      "guilty": false,
-      "eliminatedBy": 3
+      "eliminatedByPuzzle": 2,
+      "portraitSource": "suspects/margaux.jpg",
+      "publicPortraitName": "suspect-06.jpg",
+      "bio": "13 ans, en seconde. Quatrième année chez les jeunes sapeurs-pompiers, et un smash de volley qui ferait taire n’importe quelle bûche un peu trop flamboyante.",
+      "alibi": "« J’étais en intervention préventive : j’ai smatché la bûche avant qu’elle ne prenne feu ! »"
     },
     {
       "id": "billet-tgv",
-      "type": "object",
-      "name": "le vieux billet de TGV composté",
-      "shortName": "billet TGV",
+      "type": "moyen",
+      "name": "Le vieux billet de TGV composté",
       "guilty": true,
-      "eliminatedBy": null
+      "eliminatedByPuzzle": null,
+      "description": "Collé sur un sac comme fausse étiquette de bagage."
+    },
+    {
+      "id": "carton-corse",
+      "type": "moyen",
+      "name": "Le grand carton « Corse »",
+      "guilty": false,
+      "eliminatedByPuzzle": 5,
+      "description": "Un énorme carton de déménagement pour tout emballer."
+    },
+    {
+      "id": "skimboard",
+      "type": "moyen",
+      "name": "La planche de skimboard",
+      "guilty": false,
+      "eliminatedByPuzzle": 3,
+      "description": "Détournée en traîneau pour glisser les paquets."
     },
     {
       "id": "casque-jsp",
-      "type": "object",
-      "name": "le casque de jeune sapeur-pompier",
-      "shortName": "casque JSP",
+      "type": "moyen",
+      "name": "Le casque de JSP",
       "guilty": false,
-      "eliminatedBy": 2
+      "eliminatedByPuzzle": 2,
+      "description": "Pour une fausse alerte « évacuation d’urgence »."
     },
     {
-      "id": "pilules-rh",
-      "type": "object",
-      "name": "la boîte de pilules « Anti-Stress de Noël » tamponnée RH",
-      "shortName": "pilules Anti-Stress",
+      "id": "pilules",
+      "type": "moyen",
+      "name": "La boîte de pilules Anti-Stress",
       "guilty": false,
-      "eliminatedBy": 6
+      "eliminatedByPuzzle": 6,
+      "description": "Pour endormir la vigilance de tout le monde."
+    },
+    {
+      "id": "coffre",
+      "type": "cachette",
+      "name": "Dans le coffre d’une voiture",
+      "guilty": true,
+      "eliminatedByPuzzle": null,
+      "description": "Au sec, à l’abri des regards."
+    },
+    {
+      "id": "garage",
+      "type": "cachette",
+      "name": "Dans le garage (derrière le projecteur)",
+      "guilty": false,
+      "eliminatedByPuzzle": 1,
+      "description": "Là où se tenait la séance de cinéma."
     },
     {
       "id": "passerelle",
-      "type": "place",
-      "name": "la Passerelle de l’Azergues",
-      "shortName": "Passerelle",
+      "type": "cachette",
+      "name": "Sous la passerelle de l’Azergues",
       "guilty": false,
-      "eliminatedBy": 4
+      "eliminatedByPuzzle": 4,
+      "description": "Au bord de l’eau, sous les planches."
     },
     {
-      "id": "berges-magat",
-      "type": "place",
-      "name": "les Berges du stade Jean-Magat",
-      "shortName": "Berges Jean-Magat",
+      "id": "berges",
+      "type": "cachette",
+      "name": "Sur les berges de l’Azergues",
       "guilty": false,
-      "eliminatedBy": 3
-    },
-    {
-      "id": "projecteur-super8",
-      "type": "place",
-      "name": "derrière le projecteur Super 8 au salon",
-      "shortName": "derrière le projecteur",
-      "guilty": false,
-      "eliminatedBy": 1
+      "eliminatedByPuzzle": 3,
+      "description": "Parmi les roseaux et les canards."
     },
     {
       "id": "ping-pong",
-      "type": "place",
-      "name": "sous la table de ping-pong",
-      "shortName": "sous la table de ping-pong",
-      "guilty": true,
-      "eliminatedBy": null
-    },
-    {
-      "id": "pas-de-tir",
-      "type": "place",
-      "name": "le pas de tir à l’arc au fond du jardin",
-      "shortName": "pas de tir à l’arc",
+      "type": "cachette",
+      "name": "Sous la table de ping-pong",
       "guilty": false,
-      "eliminatedBy": 5
+      "eliminatedByPuzzle": 5,
+      "description": "Sous la bâche, au fond du jardin."
     }
   ],
+  "solution": {
+    "suspect": "baronne",
+    "moyen": "billet-tgv",
+    "cachette": "coffre",
+    "suspectName": "La Baronne",
+    "moyenName": "Le vieux billet de TGV composté",
+    "cachetteName": "Dans le coffre d’une voiture",
+    "secretUntil": "16h40",
+    "cachetteNote": "Libellé volontairement générique « Dans le coffre d’une voiture » pour ne pas spoiler La Baronne ; à la révélation, tout le monde ouvre le coffre de SA voiture."
+  },
+  "eliminationMatrix": {
+    "total": 13,
+    "perPuzzle": [
+      {
+        "puzzle": 1,
+        "count": 2,
+        "suspects": [
+          "boris"
+        ],
+        "moyens": [],
+        "cachettes": [
+          "garage"
+        ]
+      },
+      {
+        "puzzle": 2,
+        "count": 2,
+        "suspects": [
+          "libero"
+        ],
+        "moyens": [
+          "casque-jsp"
+        ],
+        "cachettes": []
+      },
+      {
+        "puzzle": 3,
+        "count": 3,
+        "suspects": [
+          "colonel-rh"
+        ],
+        "moyens": [
+          "skimboard"
+        ],
+        "cachettes": [
+          "berges"
+        ]
+      },
+      {
+        "puzzle": 4,
+        "count": 2,
+        "suspects": [
+          "controleuse"
+        ],
+        "moyens": [],
+        "cachettes": [
+          "passerelle"
+        ]
+      },
+      {
+        "puzzle": 5,
+        "count": 2,
+        "suspects": [],
+        "moyens": [
+          "carton-corse"
+        ],
+        "cachettes": [
+          "ping-pong"
+        ]
+      },
+      {
+        "puzzle": 6,
+        "count": 2,
+        "suspects": [
+          "professeur"
+        ],
+        "moyens": [
+          "pilules"
+        ],
+        "cachettes": []
+      }
+    ],
+    "formula": "2+2+3+2+2+2=13"
+  },
+  "gpsModes": {
+    "provisionalTag": "[GPS provisoire à remplacer après reco]",
+    "fallbackButton": "Ouvrir sur Maps",
+    "puzzle2": {
+      "mode": "radar-chaud-froid",
+      "description": "Distance en mètres jusqu’au poste, sans carte. 340 m → 120 m → 15 m « BRÛLANT ! ». Poste débloqué à ≤ 25 m.",
+      "unlockRadiusMeters": 25,
+      "lat": 45.8756,
+      "lon": 4.7071,
+      "label": "Passerelle Balad’Azergues (côté Chazay)",
+      "provisional": true,
+      "tag": "[GPS provisoire à remplacer après reco]"
+    },
+    "puzzle3": {
+      "mode": "gps-a-trous",
+      "description": "Coordonnées incomplètes à compléter avec 2 mini-énigmes ; la carte reste verrouillée tant que les chiffres ne sont pas bons.",
+      "pattern": "45.87A2, 4.71B8",
+      "digits": {
+        "A": 4,
+        "B": 3
+      },
+      "resolved": "45.8742, 4.7138",
+      "lat": 45.8742,
+      "lon": 4.7138,
+      "label": "Berges de l’Azergues, banc du témoin",
+      "provisional": true,
+      "tag": "[GPS provisoire à remplacer après reco]"
+    },
+    "puzzle4": {
+      "mode": "photo-mystere",
+      "description": "Photo très zoomée d’un détail du lieu + distance en mètres : reconnaître l’endroit exact.",
+      "unlockRadiusMeters": 25,
+      "placeholderPhoto": "assets/poste4-photo-mystere-placeholder.jpg",
+      "lat": 45.8771,
+      "lon": 4.7125,
+      "label": "Sentier Balad’Azergues, poteau de la fiche",
+      "provisional": true,
+      "tag": "[GPS provisoire à remplacer après reco]"
+    },
+    "puzzle1": {
+      "mode": "qg-envelope",
+      "description": "Le QG est indiqué dans l’enveloppe du capitaine."
+    },
+    "returnToBase": {
+      "mode": "return-to-base",
+      "puzzle5": "Retour à la base ! Direction le jardin de la maison, là où Robin des Bois vise juste : les ballons-preuves vous attendent.",
+      "puzzle6": "Dernière piste avant l’accusation : rendez-vous près de la table de ping-pong, sur la terrasse."
+    }
+  },
   "puzzles": [
     {
       "id": 1,
-      "slug": "dossier-de-cartes",
-      "title": "Le Dossier de cartes",
-      "polarTitle": "La partie truquée du Père Noël",
+      "slug": "qg-partie-truquee",
+      "title": "La partie truquée du Père Noël",
       "act": 1,
-      "location": {
-        "label": "Salon du 3 chemin de Gage, à côté du projecteur Super 8",
-        "area": "maison",
-        "placeName": "salon"
-      },
-      "durationMinutes": {
-        "min": 12,
-        "max": 15
-      },
-      "orderFlexible": false,
-      "code": "1238",
+      "location": "QG privé de chaque brigade (Chambre d’Amélie / Chambre de Paul / Chambre parentale)",
+      "durationMinutes": "10–12",
+      "accessMode": "qg-envelope",
+      "code": "852379",
       "codeAccepted": [
-        "1238"
+        "852379"
       ],
-      "passwordUnlocked": "Les carpes ont vu le Père Noël.",
-      "eliminates": [
+      "eliminates": {
+        "suspects": [
+          "boris"
+        ],
+        "moyens": [],
+        "cachettes": [
+          "garage"
+        ]
+      },
+      "proofs": [
         {
-          "id": "jean",
-          "type": "suspect"
-        },
-        {
-          "id": "projecteur-super8",
-          "type": "place"
-        }
-      ],
-      "material": [
-        "Jeu de cartes déjà sur place",
-        "8 cartes face visible : as de cœur, 2 de carreau, 3 de cœur, 8 de carreau, 9 de pique, 6 de trèfle, roi de pique, 5 de trèfle",
-        "4 stickers-leurres au dos des cartes noires",
-        "Étiquette-règle scotchée sur la boîte de la bobine Super 8",
-        "Consigne imprimée",
-        "Fausse feuille de score « Jean, court n°2, 9h15–10h20, 6-4 7-5 » (accessoire, pas un vrai club)"
-      ],
-      "prompt": "DOSSIER N°1 — LA PARTIE TRUQUÉE DU PÈRE NOËL\n\nCe matin, une partie de cartes a été abandonnée près du projecteur Super 8.\nUne étiquette collée sur la boîte de la bobine précise la règle du Père Noël :\n\n1. Les cartes ROUGES (cœur et carreau) disent toujours la vérité.\n2. Les cartes NOIRES (pique et trèfle) mentent toujours : ignorez-les, y compris ce qui est écrit dans leur dos.\n3. Prenez les cartes rouges et classez-les de la plus petite à la plus grande. (As = 1, valet = 11, dame = 12, roi = 13.)\n4. Le code du dossier est le nombre formé par ces valeurs, collées les unes aux autres, sans espace.\n\nSaisissez ce code dans l’enquête sur carment.fr pour ouvrir la première pièce à conviction.",
-      "mechanic": "Parmi 8 cartes, seules les 4 rouges disent vrai. Leurs valeurs croissantes 1, 2, 3 et 8 forment le code 1238. Les cartes noires et leurs stickers sont des leurres.",
-      "solution": "1238",
-      "roles": "Les plus jeunes écartent les cartes noires et alignent les rouges. Un adulte confirme qu’as = 1. Un jeune dicte le code, un membre saisit sur carment.fr, toute la brigade raya la grille.",
-      "clues": [
-        {
-          "elementId": "projecteur-super8",
-          "type": "place",
-          "text": "Inspection du salon, 14h32. On a déplacé le projecteur Super 8 d’un demi-centimètre (très professionnel). Derrière : un nuage de poussière, une peluche oubliée et un ticket de cinéma de 1987. Pas l’ombre d’une Bobine. La cachette n’est PAS derrière le projecteur Super 8 au salon."
-        },
-        {
-          "elementId": "jean",
           "type": "suspect",
-          "text": "Pièce jointe au dossier : une feuille de score tamponnée, au nom de Jean, court n°2, créneau 9h15–10h20, victoire 6-4 7-5 après tie-break. Le Glisseur de l’Azergues était encore en train de lifter quand la Bobine a disparu. Jean est innocent. (Et le tie-break, pour information, était super.)"
+          "targetId": "boris",
+          "title": "Rapport n°1 · Alibi vérifié",
+          "text": "Pendant que le voleur préparait ses sacs, Boris, roi d’la gliss, disputait un tie-break à rallonge devant une dizaine de spectateurs : 7-6 au troisième set. Un roi de la gliss ne glisse pas à deux endroits à la fois. Boris est INNOCENT."
+        },
+        {
+          "type": "cachette",
+          "targetId": "garage",
+          "title": "Rapport n°1 · Constat de terrain",
+          "text": "Derrière le projecteur du garage, nos experts ont trouvé une chaussette orpheline, trois toiles d’araignée et un vieux ticket de cinéma de 1987. Zéro cadeau. Et 19 paires d’yeux ont fixé ce coin pendant toute la séance. Les cadeaux ne sont PAS dans le garage."
         }
       ],
-      "hintAfterMinutes": 8,
-      "whatsappHint": "Ne gardez que les cartes rouges (cœur et carreau). Classez-les de la plus petite à la plus grande : l’as compte pour 1. Le code est leurs quatre valeurs collées l’une après l’autre.",
-      "fieldNotes": "Autonome à 100 %. L’étiquette sur la boîte de bobine suffit ; relier la règle à la voix-off du Super 8 est optionnel."
+      "prompt": "Votre QG secret contient 10 cartes cachées. Les cartes rouges disent vrai, les noires mentent. Rangez les 6 cartes rouges avec les 3 indices de la fiche : le code à 6 chiffres est formé par leurs valeurs. Les mots au dos des cartes rouges, dans cet ordre, forment le mot de passe du témoin.",
+      "material": [
+        "3 fiches QG (Épreuve 1)",
+        "3 jeux de 10 cartes (6 rouges + 4 noires) imprimés recto-verso ou vrais jeux de cartes + post-it",
+        "cachés dans chaque QG : sous un oreiller, dans un livre, derrière un cadre, sous une chaise…"
+      ],
+      "mechanic": {
+        "hiddenCards": 10,
+        "redCards": [
+          {
+            "card": "2♥",
+            "backWord": "ont"
+          },
+          {
+            "card": "5♥",
+            "backWord": "carpes"
+          },
+          {
+            "card": "8♥",
+            "backWord": "Les"
+          },
+          {
+            "card": "3♦",
+            "backWord": "vu"
+          },
+          {
+            "card": "7♦",
+            "backWord": "le Père"
+          },
+          {
+            "card": "9♦",
+            "backWord": "Noël"
+          }
+        ],
+        "blackCards": [
+          {
+            "card": "4♠",
+            "backWord": "Les rennes"
+          },
+          {
+            "card": "6♣",
+            "backWord": "mangent"
+          },
+          {
+            "card": "7♠",
+            "backWord": "des sapins"
+          },
+          {
+            "card": "9♣",
+            "backWord": "en pyjama"
+          }
+        ],
+        "rules": [
+          "Les cartes rouges (cœur ♥ et carreau ♦) disent toujours la vérité. Les cartes noires (pique ♠ et trèfle ♣) mentent : on les écarte, avec ce qu’il y a écrit derrière.",
+          "Les Cœurs passent toujours avant les Carreaux.",
+          "Chez les Cœurs, on range du plus grand au plus petit.",
+          "Chez les Carreaux, le 7 est coincé entre les deux autres et le 9 ferme la marche."
+        ],
+        "solutionOrder": [
+          "8♥",
+          "5♥",
+          "2♥",
+          "3♦",
+          "7♦",
+          "9♦"
+        ],
+        "backPhrase": "Les carpes ont vu le Père Noël.",
+        "uniqueSolutionProven": true
+      },
+      "unlocks": {
+        "witnessPassword": "Les carpes ont vu le Père Noël",
+        "nextOutdoorLocation": "selon la brigade (voir teams[].route)"
+      },
+      "whatsappHint": "Les cartes rouges disent vrai, les noires mentent. 3 indices de rangement sur la fiche : Cœurs avant Carreaux, grands avant petits chez les Cœurs, le 7 au milieu des Carreaux et le 9 à la fin. Lisez le code de gauche à droite.",
+      "hintAfterMinutes": 6,
+      "fieldNotes": "Cacher les 10 cartes dans chaque chambre avant 13h30. Si recto-verso impossible : vrai jeu de cartes + post-it avec le mot au dos. Les phrases des cartes noires sont des pièges."
     },
     {
       "id": 2,
-      "slug": "camera-de-surveillance",
-      "title": "La Caméra de surveillance",
-      "polarTitle": "Le fantôme de la passerelle",
+      "slug": "fantome-passerelle",
+      "title": "Le fantôme de la passerelle",
       "act": 2,
-      "location": {
-        "label": "Passerelle de l’Azergues, Balad’Azergues (boucle côté Chazay)",
-        "area": "balad-azergues",
-        "placeName": "passerelle"
-      },
-      "durationMinutes": {
-        "min": 10,
-        "max": 12
-      },
-      "orderFlexible": true,
+      "location": "Passerelle de l’Azergues, Balad’Azergues (côté Chazay)",
+      "durationMinutes": "12–15",
+      "accessMode": "gps-radar",
       "code": "SIRENE",
       "codeAccepted": [
         "SIRENE",
-        "SIRÈNE",
-        "LA SIRENE",
-        "LA SIRÈNE",
-        "CAPITAINE SIRENE",
-        "CAPITAINE SIRÈNE"
+        "LASIRENE"
       ],
-      "eliminates": [
+      "eliminates": {
+        "suspects": [
+          "libero"
+        ],
+        "moyens": [
+          "casque-jsp"
+        ],
+        "cachettes": []
+      },
+      "proofs": [
         {
-          "id": "margaux",
-          "type": "suspect"
-        },
-        {
-          "id": "casque-jsp",
-          "type": "object"
-        }
-      ],
-      "material": [
-        "QR code plastifié à la rambarde ou sur piquet amovible",
-        "Photo façon vidéosurveillance CAM-02, horodatage 25/12 10:17, de Margaux avec casque (prise au jardin en 2 min, ou portrait Capitaine Sirène pixellisé)",
-        "WhatsApp QG pour la photo « scène d’enquête »",
-        "1 éclaireur à vélo par brigade",
-        "Consigne sur la page du QR + copie papier de secours"
-      ],
-      "prompt": "DOSSIER N°2 — LE FANTÔME DE LA PASSERELLE\n\nUne caméra un peu farfelue a filmé la passerelle ce matin à 10h17, pile dans la fenêtre du vol. L’image est floue, tremblée, très « vieux polar ». Pourtant, quelqu’un s’y trouve, et il (ou elle) porte un objet très reconnaissable.\n\nMission de la brigade :\n\n1. Identifiez le suspect visible sur la capture.\n2. Saisissez son SURNOM DE POLAR dans l’enquête sur carment.fr (un seul mot, celui qui fait penser à un cri de bateau).\n3. Recréez la « scène d’enquête » : photo de toute la brigade sur la passerelle, air très sérieux, et envoyez-la au QG sur WhatsApp.\n\nLa pièce à conviction ne s’ouvre qu’après le bon surnom.\nLa photo de brigade, elle, vaut un diplôme de style.",
-      "mechanic": "Identifier Margaux (casque de jeune sapeur-pompier) sur la capture floue datée 10h17, puis saisir son surnom de polar SIRENE. La photo de brigade sur WhatsApp est un défi de style, pas un verrou du code.",
-      "solution": "SIRENE",
-      "roles": "L’éclaireur à vélo flashe le QR. Les 7–13 ans ont le premier regard sur l’image floue. Un adulte zoome sans imposer le nom. Un jeune pose pour la reconstitution, un adulte envoie la photo au QG.",
-      "clues": [
-        {
-          "elementId": "margaux",
           "type": "suspect",
-          "text": "Rapport de la caméra CAM-02, passerelle, 10h17 précises. La Capitaine Sirène est nettement identifiable, casque vissé, en train d’inspecter la rambarde. Margaux assurait la sécurité du pont pendant toute la fenêtre du vol. Elle est hors de cause — et les rambardes étaient aux normes, merci à elle."
+          "targetId": "libero",
+          "title": "Rapport n°2 · Caméra de la passerelle",
+          "text": "La caméra de surveillance de la passerelle est formelle : à midi pile, Commandant Libéro, casque vissé sur la tête, effectuait sa ronde préventive sur le pont, loin de la maison. Elle est hors de cause (et les rambardes étaient aux normes, merci à elle)."
         },
         {
-          "elementId": "casque-jsp",
-          "type": "object",
-          "text": "Le même cliché montre le casque de jeune sapeur-pompier bien en place sur la tête de la patrouille. Cet objet était donc sur la passerelle à 10h17, pas dans les mains du voleur. Le casque est innocent. (Il a l’air très bien entretenu.)"
+          "type": "moyen",
+          "targetId": "casque-jsp",
+          "title": "Rapport n°2 · Même cliché",
+          "text": "Le même cliché montre le casque de JSP bien en place sur la tête de la patrouille, sous scellés d’uniforme depuis le matin. Impossible de s’en servir pour une fausse alerte : le casque est INNOCENT."
         }
       ],
+      "prompt": "6 indices d’observation décrivent chacun un portrait de votre dossier suspects. Trouvez chaque portrait, notez son numéro de dossier et la lettre correspondante du tableau de décodage ; lisez les 6 lettres dans l’ordre des indices 1 → 6. Défi photo : imitez les poses des suspects et envoyez la photo au WhatsApp du QG.",
+      "material": [
+        "1 fiche A4 plastifiée fixée à la passerelle",
+        "les 6 cartes suspects de chaque brigade (déjà dans l’enveloppe)"
+      ],
+      "mechanic": {
+        "decoder": {
+          "01": "E",
+          "02": "R",
+          "03": "N",
+          "04": "E",
+          "05": "S",
+          "06": "I"
+        },
+        "clues": [
+          {
+            "n": 1,
+            "text": "Mes lunettes de soleil sont perchées sur ma tête, pas sur mon nez. Je brandis une carte vierge, et sous mon bras on aperçoit la roue d’un skateboard.",
+            "dossier": "05",
+            "letter": "S"
+          },
+          {
+            "n": 2,
+            "text": "Je serre un ballon blanc cousu de panneaux d’une main, et un casque argenté de l’autre.",
+            "dossier": "06",
+            "letter": "I"
+          },
+          {
+            "n": 3,
+            "text": "Mon tampon a un dessous rouge, et ma marinière est rayée.",
+            "dossier": "02",
+            "letter": "R"
+          },
+          {
+            "n": 4,
+            "text": "Une minuscule broche est épinglée sur mon revers, et je tiens contre moi une grande boîte en carton ouverte.",
+            "dossier": "01",
+            "letter": "E"
+          },
+          {
+            "n": 5,
+            "text": "Un grand C rouge est cousu sur ma veste, et je tiens une raquette en bois d’un autre temps.",
+            "dossier": "03",
+            "letter": "N"
+          },
+          {
+            "n": 6,
+            "text": "Une loupe dans une main, un combiné de téléphone à cadran dans l’autre.",
+            "dossier": "04",
+            "letter": "E"
+          }
+        ],
+        "selfieChallenge": "Chaque membre imite la pose d’un des 6 suspects ; photo envoyée au WhatsApp du QG (diplôme de la plus drôle)."
+      },
+      "whatsappHint": "Chaque indice décrit UN seul portrait : cherchez l’objet précis. Notez son numéro de dossier, puis sa lettre dans le tableau. Lisez les lettres dans l’ordre des indices 1 → 6.",
       "hintAfterMinutes": 8,
-      "whatsappHint": "Regarde bien le haut de la tête, et pense à celle qui smatche les incendies avant la bûche. Son surnom de polar, c’est un seul mot, comme le cri d’un bateau.",
-      "fieldNotes": "Emplacement du QR à choisir en 2 min lors de la reco J-7, sans dépendre d’un panneau de voirie. La photo peut être tournée au jardin."
+      "fieldNotes": "Aucun objet à préparer. Attention : plusieurs portraits ont un trench ; l’observation porte sur les petits détails (broche, tampon à dessous rouge, grand C rouge, loupe, lunettes sur la tête, ballon et casque)."
     },
     {
       "id": 3,
-      "slug": "temoin-cle",
-      "title": "L’Interrogatoire du Témoin clé",
-      "polarTitle": "Le promeneur paranoïaque",
+      "slug": "promeneur-paranoiaque",
+      "title": "Le promeneur paranoïaque",
       "act": 2,
-      "location": {
-        "label": "Berges près du stade Jean-Magat, le long de la Balad’Azergues",
-        "area": "balad-azergues",
-        "placeName": "berges"
-      },
-      "durationMinutes": {
-        "min": 12,
-        "max": 15
-      },
-      "orderFlexible": true,
+      "location": "Berges de l’Azergues, près du banc (complice « Témoin clé »)",
+      "durationMinutes": "12–15",
+      "accessMode": "gps-holes",
       "code": "ROSEAUX",
       "codeAccepted": [
         "ROSEAUX"
       ],
-      "passwordRequired": "Les carpes ont vu le Père Noël.",
-      "passwordSourcePuzzleId": 1,
-      "eliminates": [
-        {
-          "id": "maxime",
-          "type": "suspect"
-        },
-        {
-          "id": "skimboard",
-          "type": "object"
-        },
-        {
-          "id": "berges-magat",
-          "type": "place"
-        }
-      ],
-      "material": [
-        "Complice « Témoin clé » briefé, manteau ou jumelles",
-        "1 enveloppe étanche par brigade, mention « DÉPOSITION — secret canard », contenant la déposition et le mot ROSEAUX",
-        "Mot de passe déjà obtenu à l’énigme 1 (indépendant de l’énigme 2)",
-        "Optionnel : vraie planche de skimboard de Jean/Malo déposée dans les roseaux le matin ; sinon photo de la planche « trouvée à 9h10 »"
-      ],
-      "prompt": "DOSSIER N°3 — LE PROMENEUR PARANOÏAQUE\n\nUn témoin un peu spécial se terre sur les berges, près du stade Jean-Magat. Il a VU des choses ce matin. Il a aussi très peur des canards, des enquêteurs trop bruyants, et des questions mal préparées.\n\nPour l’interroger :\n\n1. Approchez calmement (les plus jeunes peuvent mener la discussion).\n2. Murmurez-lui le mot de passe du jour, celui débloqué dans le Dossier n°1. (Indice : cela parle de poissons de rivière et d’un visiteur de décembre.)\n3. Écoutez sa déposition jusqu’au bout — même les digressions sur les canards.\n4. Il vous remettra une enveloppe. Le mot écrit à l’intérieur est le code à saisir sur carment.fr.\n\nSans le mot de passe, il ne dira que : « Les carpes n’ont rien vu. »",
-      "mechanic": "Le mot de passe « Les carpes ont vu le Père Noël. » (énigme 1) débloque le monologue du complice. L’enveloppe remise contient le code ROSEAUX. Le témoin innocente Maxime, la planche de skimboard et les berges du stade Jean-Magat.",
-      "solution": "ROSEAUX",
-      "accompliceScript": {
-        "beforePassword": "Les carpes n’ont rien vu. Circulez. Surtout vous, avec vos grands pas.",
-        "afterPassword": "Enfin de vrais enquêteurs. Approchez, mais pas trop : les canards prennent des notes. Voilà ma déposition, et je ne la ferai qu’une fois. Un : vers 9h10, j’ai trouvé une planche de skimboard coincée dans les roseaux. Je m’y suis même assis. Elle n’a pas bougé de la matinée. Ce n’est pas l’objet du crime. Deux : j’ai ratissé les berges du stade Jean-Magat, de brin en brin. J’y ai vu des canards, une balle de tennis perdue et cette planche. Pas de Bobine. La cachette n’est pas ici, je suis formel. Trois : vers 10h05, un monsieur très concentré — l’Inspecteur RH, Maxime en civil — tenait une visio interminable sur le banc. Il négociait je ne sais quel accord de branche avec des lutins. Il n’a pas quitté mon champ de vision. Maxime est innocent, et sa réunion durait trop longtemps, entre nous. C’est tout. Prenez l’enveloppe. Le mot des berges est dedans. Maintenant filez, avant que les canards ne portent plainte. Joyeux Noël."
+      "eliminates": {
+        "suspects": [
+          "colonel-rh"
+        ],
+        "moyens": [
+          "skimboard"
+        ],
+        "cachettes": [
+          "berges"
+        ]
       },
-      "roles": "Un jeune est « négociateur officiel » et dit le mot de passe, un adulte juste derrière. Les autres observent les berges. Un enfant ouvre l’enveloppe et lit ROSEAUX. Le témoin rejoue la scène pour chaque brigade (3 à 4 minutes, une enveloppe chacune).",
-      "clues": [
+      "proofs": [
         {
-          "elementId": "maxime",
           "type": "suspect",
-          "text": "Déposition du Témoin clé, 10h05. L’Inspecteur RH tenait une visio-fleuve sur le banc des berges, en pleine négociation avec les lutins pour limiter les heures sup du réveillon. Il n’a pas quitté le champ de vision du témoin pendant toute la fenêtre du vol. Maxime est innocent. (Les lutins n’ont toujours pas signé, paraît-il.)"
+          "targetId": "colonel-rh",
+          "title": "Rapport n°3 · Déposition du témoin",
+          "text": "À midi pile, Colonel RH tenait une visio-fleuve sur le banc des berges, en pleine négociation avec les lutins pour limiter les heures sup du réveillon. Le témoin ne l’a pas quitté des yeux. Colonel RH est INNOCENT (les lutins n’ont toujours pas signé, paraît-il)."
         },
         {
-          "elementId": "skimboard",
-          "type": "object",
-          "text": "La planche de skimboard était coincée dans les roseaux dès 9h10. Le témoin s’y est assis, ce qui n’est pas très glisse, mais très utile pour l’enquête. Elle n’a pas bougé. Ce n’est pas l’objet du crime."
+          "type": "moyen",
+          "targetId": "skimboard",
+          "title": "Rapport n°3 · Déposition du témoin",
+          "text": "La planche de skimboard était coincée dans les roseaux dès 9h10. Le témoin s’y est même assis, ce qui n’est pas très glisse mais très utile pour l’enquête : elle n’a jamais servi de traîneau. La planche est INNOCENTE."
         },
         {
-          "elementId": "berges-magat",
-          "type": "place",
-          "text": "Ratissage complet des berges du stade Jean-Magat : canards, une balle de tennis perdue, la planche, zéro Bobine. La cachette n’est PAS sur les berges du stade Jean-Magat."
+          "type": "cachette",
+          "targetId": "berges",
+          "title": "Rapport n°3 · Ratissage des berges",
+          "text": "Le témoin a ratissé les berges brin par brin : des canards, une balle de tennis perdue et une planche. Zéro cadeau. Les cadeaux ne sont PAS sur les berges de l’Azergues."
         }
       ],
+      "prompt": "Donnez le mot de passe au témoin. Il vous remet une enveloppe : une grille de lettres 6×6, un masque vierge 6×6 identique, 7 énigmes de coordonnées et des ciseaux. Chaque énigme désigne une case (ligne 1–6, colonne A–F). Découpez les 7 cases dans le masque, posez-le sur la grille : les 7 lettres visibles, dans l’ordre de lecture, forment le code.",
+      "material": [
+        "3 enveloppes (grille de lettres + masque + 7 énigmes + ciseaux)",
+        "complice briefé avec bonnet + thermos",
+        "fiche détachable du complice (Dossier MJ page 5)"
+      ],
+      "mechanic": {
+        "password": "Les carpes ont vu le Père Noël",
+        "grid": [
+          "LESRAN",
+          "RONMFO",
+          "GDLOES",
+          "EEAIAL",
+          "EEULGN",
+          "PFRIIX"
+        ],
+        "columns": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "targets": [
+          {
+            "letter": "R",
+            "row": 1,
+            "column": "D",
+            "columnIndex": 4,
+            "riddleRow": "le nombre de nez rouges de Rudolph",
+            "riddleColumn": "la lettre de l’alphabet de rang : le nombre de pattes d’un renne"
+          },
+          {
+            "letter": "O",
+            "row": 2,
+            "column": "B",
+            "columnIndex": 2,
+            "riddleRow": "le nombre de mitaines dans une paire",
+            "riddleColumn": "la lettre de rang : le nombre de Rois mages moins 1"
+          },
+          {
+            "letter": "S",
+            "row": 3,
+            "column": "F",
+            "columnIndex": 6,
+            "riddleRow": "le nombre de Rois mages",
+            "riddleColumn": "la lettre de rang : le nombre de branches d’un flocon de neige"
+          },
+          {
+            "letter": "E",
+            "row": 4,
+            "column": "A",
+            "columnIndex": 1,
+            "riddleRow": "le nombre de pattes d’un renne",
+            "riddleColumn": "la toute première lettre de l’alphabet"
+          },
+          {
+            "letter": "A",
+            "row": 4,
+            "column": "E",
+            "columnIndex": 5,
+            "riddleRow": "décembre est le 12ᵉ mois : divisez 12 par 3",
+            "riddleColumn": "la lettre de rang : le nombre de branches d’une étoile classique"
+          },
+          {
+            "letter": "U",
+            "row": 5,
+            "column": "C",
+            "columnIndex": 3,
+            "riddleRow": "le nombre de branches d’une étoile classique",
+            "riddleColumn": "la lettre de rang : le nombre de Rois mages"
+          },
+          {
+            "letter": "X",
+            "row": 6,
+            "column": "F",
+            "columnIndex": 6,
+            "riddleRow": "le 24 décembre : additionnez les chiffres du jour (2 + 4)",
+            "riddleColumn": "la lettre de rang : le nombre de branches d’un flocon de neige"
+          }
+        ],
+        "riddleDisplayOrder": [
+          "A",
+          "O",
+          "X",
+          "R",
+          "E",
+          "U",
+          "S"
+        ],
+        "readingOrder": "gauche→droite, ligne après ligne",
+        "maskProvenByScript": true,
+        "witnessScriptBeforePassword": "Les carpes n’ont rien vu. Circulez. Surtout vous, avec vos grands pas."
+      },
+      "gpsGapPattern": {
+        "display": "45.87A2, 4.71B8",
+        "unknownDigits": {
+          "A": {
+            "riddle": "le nombre de pattes d’un renne",
+            "value": 4
+          },
+          "B": {
+            "riddle": "le nombre de Rois mages",
+            "value": 3
+          }
+        },
+        "resolved": "45.8742, 4.7138",
+        "provisional": true,
+        "tag": "[GPS provisoire à remplacer après reco]"
+      },
+      "whatsappHint": "Le mot de passe est au dos des 6 cartes rouges de l’épreuve 1. Dans l’enveloppe : chaque énigme donne une case ; découpez-les dans le masque, posez-le sur la grille, lisez les 7 lettres dans l’ordre de lecture.",
       "hintAfterMinutes": 8,
-      "whatsappHint": "Le mot de passe se trouve dans le dossier de cartes (énigme 1) : une phrase sur des poissons de rivière et un visiteur de décembre. Une fois l’enveloppe ouverte, saisissez le nom de ces plantes typiques des bords de l’eau — au pluriel.",
-      "fieldNotes": "Point d’attente du complice à caler en 2 min à la reco J-7, sans dépendre d’un panneau. La vraie planche de skimboard est un bonus, pas un prérequis."
+      "fieldNotes": "Le complice ne donne l’enveloppe qu’après le mot de passe. Passages prévus : Brigade 2 (~14h55), Brigade 1 (~15h15), Brigade 3 (~15h35)."
     },
     {
       "id": 4,
-      "slug": "appel-anonyme",
-      "title": "L’Appel anonyme déformé",
-      "polarTitle": "Le contrôleur des lutins",
+      "slug": "controleur-des-lutins",
+      "title": "Le contrôleur des lutins",
       "act": 2,
-      "location": {
-        "label": "Sentier de la Balad’Azergues, sur le trajet du retour vers le 3 chemin de Gage",
-        "area": "balad-azergues",
-        "placeName": "sentier"
-      },
-      "durationMinutes": {
-        "min": 8,
-        "max": 12
-      },
-      "orderFlexible": true,
+      "location": "Sentier de la Balad’Azergues (fiche plastifiée sur un poteau)",
+      "durationMinutes": "12–15",
+      "accessMode": "photo-mystery",
       "code": "8772",
       "codeAccepted": [
         "8772"
       ],
-      "eliminates": [
+      "eliminates": {
+        "suspects": [
+          "controleuse"
+        ],
+        "moyens": [],
+        "cachettes": [
+          "passerelle"
+        ]
+      },
+      "proofs": [
         {
-          "id": "audrey",
-          "type": "suspect"
-        },
-        {
-          "id": "passerelle",
-          "type": "place"
-        }
-      ],
-      "material": [
-        "QR code plastifié sur piquet, arbre ou clôture",
-        "Fichier audio 30–40 s enregistré à l’endroit puis inversé, hébergé sur carment.fr",
-        "Bouton « Jouer à l’envers » dans la mini-app (fortement recommandé)",
-        "Consigne sur la page du QR + copie papier de secours"
-      ],
-      "audioScriptForward": "Contrôle régional des lutins, je répète, contrôle régional des lutins. Lady Skate, je veux dire Audrey, était à bord du train 8772, retard réglementaire de douze minutes, descente à Lozanne à 10 heures 48. Elle ne peut pas avoir volé la Bobine. J’ai aussi inspecté la passerelle de l’Azergues : traces de roues, un gant perdu, zéro Bobine. La cachette n’est pas la passerelle. Prochaine expertise : visez la neige et le sapin. Fin de la communication. Joyeux Noël.",
-      "prompt": "DOSSIER N°4 — LE CONTRÔLEUR DES LUTINS\n\nUn appel anonyme a été intercepté sur le sentier. Le problème : il a été enregistré à l’envers. On entend un contrôleur très officiel, un train, un retard, et peut-être un lieu.\n\nMission de la brigade :\n\n1. Écoutez d’abord le message tel quel (c’est volontairement bizarre, riez tranquillement).\n2. Faites-le ensuite jouer À L’ENVERS : bouton de l’enquête sur carment.fr, ou une app « reverse audio », ou une vidéo filmée puis rejouée à l’envers.\n3. Les plus jeunes guettent un NUMÉRO DE TRAIN à 4 chiffres. Les adultes relèvent le reste (qui parle, quel alibi, quel lieu).\n4. Saisissez ce numéro à 4 chiffres sur carment.fr.\n\nAstuce : dans les gares, les numéros de train aiment bien s’annoncer clairement, même à l’envers.",
-      "mechanic": "L’audio inversé, remis à l’endroit, révèle qu’Audrey était dans le train 8772 (retard de 12 min, descente à Lozanne à 10h48, donc encore à bord pendant le vol) et que la passerelle ne cache pas la Bobine. Le code est 8772. La chute « visez la neige et le sapin » prépare les ballons blanc et vert de l’énigme 5, aussi rappelés au briefing de l’acte 3.",
-      "solution": "8772",
-      "roles": "Un enfant lance l’écoute à l’endroit (fou rire autorisé). Un adulte lance la version à l’envers. Les jeunes ont pour mission d’attraper le numéro à 4 chiffres. Un adulte reformule l’alibi pour tout le monde.",
-      "clues": [
-        {
-          "elementId": "audrey",
           "type": "suspect",
-          "text": "Contrôle régional des lutins. Lady Skate, autrement dit Audrey, était à bord du train 8772, retard réglementaire de douze minutes, descente à Lozanne à 10h48. Pendant toute la fenêtre du vol, elle roulait encore. Audrey est hors de cause. On ne fait pas de kickflip dans un TGV, et encore moins en tenue de fête."
+          "targetId": "controleuse",
+          "title": "Rapport n°4 · Annonce du Contrôle des lutins",
+          "text": "La Contrôleuse était à bord du train 8772, avec son retard réglementaire de douze minutes, pendant toute la préparation du vol. On ne prépare pas un cambriolage depuis un wagon en marche. Elle est INNOCENTE — mais son billet de TGV, lui, circule encore dans cette affaire…"
         },
         {
-          "elementId": "passerelle",
-          "type": "place",
-          "text": "Même communication : inspection de la passerelle de l’Azergues. Traces de roues, un gant perdu, zéro Bobine. La cachette n’est PAS la passerelle de l’Azergues."
+          "type": "cachette",
+          "targetId": "passerelle",
+          "title": "Rapport n°4 · Inspection du dessous du pont",
+          "text": "Sous la passerelle de l’Azergues : traces de roues, un gant perdu, zéro cadeau. Les cadeaux ne sont PAS sous la passerelle."
         }
       ],
+      "prompt": "Dans l’appli, l’annonce du voleur passe à l’envers et le bouton « Remettre à l’endroit » est verrouillé par un mot-clé. Sur place, la fiche plastifiée présente 5 trains, 5 horaires, 5 voies et 8 indices : trouvez le train de 14h30 ; son nom suivi de son numéro de voie est le mot-clé. L’annonce remise à l’endroit donne le numéro de train à 4 chiffres.",
+      "material": [
+        "1 fiche A4 plastifiée sur un poteau (mini-logigramme des 5 trains)",
+        "photo mystère zoomée du lieu (à prendre à la reco, à ajouter dans l’appli)",
+        "audio de l’annonce (à enregistrer, puis inverser)"
+      ],
+      "mechanic": {
+        "trains": [
+          {
+            "name": "ÉTOILE",
+            "departure": "14h20",
+            "track": 5
+          },
+          {
+            "name": "SAPIN",
+            "departure": "14h30",
+            "track": 4
+          },
+          {
+            "name": "RENNE",
+            "departure": "14h00",
+            "track": 1
+          },
+          {
+            "name": "FLOCON",
+            "departure": "14h40",
+            "track": 2
+          },
+          {
+            "name": "CLOCHE",
+            "departure": "14h10",
+            "track": 3
+          }
+        ],
+        "clues": [
+          {
+            "n": 1,
+            "text": "Le train ÉTOILE part à 14h20."
+          },
+          {
+            "n": 2,
+            "text": "Le train SAPIN part avant le train FLOCON."
+          },
+          {
+            "n": 3,
+            "text": "Le train FLOCON est sur une voie au numéro plus petit que celle du train SAPIN."
+          },
+          {
+            "n": 4,
+            "text": "Le train FLOCON n’est pas sur la voie 3."
+          },
+          {
+            "n": 5,
+            "text": "Le train ÉTOILE part avant le train SAPIN."
+          },
+          {
+            "n": 6,
+            "text": "Les voies du train FLOCON et du train CLOCHE sont voisines (deux numéros qui se suivent)."
+          },
+          {
+            "n": 7,
+            "text": "Les voies du train SAPIN et du train CLOCHE sont voisines (deux numéros qui se suivent)."
+          },
+          {
+            "n": 8,
+            "text": "Le train de la voie 1 part à 14h00."
+          }
+        ],
+        "santaTrainDeparture": "14h30",
+        "unlockKeyword": "SAPIN4",
+        "keywordFormat": "NOM du train + numéro de voie, sans espace",
+        "uniqueSolutionProven": true,
+        "uniqueSolutionCount": 1
+      },
+      "audio": {
+        "unlockKeyword": "SAPIN4",
+        "reversedByDefault": true,
+        "button": "Remettre à l’endroit",
+        "forwardScript": "Ici le Contrôle des lutins, annonce officielle. Le train numéro huit, sept, sept, deux, a quitté la gare du Pôle Nord avec douze minutes de retard réglementaire. À son bord : La Contrôleuse, qui contrôlait les billets des rennes. Elle roulait encore pendant la préparation du vol : elle ne peut pas avoir touché aux cadeaux. J’ai aussi inspecté le dessous de la passerelle de l’Azergues : traces de roues, un gant perdu, zéro cadeau. Je répète : huit, sept, sept, deux. Fin de la communication. Joyeux Noël.",
+        "code": "8772",
+        "recordingNote": "À ré-enregistrer : l’ancien enregistrement contenait un prénom. Voix grave de speaker de gare, ≈ 35 s, puis fichier inversé + fichier à l’endroit."
+      },
+      "photoMystery": {
+        "placeholderFile": "assets/poste4-photo-mystere-placeholder.jpg",
+        "provisional": true,
+        "tag": "[photo provisoire à remplacer après reco]"
+      },
+      "whatsappHint": "Cherchez le train de 14h30 : son nom + son numéro de voie forment le mot-clé. Débloquez l’audio, remettez-le à l’endroit et écoutez le numéro à 4 chiffres.",
       "hintAfterMinutes": 8,
-      "whatsappHint": "Faites écouter le message à l’envers (bouton de l’enquête sur carment.fr, ou une app reverse). Guettez un numéro de train à 4 chiffres : il commence par 87.",
-      "fieldNotes": "Emplacement du QR à choisir en 2 min à la reco J-7, sans dépendre d’un panneau de voirie. Le billet de TGV, associé à Audrey, reste volontairement en jeu : c’est le bon leurre."
+      "fieldNotes": "Accès au lieu : photo mystère zoomée + distance GPS. Mot-clé accepté sans accent, sans espace : SAPIN4."
     },
     {
       "id": 5,
-      "slug": "balistique-arc",
-      "title": "Expertise balistique à l’arc",
-      "polarTitle": "Les ballons-preuves",
+      "slug": "ballons-preuves",
+      "title": "Les ballons-preuves",
       "act": 3,
-      "location": {
-        "label": "Pas de tir à l’arc au fond du jardin, 3 chemin de Gage",
-        "area": "jardin",
-        "placeName": "pas de tir à l’arc"
-      },
-      "durationMinutes": {
-        "min": 12,
-        "max": 15
-      },
-      "orderFlexible": false,
-      "code": "2512",
+      "location": "Pas de tir à l’arc, fond du jardin du 3 chemin de Gage",
+      "durationMinutes": "12–15",
+      "accessMode": "return-to-base",
+      "code": "9254",
       "codeAccepted": [
-        "2512",
-        "25/12",
-        "25-12",
-        "25 12"
+        "9254"
       ],
-      "eliminates": [
+      "eliminates": {
+        "suspects": [],
+        "moyens": [
+          "carton-corse"
+        ],
+        "cachettes": [
+          "ping-pong"
+        ]
+      },
+      "proofs": [
         {
-          "id": "carton-corse",
-          "type": "object"
+          "type": "moyen",
+          "targetId": "carton-corse",
+          "title": "Rapport n°5 · Inventaire du carton",
+          "text": "Le grand carton « Corse » sert de récupérateur de flèches depuis 9h00 : il est percé de partout. Inventaire : 3 flèches, une carte postale de Porto-Vecchio, zéro cadeau. Impossible d’y transporter 19 paquets. Le carton est INNOCENT."
         },
         {
-          "id": "pas-de-tir",
-          "type": "place"
+          "type": "cachette",
+          "targetId": "ping-pong",
+          "title": "Rapport n°5 · Inspection de la table",
+          "text": "La bâche a été soulevée sous la table de ping-pong : des balles perdues, une raquette d’avant 2010 et une feuille morte. Zéro cadeau. Les cadeaux ne sont PAS sous la table de ping-pong."
         }
       ],
+      "prompt": "8 ballons sont épinglés sur la cible : 3 verts, 2 blancs, 3 rouges. Ne crevez que les couleurs du sapin et de la neige (vert et blanc) ; chaque rouge crevé donne un gage collectif. Chaque bon ballon contient un symbole de Noël et un chiffre. La phrase du Voleur donne l’ordre des symboles : le code est la suite des 4 chiffres.",
       "material": [
-        "Arc, flèches et cible déjà sur place",
-        "Ballons + punaises : au moins 2 verts et 2 blancs (bons indices en double), plus 3 ou 4 leurres rouge/doré/bleu",
-        "Papiers dans les ballons verts : « 25 — Le pas de tir a été inspecté à 9h30 : RAS sous la cible. Code : première moitié 25. »",
-        "Papiers dans les ballons blancs : « 12 — Le carton « Corse » sert de récupérateur de flèches depuis 9h00. Dedans : 3 flèches et une carte postale de Porto-Vecchio. Code : seconde moitié 12. »",
-        "Papiers leurres : « FAUX INDICE — Ceci est un ballon-piège. Ignorez-moi (ou recollez-moi). La Bobine n’est pas dans un ballon, promis. »",
-        "Vrai carton étiqueté CORSE derrière la cible, avec 3 flèches et une carte postale",
-        "Briefing oral de l’acte 3 : « uniquement la neige et le sapin — blanc et vert »",
-        "Un adulte « sécurité de pas de tir »"
+        "arc, flèches, cible",
+        "24 ballons (3 lots de 8 : 3 verts, 2 blancs, 3 rouges) avec papiers (Fiches Joueurs, page 13)",
+        "punaises, 2 lignes au sol (7–13 ans avancée / adultes)",
+        "1 fiche A4 plastifiée"
       ],
-      "prompt": "DOSSIER N°5 — LES BALLONS-PREUVES\n\nLe pas de tir à l’arc cache des micro-indices dans des ballons. Attention : certains ballons sont des pièges.\n\nRègle de l’expertise (rappelée par le contrôleur des lutins, et par le QG au retour au jardin) :\n\n1. Ne visez QUE les ballons VERTS (le sapin) et BLANCS (la neige). Les autres couleurs sont des leurres.\n2. Les 7-13 ans tirent en premier, à courte distance, avec un adulte à l’épaule. Après deux essais, on a le droit d’aider le ballon à éclater d’une baguette, sans drame.\n3. Lisez les papiers à voix haute. Chaque bon ballon contient un nombre à deux chiffres.\n4. Collez ces deux nombres dans l’ordre du calendrier de l’Avent… ou, plus simplement, dans l’ordre du jour de Noël.\n5. Saisissez ce code à 4 chiffres sur carment.fr.\n\nConsigne de sécurité : personne derrière la cible, un seul adulte ramasse les flèches, les arcs se reposent entre les tirs.",
-      "mechanic": "Seuls les ballons vert (25) et blanc (12) comptent. Collés dans l’ordre de Noël, ils donnent 2512. Distance courte, pas de tir avancé pour les 7–13 ans ; une baguette est autorisée après deux essais. Les couleurs sont dites au briefing de l’acte 3, donc l’épreuve ne dépend pas d’une équipe bloquée à l’énigme 4.",
-      "solution": "2512",
-      "roles": "Un adulte rappelle la sécurité. Les jeunes tirent en premier (vert puis blanc). Un enfant lit chaque papier, un autre garde le second nombre. On vérifie ensuite le carton Corse à la main.",
-      "clues": [
-        {
-          "elementId": "pas-de-tir",
-          "type": "place",
-          "text": "Ronde préventive de 9h30, signée La Capitaine Sirène (déjà hors de cause) : herbe inspectée, cible soulevée, rien dessous sauf une taupe très étonnée. La Bobine n’est PAS au pas de tir à l’arc au fond du jardin."
-        },
-        {
-          "elementId": "carton-corse",
-          "type": "object",
-          "text": "Le carton de déménagement « Corse » sert de récupérateur de flèches depuis 9h00. Inventaire : 3 flèches, une carte postale de Porto-Vecchio, zéro Bobine. Le carton est innocent, même s’il a beaucoup voyagé — et même si la Comtesse du Carton, elle, n’est pas encore sortie d’affaire."
-        }
-      ],
+      "mechanic": {
+        "balloons": [
+          {
+            "color": "vert",
+            "count": 3,
+            "type": "indice"
+          },
+          {
+            "color": "blanc",
+            "count": 2,
+            "type": "indice"
+          },
+          {
+            "color": "rouge",
+            "count": 3,
+            "type": "piege"
+          }
+        ],
+        "papers": [
+          {
+            "symbol": "Cloche",
+            "digit": 9,
+            "usedInCode": true
+          },
+          {
+            "symbol": "Flocon",
+            "digit": 2,
+            "usedInCode": true
+          },
+          {
+            "symbol": "Renne",
+            "digit": 5,
+            "usedInCode": true
+          },
+          {
+            "symbol": "Sapin",
+            "digit": 4,
+            "usedInCode": true
+          },
+          {
+            "symbol": "Étoile",
+            "digit": 7,
+            "usedInCode": false
+          }
+        ],
+        "sequence": [
+          "Cloche",
+          "Flocon",
+          "Renne",
+          "Sapin"
+        ],
+        "phrase": "À minuit la cloche sonne, puis un flocon tombe doucement. Le renne arrive au galop, et le sapin s’illumine.",
+        "gages": [
+          "Piège du voleur ! Toute la brigade chante le refrain de « Vive le vent » en sautillant.",
+          "Piège du voleur ! Imitez un renne enrhumé pendant 10 secondes.",
+          "Piège du voleur ! Le plus grand de la brigade porte le plus petit sur ses épaules jusqu’à la cible."
+        ],
+        "safety": "Personne devant la ligne de tir ; un seul adulte ramasse les flèches ; pas de tir avancé pour les 7–13 ans."
+      },
+      "whatsappHint": "Seulement les ballons VERT (sapin) et BLANC (neige). Chaque papier a un symbole et un chiffre. Suivez la phrase du Voleur : cloche, flocon, renne, sapin.",
       "hintAfterMinutes": 8,
-      "whatsappHint": "Uniquement les ballons vert (sapin) et blanc (neige). Dans chaque bon papier se cache un nombre à deux chiffres. Collez-les dans l’ordre du jour de Noël.",
-      "fieldNotes": "Le carton Corse sous les yeux est un leurre visuel : l’objet de Mina est innocent, Mina reste en jeu."
+      "fieldNotes": "Une brigade à la fois au pas de tir. Si pluie : fléchettes sur ballons au garage."
     },
     {
       "id": 6,
-      "slug": "slackline-ping-pong",
-      "title": "Fuite et Alibis : Slackline + Ping-pong",
-      "polarTitle": "Le carnet du Cerveau Tranquille",
+      "slug": "carnet-du-professeur",
+      "title": "Le carnet du Professeur",
       "act": 3,
-      "location": {
-        "label": "Jardin du 3 chemin de Gage — slackline puis table de ping-pong",
-        "area": "jardin",
-        "placeName": "slackline et table de ping-pong"
-      },
-      "durationMinutes": {
-        "min": 15,
-        "max": 18
-      },
-      "orderFlexible": false,
-      "code": "CANAPE",
+      "location": "Terrasse / jardin, table de ping-pong",
+      "durationMinutes": "15–18",
+      "accessMode": "return-to-base",
+      "code": "TRESOR",
       "codeAccepted": [
-        "CANAPE",
-        "CANAPÉ",
-        "LE CANAPE",
-        "LE CANAPÉ"
+        "TRESOR",
+        "LETRESOR"
       ],
-      "eliminates": [
+      "eliminates": {
+        "suspects": [
+          "professeur"
+        ],
+        "moyens": [
+          "pilules"
+        ],
+        "cachettes": []
+      },
+      "proofs": [
         {
-          "id": "edouard",
-          "type": "suspect"
-        },
-        {
-          "id": "pilules-rh",
-          "type": "object"
-        }
-      ],
-      "material": [
-        "Slackline déjà sur place, tendue plus bas que d’habitude",
-        "Petit cahier ou enveloppe kraft « CARNET D'ÉDOUARD — FRAGILE — ne pas faire tomber »",
-        "Table de ping-pong, raquettes et balles déjà sur place",
-        "6 cartes-lettres C, A, N, A, P, E sur la table, plus 2 leurres d’une autre couleur (Y, K)",
-        "La Bobine n’est placée sous la table qu’à la révélation, ou déjà dans une boîte opaque hors de vue ; on n’invite jamais à regarder dessous pendant l’épreuve"
-      ],
-      "notebookText": "J’ai tout noté. Enfin, presque.\n\nPour lire la fin de mes observations, transportez ce carnet jusqu’à la table de ping-pong SANS LE FAIRE TOMBER. (Mes notes n’aiment ni l’herbe humide ni les chutes.)\n\nEnsuite, touchez avec la balle (ou posez simplement la balle dessus, après deux essais) les cartes-lettres de la table. Écartez les cartes d’une autre couleur : ce sont des leurres.\n\nLes six bonnes lettres, une fois remises dans le bon ordre, forment le mot de l’endroit du salon que je n’ai pas quitté de toute la matinée. Six lettres. C’est le code à saisir.\n\n— Édouard, Le Cerveau Tranquille\n  (je ne parlerai qu’en présence de mon parrain, mais là j’ai déjà tout écrit, alors ça va)",
-      "prompt": "DOSSIER N°6 — LE CARNET DU CERVEAU TRANQUILLE\n\nÉdouard, observateur redoutable, a tout consigné dans un carnet fragile. Il l’a laissé au départ de la slackline. À vous de le ramener jusqu’à la table de ping-pong, puis de décoder son mot de passe.\n\n1. FUITE (slackline). Une personne traverse (ou avance prudemment) avec le carnet. Le reste de la brigade forme une « rampe humaine » : main dans la main, depuis le sol, le long de la sangle. Les 7-13 ans peuvent être traverseurs ou piliers, au choix. Si le carnet tombe, on recommence. Après deux essais, on a le droit de longer la sangle à pied, carnet en main : l’enquête passe avant l’exploit.\n2. ALIBIS (ping-pong). Sur la table, des cartes-lettres. Faites rebondir (ou posez) la balle sur les bonnes cartes pour les « libérer ». Les plus jeunes visent, les adultes renvoient la balle, tout le monde cherche ensuite le mot de 6 lettres.\n3. Le mot est l’endroit du salon qu’Édouard n’a pas quitté de la matinée. Saisissez-le sur carment.fr.\n\nInterdit de regarder sous la table : ce n’est pas l’épreuve.",
-      "mechanic": "Transporter le carnet d’Édouard sur la slackline avec une rampe humaine depuis le sol, puis libérer les lettres C-A-N-A-P-E au ping-pong. L’anagramme et l’alibi d’Édouard donnent CANAPE. Édouard est innocent et valorisé comme le meilleur analyste de l’enquête. La boîte de pilules, posée à côté de lui à 9h50, est innocentée aussi.",
-      "solution": "CANAPE",
-      "roles": "Un jeune peut être le premier traverseur, entouré de toute la brigade en rampe humaine. À la table, binôme enfant/adulte pour les échanges. Après deux essais manqués, on pose la balle. Les plus jeunes font l’anagramme ; les adultes aident par la définition (« un meuble du salon, on s’y assied »), pas par le mot d’emblée.",
-      "clues": [
-        {
-          "elementId": "edouard",
           "type": "suspect",
-          "text": "Déposition du Cerveau Tranquille, en présence de son parrain : « Je n’ai pas quitté le canapé. J’ai tout vu, ou presque. Je ne suis donc pas le voleur — et sans mes notes, une bonne moitié des indices serait encore dans la nature. Merci à mon parrain de le confirmer. » Édouard est innocent. C’est aussi le meilleur analyste de cette enquête, et son œil de lynx vaut tous les dossiers."
+          "targetId": "professeur",
+          "title": "Rapport n°6 · Le carnet du Professeur",
+          "text": "Le carnet du Professeur est horodaté : à midi déjà, il consignait chaque mouvement depuis le salon, sans jamais se lever. Il a tout vu, n’a rien pris, et sans ses notes la moitié des indices serait encore dans la nature. Le Professeur est INNOCENT — et c’est le meilleur analyste de l’enquête."
         },
         {
-          "elementId": "pilules-rh",
-          "type": "object",
-          "text": "Ajout au carnet, ligne 7, écriture très soignée : « Maxime a posé sa boîte de pilules Anti-Stress de Noël à côté de moi vers 9h50, juste avant sa visio. La boîte n’a pas bougé d’un millimètre. Ce n’est pas l’objet du crime. (Je n’y ai pas touché. Ça a l’air très RH.) »"
+          "type": "moyen",
+          "targetId": "pilules",
+          "title": "Rapport n°6 · Scellés intacts",
+          "text": "La boîte de pilules Anti-Stress est restée près du Professeur toute la matinée, scellés intacts : personne n’a pu endormir la vigilance de qui que ce soit avec. La boîte est INNOCENTE."
         }
       ],
-      "postscript": "P.-S. Mon seul angle mort, ce sont les dessous de meubles du jardin. Et j’ai vu passer beaucoup de papiers ce matin, dont des tickets de transport… Mais ça, c’est à vous de conclure. — E.",
-      "hintAfterMinutes": 8,
-      "whatsappHint": "Les six bonnes lettres forment un meuble du salon, celui qu’Édouard n’a pas quitté de la matinée. Six lettres, ça commence par C et ça finit par E. On a le droit de poser la balle sur les cartes après deux essais, et de longer la slackline après deux chutes.",
-      "fieldNotes": "Ne jamais inviter à chercher sous la table pendant l’épreuve. Placer la Bobine seulement à la révélation (16h30), ou dans une boîte opaque hors de vue."
+      "prompt": "Étape 1 : faites tomber les 3 gobelets avec des balles de ping-pong (ou réussissez 10 échanges collectifs) pour ouvrir l’enveloppe du Professeur scotchée sous le filet. Étape 2 : résolvez le logigramme 6 suspects × 6 rôles secrets de Noël × 6 sports avec 12 indices. Question finale : l’initiale du sport de chaque suspect, dans l’ordre des dossiers 01 → 06, forme le code.",
+      "material": [
+        "3 enveloppes « Professeur » (logigramme + 12 indices + question) scotchées sous le filet",
+        "3 gobelets plastique, balles et raquettes de ping-pong",
+        "crayons"
+      ],
+      "mechanic": {
+        "persons": [
+          {
+            "dossier": "01",
+            "nick": "La Baronne"
+          },
+          {
+            "dossier": "02",
+            "nick": "Colonel RH"
+          },
+          {
+            "dossier": "03",
+            "nick": "Boris, roi d’la gliss"
+          },
+          {
+            "dossier": "04",
+            "nick": "Le Professeur"
+          },
+          {
+            "dossier": "05",
+            "nick": "La Contrôleuse"
+          },
+          {
+            "dossier": "06",
+            "nick": "Commandant Libéro"
+          }
+        ],
+        "roles": [
+          "Père Noël",
+          "Lutin emballeur",
+          "Renne de tête",
+          "Pâtissier de la bûche",
+          "Chef de chorale",
+          "Gardien des guirlandes"
+        ],
+        "sports": [
+          "Tennis",
+          "Roller",
+          "Escrime",
+          "Squash",
+          "Orientation",
+          "Rugby"
+        ],
+        "clues": [
+          {
+            "n": 1,
+            "text": "Boris est Renne de tête.",
+            "structured": [
+              "A",
+              2,
+              2
+            ]
+          },
+          {
+            "n": 2,
+            "text": "Père Noël : c’est soit La Baronne, soit Boris.",
+            "structured": [
+              "F",
+              0,
+              0,
+              2
+            ]
+          },
+          {
+            "n": 3,
+            "text": "La personne qui est Lutin emballeur fait du roller.",
+            "structured": [
+              "D",
+              1,
+              1
+            ]
+          },
+          {
+            "n": 4,
+            "text": "Libéro ne fait pas de roller.",
+            "structured": [
+              "C",
+              5,
+              1
+            ]
+          },
+          {
+            "n": 5,
+            "text": "La personne qui est Père Noël a un numéro de dossier plus petit que celle qui fait du rugby.",
+            "structured": [
+              "L",
+              0,
+              5
+            ]
+          },
+          {
+            "n": 6,
+            "text": "L’orientation est le sport de Boris ou de La Contrôleuse.",
+            "structured": [
+              "G",
+              4,
+              2,
+              4
+            ]
+          },
+          {
+            "n": 7,
+            "text": "Ni Le Professeur ni Libéro ne fait d’escrime.",
+            "structured": [
+              "I",
+              3,
+              5,
+              2
+            ]
+          },
+          {
+            "n": 8,
+            "text": "La personne qui est Père Noël ne fait pas d’escrime.",
+            "structured": [
+              "E",
+              0,
+              2
+            ]
+          },
+          {
+            "n": 9,
+            "text": "Le squash est le sport du Professeur ou de La Contrôleuse.",
+            "structured": [
+              "G",
+              3,
+              3,
+              4
+            ]
+          },
+          {
+            "n": 10,
+            "text": "Boris ne fait pas d’orientation.",
+            "structured": [
+              "C",
+              2,
+              4
+            ]
+          },
+          {
+            "n": 11,
+            "text": "Gardien des guirlandes : c’est soit La Contrôleuse, soit Libéro.",
+            "structured": [
+              "F",
+              5,
+              4,
+              5
+            ]
+          },
+          {
+            "n": 12,
+            "text": "Ni Le Professeur ni La Contrôleuse n’est Pâtissier de la bûche.",
+            "structured": [
+              "H",
+              3,
+              4,
+              3
+            ]
+          }
+        ],
+        "solution": [
+          {
+            "dossier": "01",
+            "nick": "La Baronne",
+            "role": "Père Noël",
+            "sport": "Tennis",
+            "initial": "T"
+          },
+          {
+            "dossier": "02",
+            "nick": "Colonel RH",
+            "role": "Lutin emballeur",
+            "sport": "Roller",
+            "initial": "R"
+          },
+          {
+            "dossier": "03",
+            "nick": "Boris, roi d’la gliss",
+            "role": "Renne de tête",
+            "sport": "Escrime",
+            "initial": "E"
+          },
+          {
+            "dossier": "04",
+            "nick": "Le Professeur",
+            "role": "Chef de chorale",
+            "sport": "Squash",
+            "initial": "S"
+          },
+          {
+            "dossier": "05",
+            "nick": "La Contrôleuse",
+            "role": "Gardien des guirlandes",
+            "sport": "Orientation",
+            "initial": "O"
+          },
+          {
+            "dossier": "06",
+            "nick": "Commandant Libéro",
+            "role": "Pâtissier de la bûche",
+            "sport": "Rugby",
+            "initial": "R"
+          }
+        ],
+        "finalQuestion": "Prenez l’initiale du sport de chaque suspect, dans l’ordre de ses numéros de dossier (01 → 06) : vous obtiendrez le mot qui ouvre le coffre-fort de mon carnet.",
+        "step1": "3 gobelets à faire tomber avec des balles de ping-pong, ou 10 échanges collectifs",
+        "uniqueSolutionProven": true,
+        "searchSpace": 518400,
+        "uniqueSolutionCount": 1,
+        "allCluesNecessary": true
+      },
+      "whatsappHint": "Après le défi ping-pong, ouvrez l’enveloppe. Chaque suspect a 1 rôle et 1 sport, tous différents. Commencez par l’indice direct. Initiale du sport de chaque suspect (N° 01 → 06) : un mot de 6 lettres.",
+      "hintAfterMinutes": 10,
+      "fieldNotes": "Poste 6 peut accueillir les 3 brigades en même temps (3 enveloppes). Le poste 5 (arc) accueille une brigade à la fois."
     }
+  ],
+  "accusation": {
+    "expected": {
+      "suspect": "baronne",
+      "moyen": "billet-tgv",
+      "cachette": "coffre"
+    },
+    "revealText": "BRAVO, BRIGADE ! Le voleur est La Baronne ! Pour faire accuser La Contrôleuse, elle avait collé un vieux billet de TGV composté sur un sac comme fausse étiquette de bagage. Son complice, le « témoin » des berges, a fait le reste pendant la séance de cinéma : tous les cadeaux sont dans le COFFRE DE SA VOITURE ! Tout le monde dehors, direction la voiture de La Baronne !",
+    "then": "Tout le monde court jusqu’à la voiture de La Baronne : ouverture du coffre, retrouvailles avec les cadeaux."
+  },
+  "whatsapp": {
+    "hintDelayDefaultMinutes": 8,
+    "hints": {
+      "1": "Les cartes rouges disent vrai, les noires mentent. 3 indices de rangement sur la fiche : Cœurs avant Carreaux, grands avant petits chez les Cœurs, le 7 au milieu des Carreaux et le 9 à la fin. Lisez le code de gauche à droite.",
+      "2": "Chaque indice décrit UN seul portrait : cherchez l’objet précis. Notez son numéro de dossier, puis sa lettre dans le tableau. Lisez les lettres dans l’ordre des indices 1 → 6.",
+      "3": "Le mot de passe est au dos des 6 cartes rouges de l’épreuve 1. Dans l’enveloppe : chaque énigme donne une case ; découpez-les dans le masque, posez-le sur la grille, lisez les 7 lettres dans l’ordre de lecture.",
+      "4": "Cherchez le train de 14h30 : son nom + son numéro de voie forment le mot-clé. Débloquez l’audio, remettez-le à l’endroit et écoutez le numéro à 4 chiffres.",
+      "5": "Seulement les ballons VERT (sapin) et BLANC (neige). Chaque papier a un symbole et un chiffre. Suivez la phrase du Voleur : cloche, flocon, renne, sapin.",
+      "6": "Après le défi ping-pong, ouvrez l’enveloppe. Chaque suspect a 1 rôle et 1 sport, tous différents. Commencez par l’indice direct. Initiale du sport de chaque suspect (N° 01 → 06) : un mot de 6 lettres."
+    }
+  },
+  "mj": {
+    "passwordOral": "Les carpes ont vu le Père Noël",
+    "audioKeyword": "SAPIN4",
+    "codes": {
+      "1": "852379",
+      "2": "SIRENE",
+      "3": "ROSEAUX",
+      "4": "8772",
+      "5": "9254",
+      "6": "TRESOR"
+    },
+    "prepChecklist": "Voir Dossier MJ (PDF) pages 2 et 5"
+  },
+  "appNotes": [
+    "Aucun prénom dans l’UI du jeu hors sélection de brigade (teams[]). Les portraits sont à publier sous des noms neutres (publicPortraitName).",
+    "Bouton « Accès QG » (CHAZAY / NOEL26) : solutions, codes, scripts, indices WhatsApp.",
+    "Poste 4 : l’audio est à ré-enregistrer avec le script audio.forwardScript (l’ancien contenait un prénom), puis inversé ; bouton « Remettre à l’endroit » verrouillé par SAPIN4.",
+    "Les coordonnées GPS et la photo mystère sont PROVISOIRES : les remplacer après la reco (fichier : gpsModes.*).",
+    "L’appli doit fonctionner hors-ligne après la première ouverture."
   ]
 }
