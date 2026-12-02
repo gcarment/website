@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="googlebot" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#4C1220">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Enquête familiale privée du 25 décembre 2026.">
+  <title>L’Affaire de la Bobine de Noël</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect fill='%234C1220' width='64' height='64' rx='12'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23E7C97A' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23E7C97A'/%3E%3C/svg%3E">
+  <link rel="preload" href="./fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="sticky-top">
+    <div class="guirlande" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <header class="topbar">
+      <a class="brand" href="#accueil">
+        <span class="brand-reel" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-kicker">Polar de Noël</span>
+          <span class="brand-title">La Bobine</span>
+        </span>
+      </a>
+      <div class="top-tools">
+        <span class="team-pill">Sans brigade</span>
+        <button type="button" class="icon-btn" data-action="sound-toggle" aria-pressed="true" aria-label="Son des trouvailles">♪</button>
+      </div>
+    </header>
+    <div class="sprocket-bar">
+      <div class="sprockets" role="img" aria-label="Aucun dossier ouvert"></div>
+    </div>
+    <nav class="tabbar" aria-label="Enquête">
+      <a href="#accueil" data-tab="accueil">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z" fill="currentColor"/></svg>
+        <span>Accueil</span>
+      </a>
+      <a href="#suspects" data-tab="suspects">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2" fill="currentColor"/><path d="M5 19.2c1.2-3 3.6-4.5 7-4.5s5.8 1.5 7 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Suspects</span>
+      </a>
+      <a href="#enigmes" data-tab="enigmes">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Énigmes</span>
+      </a>
+      <a href="#carnet" data-tab="carnet">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h11a1 1 0 0 1 1 1V20l-3-1.6L13 20l-3-1.6L7 20V4.5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8h5M10 12h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Carnet</span>
+      </a>
+      <a href="#accusation" data-tab="accusation">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>
+        <span>Accuser</span>
+      </a>
+    </nav>
+  </div>
+
+  <main id="app">
+    <p class="loading">Ouverture du dossier…</p>
+  </main>
+
+  <footer class="colophon">
+    <p>25 décembre 2026 · Chazay-d’Azergues</p>
+    <button type="button" class="qg-link" data-action="goto-qg">Accès QG</button>
+  </footer>
+
+  <div id="live" class="sr-only" aria-live="polite"></div>
+  <audio id="clip-envers" preload="none" src="./audio/appel-envers.mp3"></audio>
+  <audio id="clip-endroit" preload="none" src="./audio/appel-endroit.mp3"></audio>
+  <noscript>
+    <p class="noscript">Cette enquête a besoin de JavaScript pour garder la progression sur le téléphone.</p>
+  </noscript>
+  <script src="./app.js" defer></script>
+</body>
+</html>
