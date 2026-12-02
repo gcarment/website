@@ -475,8 +475,10 @@ textarea { min-height: 7.5rem; resize: vertical; }
 .nick {
   font-family: var(--machine);
   color: var(--laiton-deep);
-  letter-spacing: .04em;
+  letter-spacing: .03em;
+  line-height: 1.25;
   margin: 0;
+  overflow-wrap: break-word;
 }
 .suspect h3 { font-size: 1.7rem; margin: .1rem 0; }
 .aka { margin: 0 0 .45rem; color: var(--encre-soft); font-size: .92rem; }
