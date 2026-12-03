@@ -457,25 +457,14 @@ function accessBlock(puzzle, current, meta) {
     return `<div class="radar-wrap">${geoBlock('radar', spot.lat, spot.lon)}
       <p class="fine">${esc(shown)}</p></div>`;
   }
-  if (puzzle.accessMode === 'gps-holes') {
-    const gap = puzzle.gpsGapPattern;
-    const spot = GAME.gpsModes.puzzle3;
-    if (current && current.holesUnlocked) {
-      return `<div class="holes">
-        <p><strong>${esc(gap.resolved)}</strong></p>
-        <iframe class="map-frame" title="Carte du poste" src="${esc(osmEmbed(spot.lat, spot.lon))}"></iframe>
-        <a class="btn btn-ghost" href="${esc(mapsUrl(spot.lat, spot.lon))}" target="_blank" rel="noopener">Ouvrir sur Maps</a>
-      </div>`;
-    }
-    const fields = Object.entries(gap.unknownDigits).map(([letter, info]) => `<label>${esc(letter)} — ${esc(info.riddle)}
-        <input name="hole-${letter}" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="Chiffre ${esc(letter)}" value="${esc(ui.drafts['hole-' + letter] || '')}"></label>`).join('');
-    return `<form class="holes" data-holes-form>
-      <p>Coordonnées à trous : <strong>${esc(gap.display)}</strong></p>
-      ${fields}
-      ${ui.holeError ? `<p class="msg-error">${esc(ui.holeError)}</p>` : ''}
-      <button class="btn btn-gold" type="submit">Afficher le point</button>
-      <p class="fine">${esc(gap.tag)}</p>
-    </form>`;
+  if (puzzle.accessMode === 'moving-witness') {
+    const password = (puzzle.mechanic && puzzle.mechanic.password) || '';
+    return `<div class="base-note witness-card">
+      <p>Pas de coordonnées. Marchez le long de la boucle de la Balad’Azergues pour croiser l’informateur, qui avance en sens inverse.</p>
+      <p>Il porte <strong>un manteau long marron foncé, un chapeau et une canne</strong>.</p>
+      <p>Abordez-le et donnez-lui le mot de passe du QG. Il vous remet le masque découpé.</p>
+      <p class="password-phrase">« ${esc(password)} »</p>
+    </div>`;
   }
   if (puzzle.accessMode === 'photo-mystery') {
     const spot = GAME.gpsModes.puzzle4;
@@ -561,7 +550,7 @@ function renderPuzzle(puzzle, current, meta) {
         ? `<aside class="password-card"><p>Votre fragment du code final</p><p class="password-phrase">${esc(GAME.brigadeRewards[String(meta.n)].fragment)}</p><p>Les autres brigades ont le reste. On assemble ça ensemble.</p></aside>`
         : '';
       const pass = puzzle.unlocks && puzzle.unlocks.witnessPassword
-        ? `<aside class="password-card"><p>Mot de passe du témoin</p><p class="password-phrase">« ${esc(puzzle.unlocks.witnessPassword)} »</p><p>À murmurer sur les berges.</p></aside>`
+        ? `<aside class="password-card"><p>Mot de passe du témoin</p><p class="password-phrase">« ${esc(puzzle.unlocks.witnessPassword)} »</p><p>À donner à l’informateur, sur la boucle.</p></aside>`
         : '';
       const next = meta && puzzle.id === 1
         ? `<p class="fine">Prochaine étape sur la Balad’Azergues : le poste ${meta.outdoorOrder[0]}.</p>`
@@ -760,7 +749,8 @@ function renderQG() {
     </div>`).join('');
   const gps = ['puzzle2', 'puzzle3', 'puzzle4'].map((key) => {
     const spot = GAME.gpsModes[key];
-    return `<p><strong>Poste ${key.slice(-1)}.</strong> ${esc(spot.label)} — ${spot.lat}, ${spot.lon}<br><span class="fine">${esc(spot.tag)}</span></p>`;
+    const where = spot.lat ? `${esc(spot.label)} — ${spot.lat}, ${spot.lon}` : esc(spot.label);
+    return `<p><strong>Poste ${key.slice(-1)}.</strong> ${where}<br><span class="fine">${esc(spot.tag || spot.description || '')}</span></p>`;
   }).join('');
   const routes = GAME.teams.map((item) => `<p>Équipe ${item.n} — ${esc(item.envelopeName)} · ${esc(item.qg)} · ${item.outdoorOrder.join(' → ')} puis ${item.then.join(' → ')}</p>`).join('');
   return `<section class="view" data-screen="qg">
@@ -1003,7 +993,8 @@ function submitKeyword(form) {
 }
 
 function submitHoles(form) {
-  const gap = puzzleById(3).gpsGapPattern.unknownDigits;
+  const gap = puzzleById(3).gpsGapPattern && puzzleById(3).gpsGapPattern.unknownDigits;
+  if (!gap) return;
   const current = progress();
   if (!current) { requireTeam(); return; }
   const ok = Object.entries(gap).every(([letter, info]) => normalize(form.elements[`hole-${letter}`].value) === String(info.value));

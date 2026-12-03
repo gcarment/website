@@ -56,7 +56,7 @@
     },
     "participants": 19,
     "players": 17,
-    "childrenAges": "7-13",
+    "childrenAges": "7-15",
     "childrenCount": 5,
     "app": "https://carment.fr/noel2026/",
     "whatsappHq": true,
@@ -185,7 +185,7 @@
         5,
         6
       ],
-      "firstAccessMode": "Coordonnées GPS à trous",
+      "firstAccessMode": "Informateur en mouvement",
       "fullRoute": [
         1,
         3,
@@ -482,19 +482,11 @@
       "playerLabel": "Coordonnées masquées · À localiser au radar GPS"
     },
     "puzzle3": {
-      "mode": "gps-a-trous",
-      "description": "Coordonnées incomplètes à compléter avec 2 mini-énigmes ; la carte reste verrouillée tant que les chiffres ne sont pas bons.",
-      "pattern": "45.87A2, 4.71B8",
-      "digits": {
-        "A": 4,
-        "B": 3
-      },
-      "resolved": "45.8742, 4.7138",
-      "lat": 45.8742,
-      "lon": 4.7138,
-      "label": "Berges de l’Azergues, banc du témoin",
-      "provisional": true,
-      "tag": "[GPS provisoire à remplacer après reco]"
+      "mode": "informateur-mobile",
+      "description": "Pas de point fixe. Les brigades longent la boucle de la Balad’Azergues ; l’informateur marche en sens inverse.",
+      "label": "Informateur en mouvement — manteau long marron foncé, chapeau et canne",
+      "provisional": false,
+      "tag": "Aucun GPS. Le complice circule sur la boucle."
     },
     "puzzle4": {
       "mode": "photo-mystere",
@@ -726,12 +718,12 @@
     },
     {
       "id": 3,
-      "slug": "promeneur-paranoiaque",
-      "title": "Le promeneur paranoïaque",
+      "slug": "informateur-en-mouvement",
+      "title": "Dossier n°3 — L’Informateur en Mouvement",
       "act": 2,
-      "location": "Berges de l’Azergues, près du banc (complice « Témoin clé »)",
+      "location": "Boucle de la Balad’Azergues · Informateur en sens inverse",
       "durationMinutes": "12–15",
-      "accessMode": "gps-holes",
+      "accessMode": "moving-witness",
       "code": "FLOCONS",
       "codeAccepted": [
         "FLOCONS",
@@ -762,10 +754,10 @@
           "text": "Le témoin a ratissé les berges brin par brin : des canards, une balle de tennis perdue et une planche. Zéro cadeau. Les cadeaux ne sont PAS sur les berges de l’Azergues."
         }
       ],
-      "prompt": "Sept énigmes, sept genres, sept lettres. Résolvez-les dans l’ordre 1 → 7 : elles forment un mot de Noël. La septième ne s’entend pas, elle se voit dans le trou du masque.",
+      "prompt": "Aucun point GPS pour ce dossier. Longez la boucle de la Balad’Azergues : l’informateur marche en sens inverse. Abordez-le et donnez-lui le mot de passe du QG. Il vous remet alors le masque découpé et les sept énigmes. Résolvez-les dans l’ordre 1 → 7 : elles forment un mot de Noël. La septième ne s’entend pas, elle se voit dans le trou du masque.",
       "material": [
-        "3 enveloppes (grille de lettres + masque + 7 énigmes + ciseaux)",
-        "complice briefé avec bonnet + thermos",
+        "masque découpé + grille + 7 énigmes + ciseaux, remis seulement après le mot de passe",
+        "complice en manteau long marron foncé, chapeau et canne, marchant la boucle en sens inverse",
         "fiche détachable du complice (Dossier MJ page 5)"
       ],
       "mechanic": {
@@ -894,25 +886,9 @@
           }
         ]
       },
-      "gpsGapPattern": {
-        "display": "45.87A2, 4.71B8",
-        "unknownDigits": {
-          "A": {
-            "riddle": "le nombre de pattes d’un renne",
-            "value": 4
-          },
-          "B": {
-            "riddle": "le nombre de Rois mages",
-            "value": 3
-          }
-        },
-        "resolved": "45.8742, 4.7138",
-        "provisional": true,
-        "tag": "[GPS provisoire à remplacer après reco]"
-      },
-      "whatsappHint": "Chaque énigme est d’un genre différent : charade, rang dans l’alphabet, devinette de Noël, logique, anagramme, jeu de mots, puis la lettre visible dans le dernier trou du masque. Lisez 1 → 7.",
+      "whatsappHint": "L’informateur n’a pas de point fixe : manteau long marron foncé, chapeau et canne, en sens inverse sur la boucle. Mot de passe : Les carpes ont vu le Père Noël. Ensuite, sept énigmes de genres différents, lues de 1 à 7.",
       "hintAfterMinutes": 8,
-      "fieldNotes": "Le complice ne donne l’enveloppe qu’après le mot de passe. Passages prévus : Brigade 2 (~14h55), Brigade 1 (~15h15), Brigade 3 (~15h35)."
+      "fieldNotes": "Aucun GPS. Le complice marche la boucle de la Balad’Azergues en sens inverse, manteau long marron foncé, chapeau et canne. Il ne donne le masque qu’après « Les carpes ont vu le Père Noël ». Passages prévus : Brigade 2 (~14h55), Brigade 1 (~15h15), Brigade 3 (~15h35)."
     },
     {
       "id": 4,
@@ -1071,7 +1047,7 @@
       "material": [
         "arc, flèches, cible",
         "24 ballons (3 lots de 8 : 3 verts, 2 blancs, 3 rouges) avec papiers (Fiches Joueurs, page 13)",
-        "punaises, 2 lignes au sol (7–13 ans avancée / adultes)",
+        "punaises, 2 lignes au sol (7–15 ans avancée / adultes)",
         "1 fiche A4 plastifiée"
       ],
       "mechanic": {
@@ -1131,7 +1107,7 @@
           "Piège du voleur ! Imitez un renne enrhumé pendant 10 secondes.",
           "Piège du voleur ! Le plus grand de la brigade porte le plus petit sur ses épaules jusqu’à la cible."
         ],
-        "safety": "Personne devant la ligne de tir ; un seul adulte ramasse les flèches ; pas de tir avancé pour les 7–13 ans."
+        "safety": "Personne devant la ligne de tir ; un seul adulte ramasse les flèches ; pas de tir avancé pour les 7–15 ans."
       },
       "whatsappHint": "Seulement les ballons VERT (sapin) et BLANC (neige). Chaque papier a un symbole et un chiffre. Suivez la phrase du Voleur : cloche, flocon, renne, sapin.",
       "hintAfterMinutes": 8,
@@ -1403,7 +1379,7 @@
     "hints": {
       "1": "Les cartes rouges disent vrai, les noires mentent. 3 indices de rangement sur la fiche : Cœurs avant Carreaux, grands avant petits chez les Cœurs, le 7 au milieu des Carreaux et le 9 à la fin. Lisez le code de gauche à droite.",
       "2": "Chaque indice décrit UN seul portrait : cherchez l’objet précis. Notez son numéro de dossier, puis sa lettre dans le tableau. Lisez les lettres dans l’ordre des indices 1 → 6.",
-      "3": "Le mot de passe est au dos des 6 cartes rouges de l’épreuve 1. Dans l’enveloppe : chaque énigme donne une case ; découpez-les dans le masque, posez-le sur la grille, lisez les 7 lettres dans l’ordre de lecture.",
+      "3": "Pas de GPS. L’informateur porte un manteau long marron foncé, un chapeau et une canne, et marche la boucle en sens inverse. Mot de passe : Les carpes ont vu le Père Noël. Il remet le masque ; lisez les 7 lettres dans l’ordre.",
       "4": "Cherchez le train de 14h30 : son nom + son numéro de voie forment le mot-clé. Débloquez l’audio, remettez-le à l’endroit et écoutez le numéro à 4 chiffres.",
       "5": "Seulement les ballons VERT (sapin) et BLANC (neige). Chaque papier a un symbole et un chiffre. Suivez la phrase du Voleur : cloche, flocon, renne, sapin.",
       "6": "Après le défi ping-pong, ouvrez l’enveloppe. Chaque suspect a 1 rôle et 1 sport, tous différents. Commencez par l’indice direct. Initiale du sport de chaque suspect (N° 01 → 06) : un mot de 6 lettres."
@@ -1426,7 +1402,7 @@
     "Aucun prénom dans l’UI du jeu hors sélection de brigade (teams[]). Les portraits sont à publier sous des noms neutres (publicPortraitName).",
     "Bouton « Accès QG » (CHAZAY / NOEL26) : solutions, codes, scripts, indices WhatsApp.",
     "Poste 4 : l’audio est à ré-enregistrer avec le script audio.forwardScript (l’ancien contenait un prénom), puis inversé ; bouton « Remettre à l’endroit » verrouillé par SAPIN4.",
-    "Les coordonnées GPS et la photo mystère sont PROVISOIRES : les remplacer après la reco (fichier : gpsModes.*).",
+    "Postes 2 et 4 : coordonnées réelles. Poste 3 : aucun GPS, informateur mobile sur la boucle.",
     "L’appli doit fonctionner hors-ligne après la première ouverture."
   ],
   "brigadeRewards": {
