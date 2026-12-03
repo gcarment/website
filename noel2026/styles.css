@@ -382,7 +382,7 @@ main.anim .view { animation: rise .38s ease both; }
 .btn-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
 .name-form, .code-row { display: flex; gap: .45rem; align-items: stretch; }
 .name-form { margin-top: .35rem; }
-.name-form input, .code-row input, .qg-form input, textarea {
+.name-form input, .code-row input, .qg-form input, .holes input, textarea {
   width: auto;
   flex: 1;
   min-width: 0;
@@ -940,6 +940,33 @@ legend {
   .gallery { grid-template-columns: 1fr 1fr 1fr; }
   .choices.people { grid-template-columns: 1fr 1fr 1fr; }
 }
+
+.route { display: flex; flex-wrap: wrap; gap: .4rem; margin: .8rem 0; }
+.route i {
+  min-width: 2.2rem; height: 2.2rem; border-radius: 999px;
+  display: grid; place-items: center; font-style: normal; font-weight: 800;
+  border: 1px solid rgba(231, 201, 122, .55); color: var(--creme);
+}
+.route i.on { background: var(--laiton-bright); color: #3a2508; border-color: transparent; }
+.route i.next { outline: 2px solid var(--laiton-bright); }
+.holes label { display: block; margin: .45rem 0; font-weight: 800; }
+.holes input { max-width: 4.5rem; }
+.radar, .holes, .photo-box, .base-note {
+  background: white; border-radius: 14px; padding: .85rem; margin: .75rem 0; color: var(--encre);
+}
+.temp { display: inline-block; margin-left: .45rem; padding: .15rem .55rem; border-radius: 999px; font-weight: 800; }
+.temp.t1 { background: #d7ecff; color: #163a66; }
+.temp.t2 { background: #d9f3ea; color: #0e3b26; }
+.temp.t3 { background: #fff1c9; color: #6b4e16; }
+.temp.t4 { background: #ffd7b8; color: #7a2e10; }
+.temp.t5 { background: #ffd0d4; color: #7a1f32; }
+.dist { font-family: var(--display); font-size: 2rem; }
+.map-frame { width: 100%; height: 220px; border: 0; border-radius: 12px; margin-top: .6rem; }
+.photo-box img { width: 100%; border-radius: 12px; aspect-ratio: 4/3; object-fit: cover; }
+.alibi { margin: .45rem 0 0; font-family: var(--display); font-style: italic; }
+.clue-hunt { margin: .8rem 0; padding-left: 1.2rem; display: grid; gap: .65rem; }
+.clue-hunt li { background: white; border-radius: 12px; padding: .7rem .8rem; }
+.clue-hunt .label { display: block; margin-bottom: .2rem; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
