@@ -5,12 +5,12 @@ const STORAGE_KEY = 'bobine-noel-2026';
 const QG_CODES = new Set(['CHAZAY', 'NOEL26']);
 
 const BIOS = {
-  mina: 'Florence, que la famille appelle Mina, règne sur les cartons avec un trench impeccable et un sourire en coin. Elle range, étiquette, et semble toujours savoir où va chaque chose. La Comtesse est de celles qu’on aime avoir dans une maison un jour de Noël : rien ne traîne, sauf peut-être une énigme.',
-  maxime: 'Maxime conduit les discussions comme d’autres tiennent un interrogatoire : ordre du jour, trois stylos, et une boîte de pilules Anti-Stress de Noël à portée de main. Il négocierait avec des lutins s’il le fallait. Le 25 décembre, c’est un peu son sport.',
-  jean: 'Jean glisse à travers les journées, raquette ou planche selon la marée. Le Glisseur de l’Azergues a toujours l’air de sortir d’un match, chaussettes encore chaudes, sourire de tie-break. On l’imagine mal en train de comploter : il est trop occupé à lifter.',
-  edouard: 'Édouard est le plus jeune limier de la maison, et de très loin le plus précis. Il observe, il note, il relit. Il ne parle qu’en présence de son parrain, sauf quand il a déjà tout écrit, ce qui est presque toujours le cas. Son œil de lynx vaut tous les dossiers. Sans lui, la moitié des indices dormirait encore dans l’herbe : toute la brigade est fière de son analyste.',
-  audrey: 'Audrey enchaîne les kickflips et les quais de gare avec la même élégance. Planche sous le bras, un papier dans la poche, elle a le sens du timing et celui, très français, des retards. Lady Skate traverse Noël comme une ligne à grande vitesse.',
-  margaux: 'Margaux smatche avant la bûche et veille avant que quiconque ait pensé à s’inquiéter. Casque de jeune sapeur-pompier d’un côté, ballon de volley de l’autre, la Capitaine Sirène inspecte les rambardes avec un sérieux que les adultes lui envient. Si quelque chose est aux normes aujourd’hui, il y a de fortes chances que ce soit grâce à elle.'
+  mina: 'Florence, que la famille appelle Mina, règne sur les cartons avec un trench impeccable et un sourire en coin. Elle range, étiquette, et semble toujours savoir où va chaque chose. La Baronne est de celles qu’on aime avoir dans une maison un jour de Noël : rien ne traîne, sauf peut-être une énigme.',
+  maxime: 'Le Colonel RH conduit les discussions comme d’autres tiennent un interrogatoire : ordre du jour, trois stylos, et une boîte de pilules Anti-Stress de Noël à portée de main. Il négocierait avec des lutins s’il le fallait. Le 25 décembre, c’est un peu son sport.',
+  jean: 'Jean glisse à travers les journées, raquette ou planche selon la marée. Boris, roi d’la gliss a toujours l’air de sortir d’un match, chaussettes encore chaudes, sourire de tie-break. On l’imagine mal en train de comploter : il est trop occupé à lifter.',
+  edouard: 'Édouard, Le Professeur, est le plus jeune limier de la maison, et de très loin le plus précis. Il observe, il note, il relit. Il ne parle qu’en présence de son parrain, sauf quand il a déjà tout écrit, ce qui est presque toujours le cas. Son œil de lynx vaut tous les dossiers. Sans lui, la moitié des indices dormirait encore dans l’herbe : toute la brigade est fière de son analyste.',
+  audrey: 'Audrey enchaîne les kickflips et les quais de gare avec la même élégance. Planche sous le bras, un papier dans la poche, elle a le sens du timing et celui, très français, des retards. La Contrôleuse traverse Noël comme une ligne à grande vitesse.',
+  margaux: 'Margaux smatche avant la bûche et veille avant que quiconque ait pensé à s’inquiéter. Casque de jeune sapeur-pompier d’un côté, ballon de volley de l’autre, Commandant Libéro inspecte les rambardes avec un sérieux que les adultes lui envient. Si quelque chose est aux normes aujourd’hui, il y a de fortes chances que ce soit grâce à elle.'
 };
 
 const RIBBON = {
@@ -686,8 +686,8 @@ function renderVictory() {
       </ol>
       <div class="story">
         <p>Le 25 décembre 2026, entre dix heures et dix heures trente, la Bobine de Noël a quitté le projecteur. Pas pour s’enfuir bien loin.</p>
-        <p>Florence, dite Mina, la Comtesse du Carton, l’a glissée ${esc(solution.place)}. Pour signer son forfait sans écrire son nom, elle a laissé traîner ${esc(solution.object)} : un papier qui semble accuser Lady Skate, alors qu’Audrey roulait encore vers Lozanne.</p>
-        <p>Autour d’elle, chacun avait un vrai alibi. Jean liftait encore sur le court. Margaux veillait sur la passerelle, casque vissé, rambardes aux normes. Maxime négociait avec des lutins, visio interminable, sur un banc des berges. Audrey était dans le train. Et Édouard, le Cerveau Tranquille, n’avait pas quitté le canapé : il a tout vu, ou presque. Sans ses notes, une bonne moitié des indices dormirait encore dans l’herbe. C’est le meilleur analyste de cette enquête, son parrain peut le confirmer, et toute la brigade est fière de lui.</p>
+        <p>Florence, dite Mina, la Baronne, l’a glissée ${esc(solution.place)}. Pour signer son forfait sans écrire son nom, elle a laissé traîner ${esc(solution.object)} : un papier qui semble accuser La Contrôleuse, alors qu’Audrey roulait encore vers Lozanne.</p>
+        <p>Autour d’elle, chacun avait un vrai alibi. Jean, Boris, roi d’la gliss, liftait encore sur le court. Margaux, Commandant Libéro, veillait sur la passerelle, casque vissé, rambardes aux normes. Maxime, le Colonel RH, négociait avec des lutins, visio interminable, sur un banc des berges. Audrey était dans le train. Et Édouard, Le Professeur, n’avait pas quitté le canapé : il a tout vu, ou presque. Sans ses notes, une bonne moitié des indices dormirait encore dans l’herbe. C’est le meilleur analyste de cette enquête, son parrain peut le confirmer, et toute la brigade est fière de lui.</p>
         <p>Le carton Corse ne gardait que des flèches et une carte postale. La planche de skimboard dormait dans les roseaux. Le casque était sur une tête honnête. Les pilules Anti-Stress n’ont stressé personne. Ni le projecteur, ni la passerelle, ni les berges, ni le pas de tir : la seule cachette encore possible était au jardin, sous un meuble que l’œil de lynx d’Édouard, depuis le salon, ne pouvait pas voir.</p>
         <p>Mina n’a pas emporté le film pour le garder. Elle l’a mis à l’abri pour que toute la famille passe l’après-midi à chercher ensemble. Le vrai cadeau, c’était l’enquête.</p>
       </div>
@@ -721,7 +721,7 @@ function renderQG() {
     const variants = (puzzle.codeAccepted || []).filter((item) => normalize(item) !== normalize(puzzle.code));
     const names = puzzle.eliminates.map((item) => elementById(item.id).shortName).join(', ');
     return `<tr>
-      <td>${puzzle.id}. ${esc(puzzle.title)}</td>
+      <td>${puzzle.id}. ${esc(puzzle.polarTitle)}<br><span class="fine">${esc(puzzle.title)}</span></td>
       <td><strong>${esc(puzzle.code)}</strong>${variants.length ? `<br><span class="fine">${esc(variants.join(' · '))}</span>` : ''}</td>
       <td>${esc(names)}</td>
     </tr>
