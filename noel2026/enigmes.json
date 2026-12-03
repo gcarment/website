@@ -19,9 +19,7 @@
       "Épreuve 2 : 6 indices -> 6 portraits distincts": true,
       "Épreuve 2 : code SIRENE": true,
       "Épreuve 3 : 7 cases distinctes": true,
-      "Épreuve 3 : masque à 7 trous -> ROSEAUX (ordre de lecture)": true,
       "Épreuve 3 : les 7 énigmes de coordonnées donnent bien (ligne, colonne)": true,
-      "Épreuve 3 : grille 6×6, lettres de 'ROSEAUX' aux bons endroits": true,
       "Épreuve 3 : ordre d’affichage = permutation des 7 énigmes": true,
       "Épreuve 4 : logigramme 5 trains = solution unique": true,
       "Épreuve 4 : solution = solution voulue": true,
@@ -39,7 +37,9 @@
       "Épreuve 6 : aucun indice superflu": true,
       "Équipes : 5+6+6 = 17 joueurs distincts (+ MJ + complice = 19)": true,
       "ZÉRO prénom dans suspects / indices / preuves / lettre": true,
-      "aucune mention de « bobine » volée": true
+      "aucune mention de « bobine » volée": true,
+      "Épreuve 3 : masque à 7 trous -> FLOCONS (ordre de lecture)": true,
+      "Épreuve 3 : grille 6×6, lettres de 'FLOCONS' aux bons endroits": true
     },
     "allChecksPassed": true,
     "previousTitleReplaced": "L’Affaire de la Bobine de Noël"
@@ -298,7 +298,7 @@
       "eliminatedByPuzzle": null,
       "portraitSource": "suspects/margaux.jpg",
       "publicPortraitName": "suspect-06.jpg",
-      "bio": "13 ans, en seconde. Quatrième année chez les jeunes sapeurs-pompiers, et un smash de volley qui ferait taire n’importe quelle bûche un peu trop flamboyante.",
+      "bio": "15 ans, en seconde. Quatrième année chez les jeunes sapeurs-pompiers, et un smash de volley qui ferait taire n’importe quelle bûche un peu trop flamboyante.",
       "alibi": "« J’étais en intervention préventive : j’ai smatché la bûche avant qu’elle ne prenne feu ! »"
     },
     {
@@ -474,11 +474,12 @@
       "mode": "radar-chaud-froid",
       "description": "Distance en mètres jusqu’au poste, sans carte. 340 m → 120 m → 15 m « BRÛLANT ! ». Poste débloqué à ≤ 25 m.",
       "unlockRadiusMeters": 25,
-      "lat": 45.8756,
-      "lon": 4.7071,
-      "label": "Passerelle Balad’Azergues (côté Chazay)",
-      "provisional": true,
-      "tag": "[GPS provisoire à remplacer après reco]"
+      "lat": 45.86857987867598,
+      "lon": 4.710832366526243,
+      "label": "Passerelle de l’Azergues, côté Chazay (ne pas afficher aux joueurs)",
+      "provisional": false,
+      "tag": "Coordonnées réelles, relevées pour le jeu.",
+      "playerLabel": "Coordonnées masquées · À localiser au radar GPS"
     },
     "puzzle3": {
       "mode": "gps-a-trous",
@@ -500,11 +501,11 @@
       "description": "Photo très zoomée d’un détail du lieu + distance en mètres : reconnaître l’endroit exact.",
       "unlockRadiusMeters": 25,
       "placeholderPhoto": "assets/poste4-photo-mystere-placeholder.jpg",
-      "lat": 45.8771,
-      "lon": 4.7125,
+      "lat": 45.85803518818454,
+      "lon": 4.689306255985867,
       "label": "Sentier Balad’Azergues, poteau de la fiche",
-      "provisional": true,
-      "tag": "[GPS provisoire à remplacer après reco]"
+      "provisional": false,
+      "tag": "Coordonnées réelles, relevées pour le jeu."
     },
     "puzzle1": {
       "mode": "qg-envelope",
@@ -627,10 +628,10 @@
     },
     {
       "id": 2,
-      "slug": "fantome-passerelle",
-      "title": "Le fantôme de la passerelle",
+      "slug": "balise-fantome",
+      "title": "Dossier n°2 — La Balise Fantôme",
       "act": 2,
-      "location": "Passerelle de l’Azergues, Balad’Azergues (côté Chazay)",
+      "location": "Coordonnées masquées · À localiser au radar GPS",
       "durationMinutes": "12–15",
       "accessMode": "gps-radar",
       "code": "SIRENE",
@@ -657,9 +658,9 @@
           "text": "Le même cliché montre le casque de JSP bien en place sur la tête de la patrouille, sous scellés d’uniforme depuis le matin. Impossible de s’en servir pour une fausse alerte : le casque est INNOCENT."
         }
       ],
-      "prompt": "6 indices d’observation décrivent chacun un portrait de votre dossier suspects. Trouvez chaque portrait, notez son numéro de dossier et la lettre correspondante du tableau de décodage ; lisez les 6 lettres dans l’ordre des indices 1 → 6. Défi photo : imitez les poses des suspects et envoyez la photo au WhatsApp du QG.",
+      "prompt": "Six indices sont donnés dans le désordre. Chacun décrit un portrait de votre dossier, sans le nommer, et cache une lettre. Les six lettres ne forment le mot du code qu’une fois remises dans le bon ordre. Le lieu, lui, ne se devine pas : suivez uniquement le radar.",
       "material": [
-        "1 fiche A4 plastifiée fixée à la passerelle",
+        "1 fiche plastifiée au point GPS, sans écrire le nom du lieu",
         "les 6 cartes suspects de chaque brigade (déjà dans l’enveloppe)"
       ],
       "mechanic": {
@@ -674,46 +675,54 @@
         "clues": [
           {
             "n": 1,
-            "text": "Mes lunettes de soleil sont perchées sur ma tête, pas sur mon nez. Je brandis une carte vierge, et sous mon bras on aperçoit la roue d’un skateboard.",
+            "text": "Deux verres sombres me couronnent, jamais ils ne descendent sur mon nez. Je tends un rectangle qui n’a rien à dire, et sous mon coude tourne un essieu qui se passe de route.",
             "dossier": "05",
             "letter": "S"
           },
           {
             "n": 2,
-            "text": "Je serre un ballon blanc cousu de panneaux d’une main, et un casque argenté de l’autre.",
+            "text": "Une sphère cousue en quartiers de lune dans une main, une cloche d’argent dans l’autre. On me visse cette cloche quand ça chauffe, et je smatche avant de signer le rapport.",
             "dossier": "06",
             "letter": "I"
           },
           {
             "n": 3,
-            "text": "Mon tampon a un dessous rouge, et ma marinière est rayée.",
+            "text": "Mon sceau a le ventre cramoisi, et mon torse porte des raies comme une marée. Je marque les heures supplémentaires du même geste que d’autres marquent un coupable.",
             "dossier": "02",
             "letter": "R"
           },
           {
             "n": 4,
-            "text": "Une minuscule broche est épinglée sur mon revers, et je tiens contre moi une grande boîte en carton ouverte.",
+            "text": "Une épingle minuscule monte la garde sur mon revers. J’enlace un cube de carton grand ouvert, comme si une île entière y tenait encore.",
             "dossier": "01",
             "letter": "E"
           },
           {
             "n": 5,
-            "text": "Un grand C rouge est cousu sur ma veste, et je tiens une raquette en bois d’un autre temps.",
+            "text": "Une capitale écarlate est cousue sur le cœur de ma veste. Dans l’autre main, un cadre de bois qui a déjà connu d’autres étés et d’autres filets.",
             "dossier": "03",
             "letter": "N"
           },
           {
             "n": 6,
-            "text": "Une loupe dans une main, un combiné de téléphone à cadran dans l’autre.",
+            "text": "Je grossis le monde avec un cercle de laiton, et je tiens l’oreille d’un appareil à cadran, de ceux qui n’ont jamais vu d’écran.",
             "dossier": "04",
             "letter": "E"
           }
         ],
-        "selfieChallenge": "Chaque membre imite la pose d’un des 6 suspects ; photo envoyée au WhatsApp du QG (diplôme de la plus drôle)."
+        "selfieChallenge": "Chaque membre imite la pose d’un des 6 suspects ; photo envoyée au WhatsApp du QG (diplôme de la plus drôle).",
+        "displayOrder": [
+          4,
+          6,
+          1,
+          5,
+          3,
+          2
+        ]
       },
-      "whatsappHint": "Chaque indice décrit UN seul portrait : cherchez l’objet précis. Notez son numéro de dossier, puis sa lettre dans le tableau. Lisez les lettres dans l’ordre des indices 1 → 6.",
+      "whatsappHint": "Chaque indice désigne un seul portrait : cherchez le détail qui ne trompe pas. Notez la lettre indiquée, puis remettez les six lettres dans l’ordre. Ce n’est pas l’ordre affiché.",
       "hintAfterMinutes": 8,
-      "fieldNotes": "Aucun objet à préparer. Attention : plusieurs portraits ont un trench ; l’observation porte sur les petits détails (broche, tampon à dessous rouge, grand C rouge, loupe, lunettes sur la tête, ballon et casque)."
+      "fieldNotes": "Lieu réel, à ne pas annoncer aux joueurs : passerelle de l’Azergues, côté Chazay. GPS réel 45.86857987867598, 4.710832366526243. Les lettres affichées sont volontairement mélangées ; le mot reste SIRENE."
     },
     {
       "id": 3,
@@ -723,9 +732,10 @@
       "location": "Berges de l’Azergues, près du banc (complice « Témoin clé »)",
       "durationMinutes": "12–15",
       "accessMode": "gps-holes",
-      "code": "ROSEAUX",
+      "code": "FLOCONS",
       "codeAccepted": [
-        "ROSEAUX"
+        "FLOCONS",
+        "FLOCON"
       ],
       "eliminates": {
         "suspects": [],
@@ -752,7 +762,7 @@
           "text": "Le témoin a ratissé les berges brin par brin : des canards, une balle de tennis perdue et une planche. Zéro cadeau. Les cadeaux ne sont PAS sur les berges de l’Azergues."
         }
       ],
-      "prompt": "Donnez le mot de passe au témoin. Il vous remet une enveloppe : une grille de lettres 6×6, un masque vierge 6×6 identique, 7 énigmes de coordonnées et des ciseaux. Chaque énigme désigne une case (ligne 1–6, colonne A–F). Découpez les 7 cases dans le masque, posez-le sur la grille : les 7 lettres visibles, dans l’ordre de lecture, forment le code.",
+      "prompt": "Sept énigmes, sept genres, sept lettres. Résolvez-les dans l’ordre 1 → 7 : elles forment un mot de Noël. La septième ne s’entend pas, elle se voit dans le trou du masque.",
       "material": [
         "3 enveloppes (grille de lettres + masque + 7 énigmes + ciseaux)",
         "complice briefé avec bonnet + thermos",
@@ -761,12 +771,12 @@
       "mechanic": {
         "password": "Les carpes ont vu le Père Noël",
         "grid": [
-          "LESRAN",
-          "RONMFO",
-          "GDLOES",
-          "EEAIAL",
-          "EEULGN",
-          "PFRIIX"
+          "ABFDEX",
+          "LMRSTU",
+          "PQRSTO",
+          "ACDEOF",
+          "XYZNQW",
+          "SBCDEF"
         ],
         "columns": [
           "A",
@@ -778,74 +788,111 @@
         ],
         "targets": [
           {
-            "letter": "R",
+            "letter": "F",
             "row": 1,
-            "column": "D",
-            "columnIndex": 4,
-            "riddleRow": "le nombre de nez rouges de Rudolph",
-            "riddleColumn": "la lettre de l’alphabet de rang : le nombre de pattes d’un renne"
+            "column": "C",
+            "columnIndex": 3,
+            "type": "Charade"
+          },
+          {
+            "letter": "L",
+            "row": 2,
+            "column": "A",
+            "columnIndex": 1,
+            "type": "Rang dans l’alphabet"
           },
           {
             "letter": "O",
-            "row": 2,
-            "column": "B",
-            "columnIndex": 2,
-            "riddleRow": "le nombre de mitaines dans une paire",
-            "riddleColumn": "la lettre de rang : le nombre de Rois mages moins 1"
-          },
-          {
-            "letter": "S",
             "row": 3,
             "column": "F",
             "columnIndex": 6,
-            "riddleRow": "le nombre de Rois mages",
-            "riddleColumn": "la lettre de rang : le nombre de branches d’un flocon de neige"
+            "type": "Devinette de Noël"
           },
           {
-            "letter": "E",
+            "letter": "C",
             "row": 4,
-            "column": "A",
-            "columnIndex": 1,
-            "riddleRow": "le nombre de pattes d’un renne",
-            "riddleColumn": "la toute première lettre de l’alphabet"
+            "column": "B",
+            "columnIndex": 2,
+            "type": "Logique"
           },
           {
-            "letter": "A",
+            "letter": "O",
             "row": 4,
             "column": "E",
             "columnIndex": 5,
-            "riddleRow": "décembre est le 12ᵉ mois : divisez 12 par 3",
-            "riddleColumn": "la lettre de rang : le nombre de branches d’une étoile classique"
+            "type": "Anagramme"
           },
           {
-            "letter": "U",
+            "letter": "N",
             "row": 5,
-            "column": "C",
-            "columnIndex": 3,
-            "riddleRow": "le nombre de branches d’une étoile classique",
-            "riddleColumn": "la lettre de rang : le nombre de Rois mages"
+            "column": "D",
+            "columnIndex": 4,
+            "type": "Jeu de mots"
           },
           {
-            "letter": "X",
+            "letter": "S",
             "row": 6,
-            "column": "F",
-            "columnIndex": 6,
-            "riddleRow": "le 24 décembre : additionnez les chiffres du jour (2 + 4)",
-            "riddleColumn": "la lettre de rang : le nombre de branches d’un flocon de neige"
+            "column": "A",
+            "columnIndex": 1,
+            "type": "Masque découpé"
           }
         ],
         "riddleDisplayOrder": [
-          "A",
+          "F",
+          "L",
           "O",
-          "X",
-          "R",
-          "E",
-          "U",
+          "C",
+          "O",
+          "N",
           "S"
         ],
         "readingOrder": "gauche→droite, ligne après ligne",
         "maskProvenByScript": true,
-        "witnessScriptBeforePassword": "Les carpes n’ont rien vu. Circulez. Surtout vous, avec vos grands pas."
+        "witnessScriptBeforePassword": "Les carpes n’ont rien vu. Circulez. Surtout vous, avec vos grands pas.",
+        "letterClues": [
+          {
+            "n": 1,
+            "type": "Charade",
+            "letter": "F",
+            "text": "Mon premier ouvre « fanfare » et ferme « étoffe ». Mon second ne se prononce pas. Mon tout est donc mon premier : une consonne qui souffle."
+          },
+          {
+            "n": 2,
+            "type": "Rang dans l’alphabet",
+            "letter": "L",
+            "text": "Posez A = 1, B = 2, et avancez lettre après lettre. Arrêtez-vous au rang 12. Cette unique lettre ouvre « luge » et suit immédiatement K."
+          },
+          {
+            "n": 3,
+            "type": "Devinette de Noël",
+            "letter": "O",
+            "text": "Je suis ronde comme une boule du sapin et comme l’anneau d’une couronne de l’Avent. Dans « Noël », retirez le E : je suis la voyelle qui reste."
+          },
+          {
+            "n": 4,
+            "type": "Logique",
+            "letter": "C",
+            "text": "Trois consonnes se présentent : C, S et B. Écartez celle qui commence « sapin ». Écartez celle qui commence « bûche ». La dernière commence « cloche ». Laquelle gardez-vous ?"
+          },
+          {
+            "n": 5,
+            "type": "Anagramme",
+            "letter": "O",
+            "text": "Anagramme de « PROTOCOL ». Rayez P, R, T, C et L. Il reste deux fois la même lettre : n’en notez qu’une."
+          },
+          {
+            "n": 6,
+            "type": "Jeu de mots",
+            "letter": "N",
+            "text": "Je commence « neige » et je termine « sapin ». Même son, même signe. Je suis aussi la consonne que l’on entend deux fois dans « enfant »."
+          },
+          {
+            "n": 7,
+            "type": "Masque découpé",
+            "letter": "S",
+            "text": "Dernier trou du masque : ligne 6, colonne A. Ne devinez pas. Recopiez uniquement la lettre que le papier laisse voir dans ce trou."
+          }
+        ]
       },
       "gpsGapPattern": {
         "display": "45.87A2, 4.71B8",
@@ -863,7 +910,7 @@
         "provisional": true,
         "tag": "[GPS provisoire à remplacer après reco]"
       },
-      "whatsappHint": "Le mot de passe est au dos des 6 cartes rouges de l’épreuve 1. Dans l’enveloppe : chaque énigme donne une case ; découpez-les dans le masque, posez-le sur la grille, lisez les 7 lettres dans l’ordre de lecture.",
+      "whatsappHint": "Chaque énigme est d’un genre différent : charade, rang dans l’alphabet, devinette de Noël, logique, anagramme, jeu de mots, puis la lettre visible dans le dernier trou du masque. Lisez 1 → 7.",
       "hintAfterMinutes": 8,
       "fieldNotes": "Le complice ne donne l’enveloppe qu’après le mot de passe. Passages prévus : Brigade 2 (~14h55), Brigade 1 (~15h15), Brigade 3 (~15h35)."
     },
@@ -976,7 +1023,7 @@
         "unlockKeyword": "SAPIN4",
         "reversedByDefault": true,
         "button": "Remettre à l’endroit",
-        "forwardScript": "Ici le Contrôle des lutins, annonce officielle. Le train numéro huit, sept, sept, deux, a quitté la gare du Pôle Nord avec douze minutes de retard réglementaire. À son bord : La Contrôleuse, qui contrôlait les billets des rennes. Elle roulait encore pendant la préparation du vol : elle ne peut pas avoir touché aux cadeaux. J’ai aussi inspecté le dessous de la passerelle de l’Azergues : traces de roues, un gant perdu, zéro cadeau. Je répète : huit, sept, sept, deux. Fin de la communication. Joyeux Noël.",
+        "forwardScript": "Ici le Contrôle des lutins, annonce officielle. Le train numéro huit, sept, sept, deux, a quitté la gare du Pôle Nord avec douze minutes de retard réglementaire. À son bord : La Contrôleuse, qui contrôlait les billets des rennes. Elle roulait encore pendant la préparation du vol : elle ne peut pas avoir touché aux cadeaux. J’ai aussi inspecté le garage et le pied du sapin : un gant perdu, zéro cadeau. Je répète : huit, sept, sept, deux. Fin de la communication. Joyeux Noël.",
         "code": "8772",
         "recordingNote": "À ré-enregistrer : l’ancien enregistrement contenait un prénom. Voix grave de speaker de gare, ≈ 35 s, puis fichier inversé + fichier à l’endroit."
       },
@@ -1368,7 +1415,7 @@
     "codes": {
       "1": "852379",
       "2": "SIRENE",
-      "3": "ROSEAUX",
+      "3": "FLOCONS",
       "4": "8772",
       "5": "9254",
       "6": "CORSE"

@@ -1,5 +1,5 @@
 /* Cache local pour les berges : après une première ouverture, l’enquête reste disponible hors réseau. */
-const CACHE = 'cadeaux-disparus-2026-v2';
+const CACHE = 'cadeaux-disparus-2026-v3';
 
 const ASSETS = [
   './',

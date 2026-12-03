@@ -1,8 +1,8 @@
 /* L’Affaire des Cadeaux Disparus — enquête statique, données dans enigmes.json. */
 'use strict';
 
-const STORAGE_KEY = 'cadeaux-disparus-2026-v2';
-const LEGACY_KEYS = ['bobine-noel-2026', 'cadeaux-disparus-2026'];
+const STORAGE_KEY = 'cadeaux-disparus-2026-v3';
+const LEGACY_KEYS = ['bobine-noel-2026', 'cadeaux-disparus-2026', 'cadeaux-disparus-2026-v2'];
 
 let GAME = null;
 let db = { active: 0, sound: true, teams: {} };
@@ -453,8 +453,9 @@ function accessBlock(puzzle, current, meta) {
   }
   if (puzzle.accessMode === 'gps-radar') {
     const spot = GAME.gpsModes.puzzle2;
+    const shown = spot.playerLabel || spot.label;
     return `<div class="radar-wrap">${geoBlock('radar', spot.lat, spot.lon)}
-      <p class="fine">${esc(spot.label)}. ${esc(spot.tag)}</p></div>`;
+      <p class="fine">${esc(shown)}</p></div>`;
   }
   if (puzzle.accessMode === 'gps-holes') {
     const gap = puzzle.gpsGapPattern;
@@ -507,6 +508,24 @@ function renderAudio(current) {
   </div>`;
 }
 
+function renderExtraClues(puzzle) {
+  const mechanic = puzzle.mechanic || {};
+  if (Array.isArray(mechanic.clues) && mechanic.displayOrder) {
+    const byN = Object.fromEntries(mechanic.clues.map((clue) => [clue.n, clue]));
+    const items = mechanic.displayOrder.map((n) => byN[n]).filter(Boolean).map((clue) => (
+      `<li><span class="label">Lettre ${esc(clue.letter)}</span> ${esc(clue.text)}</li>`
+    )).join('');
+    return `<ol class="clue-hunt">${items}</ol><p class="fine">Ces lettres sont volontairement dans le désordre.</p>`;
+  }
+  if (Array.isArray(mechanic.letterClues)) {
+    const items = mechanic.letterClues.map((clue) => (
+      `<li><span class="label">${esc(clue.type)}</span> ${esc(clue.text)}</li>`
+    )).join('');
+    return `<ol class="clue-hunt">${items}</ol>`;
+  }
+  return '';
+}
+
 function renderHint(puzzle, current) {
   const hint = puzzle.whatsappHint;
   if (current && current.hints[puzzle.id]) {
@@ -554,6 +573,7 @@ function renderPuzzle(puzzle, current, meta) {
       body = `<div class="puzzle-body${ui.codeError[puzzle.id] ? ' shake' : ''}">
         <p class="where"><strong>Lieu.</strong> ${esc(puzzle.location)} · ${esc(puzzle.durationMinutes)} min</p>
         <pre class="consigne">${esc(puzzle.prompt)}</pre>
+        ${renderExtraClues(puzzle)}
         ${accessBlock(puzzle, current, meta)}
         <form data-code-form="${puzzle.id}">
           <label class="sr-only" for="code-${puzzle.id}">Code du dossier ${puzzle.id}</label>
@@ -755,7 +775,7 @@ function renderQG() {
     </div>
     <div class="paper">
       <h2>Les codes</h2>
-      <p class="audit-ok">Codes 1 à 5 inchangés. Mot-clé audio : ${esc(GAME.mj.audioKeyword)}. Code final : ${esc(GAME.finalCode.word)}.</p>
+      <p class="audit-ok">Mot-clé audio : ${esc(GAME.mj.audioKeyword)}. Code final : ${esc(GAME.finalCode.word)}.</p>
       ${split}
       <table class="qg-table"><thead><tr><th>Dossier</th><th>Code</th><th>Innocente</th></tr></thead><tbody>${codes}</tbody></table>
     </div>
@@ -763,7 +783,7 @@ function renderQG() {
       <table class="qg-table"><thead><tr><th>Type</th><th>Élément</th><th>Sort</th><th>Poste</th></tr></thead><tbody>${matrix}</tbody></table>
     </div>
     <div class="paper"><h2>Parcours</h2>${routes}</div>
-    <div class="paper"><h2>Coordonnées GPS provisoires</h2>${gps}</div>
+    <div class="paper"><h2>Coordonnées GPS</h2>${gps}</div>
     <div class="paper">
       <h2>Témoin</h2>
       <p><strong>Mot de passe :</strong> « ${esc(witness.mechanic.password)} »</p>

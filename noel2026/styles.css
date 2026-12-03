@@ -962,6 +962,9 @@ legend {
 .map-frame { width: 100%; height: 220px; border: 0; border-radius: 12px; margin-top: .6rem; }
 .photo-box img { width: 100%; border-radius: 12px; aspect-ratio: 4/3; object-fit: cover; }
 .alibi { margin: .45rem 0 0; font-family: var(--display); font-style: italic; }
+.clue-hunt { margin: .8rem 0; padding-left: 1.2rem; display: grid; gap: .65rem; }
+.clue-hunt li { background: white; border-radius: 12px; padding: .7rem .8rem; }
+.clue-hunt .label { display: block; margin-bottom: .2rem; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
