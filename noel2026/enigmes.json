@@ -122,15 +122,10 @@
     "thiefLetter": {
       "to": "Arthur",
       "paragraphs": [
-        "Chers détectives en pantoufles,",
-        "Pendant que vous riiez devant vos vieux films Super 8, j’ai fait le ménage : le sapin est vide, la maison est propre, et tous vos cadeaux ont pris la poudre d’escampette. Ils sont au sec, bien rangés, et ils n’y sont plus — inutile de fouiller la maison.",
-        "Si vous voulez les revoir avant la nuit, il vous faudra démasquer trois choses : QUI m’a aidé à les prendre (6 suspects), avec QUELLE RUSE (5 moyens) et OÙ ils sont cachés (5 cachettes).",
-        "Voici les règles : trois brigades, trois enveloppes. Celui qui ouvre ce paquet les distribue tout de suite. Chaque brigade file dans son QG secret, sans un bruit, et ne le dit à personne. Six épreuves vous attendent, sur la Balad’Azergues puis au jardin. Chaque épreuve réussie innocentera un ou plusieurs suspects, une ou plusieurs ruses, et une ou plusieurs cachettes. Quand il n’en restera qu’un de chaque : accusez !",
-        "Et ne comptez pas sur moi pour vous aider : j’ai un alibi en béton.",
-        "Joyeux Noël (quand même),",
-        "Le Voleur de Noël"
+        "Pendant que vous riiez devant vos vieux films Super 8, j’ai fait le ménage : le sapin est vide, la maison est propre, et tous vos cadeaux ont pris la poudre d’escampette. Ils sont au sec, bien rangés, mais plus sous le sapin ! Inutile de fouiller la maison.",
+        "Chaque brigade file dans son QG secret après avoir réuni son équipe, sans un bruit, et ne le dit à personne… puis dans le jardin."
       ],
-      "postScriptumForArthur": "P.-S. Arthur : ce paquet porte ton nom parce que tu es désormais le Maître des Enveloppes. Lis cette lettre à voix haute, puis appelle les trois noms : chacun récupère son enveloppe. Et félicitations pour ton premier rôle de détective !"
+      "postScriptumForArthur": "Arthur lit cette lettre à voix haute, puis appelle les trois enveloppes."
     },
     "finalReveal": "BRAVO, BRIGADE ! Le voleur est La Baronne ! Pour faire accuser La Contrôleuse, elle avait collé un vieux billet de TGV composté sur un sac comme fausse étiquette de bagage. Son complice, le « témoin » des berges, a fait le reste pendant la séance de cinéma : tous les cadeaux sont dans le COFFRE DE SA VOITURE ! Tout le monde dehors, direction la voiture de La Baronne !",
     "culpritExplanation": "Pour faire accuser La Contrôleuse, La Baronne a collé un vieux billet de TGV composté sur un sac comme fausse étiquette de bagage ; son complice a chargé tous les cadeaux dans le coffre de sa voiture."
@@ -252,7 +247,7 @@
       "name": "Colonel RH",
       "dossier": "02",
       "guilty": false,
-      "eliminatedByPuzzle": 3,
+      "eliminatedByPuzzle": 6,
       "portraitSource": "suspects/maxime.jpg",
       "publicPortraitName": "suspect-02.jpg",
       "bio": "45 ans, responsable RH, conscience sociale bien accrochée. Tampon à la main, dossiers sous le bras : il inspecte les heures supplémentaires comme d’autres inspectent une scène de crime.",
@@ -264,7 +259,7 @@
       "name": "Boris, roi d’la gliss",
       "dossier": "03",
       "guilty": false,
-      "eliminatedByPuzzle": 1,
+      "eliminatedByPuzzle": null,
       "portraitSource": "suspects/jean.jpg",
       "publicPortraitName": "suspect-03.jpg",
       "bio": "13 ans, champion de tie-break et partenaire de skimboard. Sourire de vainqueur, raquette d’époque et planche sous le bras : le roi d’la gliss officiel de l’Azergues.",
@@ -276,7 +271,7 @@
       "name": "Le Professeur",
       "dossier": "04",
       "guilty": false,
-      "eliminatedByPuzzle": 6,
+      "eliminatedByPuzzle": null,
       "portraitSource": "suspects/edouard.jpg",
       "publicPortraitName": "suspect-04.jpg",
       "bio": "15 ans, observateur redoutable qui ne rate rien. Œil de lynx, carnet à portée de main : c’est le meilleur analyste de cette enquête — à condition qu’il daigne parler.",
@@ -288,7 +283,7 @@
       "name": "La Contrôleuse",
       "dossier": "05",
       "guilty": false,
-      "eliminatedByPuzzle": 4,
+      "eliminatedByPuzzle": null,
       "portraitSource": "suspects/audrey.jpg",
       "publicPortraitName": "suspect-05.jpg",
       "bio": "Ex-skateuse devenue ultra-chic, la SNCF dans la peau. Lunettes sur la tête, skate sous le bras, et ce sourire de voyageuse qui a toujours douze minutes de retard réglementaire.",
@@ -297,105 +292,106 @@
     {
       "id": "libero",
       "type": "suspect",
-      "name": "Commandant Libéro",
+      "name": "Commandant des Flammes",
       "dossier": "06",
       "guilty": false,
-      "eliminatedByPuzzle": 2,
+      "eliminatedByPuzzle": null,
       "portraitSource": "suspects/margaux.jpg",
       "publicPortraitName": "suspect-06.jpg",
       "bio": "13 ans, en seconde. Quatrième année chez les jeunes sapeurs-pompiers, et un smash de volley qui ferait taire n’importe quelle bûche un peu trop flamboyante.",
       "alibi": "« J’étais en intervention préventive : j’ai smatché la bûche avant qu’elle ne prenne feu ! »"
     },
     {
-      "id": "billet-tgv",
+      "id": "magie",
       "type": "moyen",
-      "name": "Le vieux billet de TGV composté",
+      "name": "Un tour de magie",
       "guilty": true,
       "eliminatedByPuzzle": null,
-      "description": "Collé sur un sac comme fausse étiquette de bagage."
+      "description": "La vraie ruse, avouée à la fin."
     },
     {
-      "id": "carton-corse",
+      "id": "minipelle",
       "type": "moyen",
-      "name": "Le grand carton « Corse »",
+      "name": "Une minipelle pour transporter les cadeaux",
       "guilty": false,
-      "eliminatedByPuzzle": 5,
-      "description": "Un énorme carton de déménagement pour tout emballer."
+      "eliminatedByPuzzle": null,
+      "description": "Le godet du jardin, trop visible pour être le vrai moyen."
     },
     {
-      "id": "skimboard",
+      "id": "machine-temps",
       "type": "moyen",
-      "name": "La planche de skimboard",
+      "name": "Une machine à remonter dans le temps",
       "guilty": false,
-      "eliminatedByPuzzle": 3,
-      "description": "Détournée en traîneau pour glisser les paquets."
+      "eliminatedByPuzzle": null,
+      "description": "Aucun cadran, aucun levier, aucun éclair."
     },
     {
-      "id": "casque-jsp",
+      "id": "hotte",
       "type": "moyen",
-      "name": "Le casque de JSP",
+      "name": "Une hotte volée au Père Noël",
       "guilty": false,
-      "eliminatedByPuzzle": 2,
-      "description": "Pour une fausse alerte « évacuation d’urgence »."
+      "eliminatedByPuzzle": null,
+      "description": "Restée au pied du sapin, vide."
     },
     {
-      "id": "pilules",
+      "id": "lutins",
       "type": "moyen",
-      "name": "La boîte de pilules Anti-Stress",
+      "name": "Des lutins qui sont venus voler les cadeaux",
       "guilty": false,
-      "eliminatedByPuzzle": 6,
-      "description": "Pour endormir la vigilance de tout le monde."
+      "eliminatedByPuzzle": null,
+      "description": "Ils n’ont rien signé, et rien emporté."
     },
     {
-      "id": "coffre",
+      "id": "engin",
       "type": "cachette",
-      "name": "Dans le coffre d’une voiture",
+      "name": "Dans un engin mécanique",
       "guilty": true,
       "eliminatedByPuzzle": null,
-      "description": "Au sec, à l’abri des regards."
+      "description": "Libellé générique jusqu’à la fin."
     },
     {
-      "id": "garage",
+      "id": "pente",
       "type": "cachette",
-      "name": "Dans le garage (derrière le projecteur)",
+      "name": "Dans la pente du jardin",
       "guilty": false,
-      "eliminatedByPuzzle": 1,
-      "description": "Là où se tenait la séance de cinéma."
+      "eliminatedByPuzzle": null,
+      "description": "Herbe et un seau, pas de paquets."
     },
     {
-      "id": "passerelle",
+      "id": "hauteur",
       "type": "cachette",
-      "name": "Sous la passerelle de l’Azergues",
+      "name": "En hauteur",
       "guilty": false,
-      "eliminatedByPuzzle": 4,
-      "description": "Au bord de l’eau, sous les planches."
+      "eliminatedByPuzzle": null,
+      "description": "Toiles d’araignée et une guirlande."
     },
     {
-      "id": "berges",
+      "id": "sous-sol",
       "type": "cachette",
-      "name": "Sur les berges de l’Azergues",
+      "name": "Au sous-sol",
       "guilty": false,
-      "eliminatedByPuzzle": 3,
-      "description": "Parmi les roseaux et les canards."
+      "eliminatedByPuzzle": null,
+      "description": "Cave close, paillasson intact."
     },
     {
-      "id": "ping-pong",
+      "id": "locataire",
       "type": "cachette",
-      "name": "Sous la table de ping-pong",
+      "name": "Chez le locataire",
       "guilty": false,
-      "eliminatedByPuzzle": 5,
-      "description": "Sous la bâche, au fond du jardin."
+      "eliminatedByPuzzle": null,
+      "description": "La porte n’a pas bougé."
     }
   ],
   "solution": {
     "suspect": "baronne",
-    "moyen": "billet-tgv",
-    "cachette": "coffre",
+    "moyen": "magie",
+    "cachette": "engin",
     "suspectName": "La Baronne",
-    "moyenName": "Le vieux billet de TGV composté",
-    "cachetteName": "Dans le coffre d’une voiture",
+    "moyenName": "Un tour de magie",
+    "cachetteName": "Dans un engin mécanique",
+    "cachettePrecised": "le coffre de la voiture de Mina",
     "secretUntil": "16h40",
-    "cachetteNote": "Libellé volontairement générique « Dans le coffre d’une voiture » pour ne pas spoiler La Baronne ; à la révélation, tout le monde ouvre le coffre de SA voiture."
+    "cachetteNote": "Jusqu’à l’épreuve 6, le lieu reste « Dans un engin mécanique ». La confession précise le coffre de la voiture de Mina."
   },
   "eliminationMatrix": {
     "total": 13,
@@ -534,13 +530,9 @@
         "852379"
       ],
       "eliminates": {
-        "suspects": [
-          "boris"
-        ],
+        "suspects": [],
         "moyens": [],
-        "cachettes": [
-          "garage"
-        ]
+        "cachettes": []
       },
       "proofs": [
         {
@@ -647,12 +639,8 @@
         "LASIRENE"
       ],
       "eliminates": {
-        "suspects": [
-          "libero"
-        ],
-        "moyens": [
-          "casque-jsp"
-        ],
+        "suspects": [],
+        "moyens": [],
         "cachettes": []
       },
       "proofs": [
@@ -660,7 +648,7 @@
           "type": "suspect",
           "targetId": "libero",
           "title": "Rapport n°2 · Caméra de la passerelle",
-          "text": "La caméra de surveillance de la passerelle est formelle : à midi pile, Commandant Libéro, casque vissé sur la tête, effectuait sa ronde préventive sur le pont, loin de la maison. Elle est hors de cause (et les rambardes étaient aux normes, merci à elle)."
+          "text": "La caméra de surveillance de la passerelle est formelle : à midi pile, Commandant des Flammes, casque vissé sur la tête, effectuait sa ronde préventive sur le pont, loin de la maison. Elle est hors de cause (et les rambardes étaient aux normes, merci à elle)."
         },
         {
           "type": "moyen",
@@ -740,15 +728,9 @@
         "ROSEAUX"
       ],
       "eliminates": {
-        "suspects": [
-          "colonel-rh"
-        ],
-        "moyens": [
-          "skimboard"
-        ],
-        "cachettes": [
-          "berges"
-        ]
+        "suspects": [],
+        "moyens": [],
+        "cachettes": []
       },
       "proofs": [
         {
@@ -898,13 +880,9 @@
         "8772"
       ],
       "eliminates": {
-        "suspects": [
-          "controleuse"
-        ],
+        "suspects": [],
         "moyens": [],
-        "cachettes": [
-          "passerelle"
-        ]
+        "cachettes": []
       },
       "proofs": [
         {
@@ -1025,12 +1003,8 @@
       ],
       "eliminates": {
         "suspects": [],
-        "moyens": [
-          "carton-corse"
-        ],
-        "cachettes": [
-          "ping-pong"
-        ]
+        "moyens": [],
+        "cachettes": []
       },
       "proofs": [
         {
@@ -1119,23 +1093,18 @@
     {
       "id": 6,
       "slug": "carnet-du-professeur",
-      "title": "Le carnet du Professeur",
+      "title": "Le Final commun",
       "act": 3,
       "location": "Terrasse / jardin, table de ping-pong",
       "durationMinutes": "15–18",
       "accessMode": "return-to-base",
-      "code": "TRESOR",
+      "code": "CORSE",
       "codeAccepted": [
-        "TRESOR",
-        "LETRESOR"
+        "CORSE"
       ],
       "eliminates": {
-        "suspects": [
-          "professeur"
-        ],
-        "moyens": [
-          "pilules"
-        ],
+        "suspects": [],
+        "moyens": [],
         "cachettes": []
       },
       "proofs": [
@@ -1152,7 +1121,7 @@
           "text": "La boîte de pilules Anti-Stress est restée près du Professeur toute la matinée, scellés intacts : personne n’a pu endormir la vigilance de qui que ce soit avec. La boîte est INNOCENTE."
         }
       ],
-      "prompt": "Étape 1 : faites tomber les 3 gobelets avec des balles de ping-pong (ou réussissez 10 échanges collectifs) pour ouvrir l’enveloppe du Professeur scotchée sous le filet. Étape 2 : résolvez le logigramme 6 suspects × 6 rôles secrets de Noël × 6 sports avec 12 indices. Question finale : l’initiale du sport de chaque suspect, dans l’ordre des dossiers 01 → 06, forme le code.",
+      "prompt": "Les trois brigades sont réunies. Trois clés, dans l’ordre : le défi de fléchettes des enfants, la fausse piste de la minipelle, puis l’assemblage du code.",
       "material": [
         "3 enveloppes « Professeur » (logigramme + 12 indices + question) scotchées sous le filet",
         "3 gobelets plastique, balles et raquettes de ping-pong",
@@ -1182,7 +1151,7 @@
           },
           {
             "dossier": "06",
-            "nick": "Commandant Libéro"
+            "nick": "Commandant des Flammes"
           }
         ],
         "roles": [
@@ -1232,7 +1201,7 @@
           },
           {
             "n": 4,
-            "text": "Libéro ne fait pas de roller.",
+            "text": "Commandant des Flammes ne fait pas de roller.",
             "structured": [
               "C",
               5,
@@ -1260,7 +1229,7 @@
           },
           {
             "n": 7,
-            "text": "Ni Le Professeur ni Libéro ne fait d’escrime.",
+            "text": "Ni Le Professeur ni Commandant des Flammes ne fait d’escrime.",
             "structured": [
               "I",
               3,
@@ -1298,7 +1267,7 @@
           },
           {
             "n": 11,
-            "text": "Gardien des guirlandes : c’est soit La Contrôleuse, soit Libéro.",
+            "text": "Gardien des guirlandes : c’est soit La Contrôleuse, soit Commandant des Flammes.",
             "structured": [
               "F",
               5,
@@ -1355,7 +1324,7 @@
           },
           {
             "dossier": "06",
-            "nick": "Commandant Libéro",
+            "nick": "Commandant des Flammes",
             "role": "Pâtissier de la bûche",
             "sport": "Rugby",
             "initial": "R"
@@ -1376,11 +1345,11 @@
   "accusation": {
     "expected": {
       "suspect": "baronne",
-      "moyen": "billet-tgv",
-      "cachette": "coffre"
+      "moyen": "magie",
+      "cachette": "engin"
     },
-    "revealText": "BRAVO, BRIGADE ! Le voleur est La Baronne ! Pour faire accuser La Contrôleuse, elle avait collé un vieux billet de TGV composté sur un sac comme fausse étiquette de bagage. Son complice, le « témoin » des berges, a fait le reste pendant la séance de cinéma : tous les cadeaux sont dans le COFFRE DE SA VOITURE ! Tout le monde dehors, direction la voiture de La Baronne !",
-    "then": "Tout le monde court jusqu’à la voiture de La Baronne : ouverture du coffre, retrouvailles avec les cadeaux."
+    "revealText": "La Baronne a parlé. Pendant la séance Super 8, elle a sorti un tour de magie : les cadeaux ont quitté le sapin sans un bruit. Ils vous attendent dans le coffre de la voiture de Mina. Tout le monde dehors !",
+    "then": "Direction le coffre de la voiture de Mina : les cadeaux de Noël y sont tous."
   },
   "whatsapp": {
     "hintDelayDefaultMinutes": 8,
@@ -1402,7 +1371,7 @@
       "3": "ROSEAUX",
       "4": "8772",
       "5": "9254",
-      "6": "TRESOR"
+      "6": "CORSE"
     },
     "prepChecklist": "Voir Dossier MJ (PDF) pages 2 et 5"
   },
@@ -1412,5 +1381,78 @@
     "Poste 4 : l’audio est à ré-enregistrer avec le script audio.forwardScript (l’ancien contenait un prénom), puis inversé ; bouton « Remettre à l’endroit » verrouillé par SAPIN4.",
     "Les coordonnées GPS et la photo mystère sont PROVISOIRES : les remplacer après la reco (fichier : gpsModes.*).",
     "L’appli doit fonctionner hors-ligne après la première ouverture."
-  ]
+  ],
+  "brigadeRewards": {
+    "1": {
+      "fragment": "CO",
+      "byPuzzle": {
+        "1": {
+          "id": "boris",
+          "text": "Pendant la disparition, Boris, roi d’la gliss disputait un tie-break à rallonge devant une dizaine de spectateurs. On ne glisse pas à deux endroits à la fois. Il est innocent."
+        },
+        "2": {
+          "id": "professeur",
+          "text": "Le Professeur notait déjà chaque mouvement depuis le salon, sans jamais se lever. Il n’a rien pris : c’est le meilleur analyste de cette enquête, et il est innocent."
+        },
+        "3": {
+          "id": "machine-temps",
+          "text": "Aucun cadran, aucun levier, aucun éclair. Une machine à remonter dans le temps n’a pas emporté les cadeaux. Cette ruse est innocente."
+        },
+        "4": {
+          "id": "pente",
+          "text": "La pente du jardin a été descendue en ribambelle : de l’herbe, un seau, zéro cadeau. Ce n’est pas la cachette."
+        }
+      }
+    },
+    "2": {
+      "fragment": "RS",
+      "byPuzzle": {
+        "1": {
+          "id": "controleuse",
+          "text": "La Contrôleuse roulait encore, avec son retard réglementaire. On ne vide pas un sapin depuis un wagon. Elle est innocente."
+        },
+        "2": {
+          "id": "minipelle",
+          "text": "La minipelle du jardin n’a pas bougé : siège froid, godet vide. Ce n’est pas le moyen qui a transporté les cadeaux."
+        },
+        "3": {
+          "id": "hotte",
+          "text": "La hotte du Père Noël est restée au pied du sapin, vide et bien visible. Cette ruse est innocente."
+        },
+        "4": {
+          "id": "sous-sol",
+          "text": "Le sous-sol a été visité de l’escalier à la cave : étagères, pénombre, zéro paquet. Ce n’est pas la cachette."
+        }
+      }
+    },
+    "3": {
+      "fragment": "E",
+      "byPuzzle": {
+        "1": {
+          "id": "libero",
+          "text": "Commandant des Flammes veillait, casque à portée, loin des sacs. Elle est innocente, et sa ronde était aux normes."
+        },
+        "2": {
+          "id": "lutins",
+          "text": "Les lutins n’ont signé aucun procès-verbal d’enlèvement. Ils ne sont pas venus voler les cadeaux. Cette ruse est innocente."
+        },
+        "3": {
+          "id": "hauteur",
+          "text": "En hauteur : des toiles d’araignée et une guirlande, rien d’autre. Les cadeaux ne sont pas perchés."
+        },
+        "4": {
+          "id": "locataire",
+          "text": "Chez le locataire, la porte n’a pas bougé et le paillasson est intact. Ce n’est pas la cachette."
+        }
+      }
+    }
+  },
+  "finalCode": {
+    "fragments": {
+      "1": "CO",
+      "2": "RS",
+      "3": "E"
+    },
+    "word": "CORSE"
+  }
 }

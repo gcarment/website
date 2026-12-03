@@ -1,8 +1,8 @@
 /* L’Affaire des Cadeaux Disparus — enquête statique, données dans enigmes.json. */
 'use strict';
 
-const STORAGE_KEY = 'cadeaux-disparus-2026';
-const LEGACY_KEYS = ['bobine-noel-2026'];
+const STORAGE_KEY = 'cadeaux-disparus-2026-v2';
+const LEGACY_KEYS = ['bobine-noel-2026', 'cadeaux-disparus-2026'];
 
 let GAME = null;
 let db = { active: 0, sound: true, teams: {} };
@@ -78,6 +78,9 @@ function blankProgress() {
     attempts: 0,
     audioUnlocked: false,
     holesUnlocked: false,
+    pooled: false,
+    cle1: false,
+    cle2: false,
     updatedAt: Date.now()
   };
 }
@@ -92,6 +95,9 @@ function heal(progress) {
   progress.attempts = progress.attempts || 0;
   progress.audioUnlocked = !!progress.audioUnlocked;
   progress.holesUnlocked = !!progress.holesUnlocked;
+  progress.pooled = !!progress.pooled;
+  progress.cle1 = !!progress.cle1;
+  progress.cle2 = !!progress.cle2;
   return progress;
 }
 
@@ -129,14 +135,31 @@ function routeIds(meta) {
 
 function eliminatedMap(current) {
   const map = {};
-  if (!current) return map;
-  GAME.puzzles.forEach((puzzle) => {
-    if (!current.solved[puzzle.id]) return;
-    ['suspects', 'moyens', 'cachettes'].forEach((key) => {
-      (puzzle.eliminates[key] || []).forEach((id) => { map[id] = puzzle.id; });
+  const meta = teamMeta();
+  if (!current || !meta || !GAME.brigadeRewards) return map;
+  const add = (brigadeN, fromOthers) => {
+    const pack = GAME.brigadeRewards[String(brigadeN)];
+    Object.entries(pack.byPuzzle).forEach(([puzzleId, reward]) => {
+      if (fromOthers || current.solved[puzzleId]) map[reward.id] = fromOthers ? 'commun' : Number(puzzleId);
     });
-  });
+  };
+  add(meta.n, false);
+  if (current.pooled) [1, 2, 3].forEach((n) => { if (n !== meta.n) add(n, true); });
+  if (current.cle2) map['colonel-rh'] = 6;
   return map;
+}
+
+function rewardFor(elementId) {
+  if (!GAME.brigadeRewards) return null;
+  for (const pack of Object.values(GAME.brigadeRewards)) {
+    for (const reward of Object.values(pack.byPuzzle)) {
+      if (reward.id === elementId) return reward;
+    }
+  }
+  if (elementId === 'colonel-rh') {
+    return { text: 'L’enveloppe de la minipelle est formelle : le coupable adore passer ses étés en Corse. Colonel RH est innocent. C’est le dernier nom à quitter le carnet.' };
+  }
+  return null;
 }
 
 function tally(map) {
@@ -162,11 +185,10 @@ function statusOf(element, map, won) {
 }
 
 function proofFor(id) {
-  for (const puzzle of GAME.puzzles) {
-    const proof = (puzzle.proofs || []).find((item) => item.targetId === id);
-    if (proof) return { puzzle, proof };
-  }
-  return null;
+  const reward = rewardFor(id);
+  if (!reward) return null;
+  const element = elementById(id);
+  return { proof: { title: element ? element.name : id, text: reward.text } };
 }
 
 function accepts(puzzle, input) {
@@ -268,14 +290,67 @@ function routeStrip(meta, current) {
 
 function readyBanner(current) {
   if (!current) return '';
-  const left = tally(eliminatedMap(current));
   if (current.won) {
-    return '<div class="banner ready"><p>Affaire classée. <a href="#victoire">Revoir la révélation</a></p></div>';
+    return '<div class="banner ready"><p>Affaire classée. <a href="#victoire">Revoir la confession</a></p></div>';
   }
-  if (allSolved(current) && left.suspect === 1 && left.moyen === 1 && left.cachette === 1) {
-    return '<div class="banner ready"><p>Les six dossiers sont ouverts. Il ne reste qu’un suspect, qu’une ruse et qu’une cachette.</p></div>';
+  if (current.cle2) {
+    return '<div class="banner ready"><p>Il ne reste que La Baronne, un tour de magie, et un engin mécanique. Assemblez le mot des trois fragments.</p></div>';
+  }
+  if (current.pooled) {
+    return '<div class="banner ready"><p>Mise en commun faite. Le Final commun départage encore Colonel RH.</p></div>';
+  }
+  if (current.solved[5]) {
+    return '<div class="banner"><p>Votre fragment est là. Les trois brigades doivent mettre leurs pistes en commun.</p></div>';
   }
   return '';
+}
+
+function poolCard(current, meta) {
+  if (!current || !meta || !current.solved[5]) return '';
+  const pack = GAME.brigadeRewards[String(meta.n)];
+  const mine = Object.values(pack.byPuzzle).map((reward) => elementById(reward.id).name);
+  if (!current.pooled) {
+    return `<section class="paper" data-screen="mise-en-commun">
+      <h2>Mise en commun des 3 brigades</h2>
+      <p>Aucune brigade ne peut finir seule. Vous avez innocenté : ${mine.map((name) => esc(name)).join(' · ')}.</p>
+      <p>Votre fragment : <strong>${esc(pack.fragment)}</strong>. Les autres apportent le reste du mot, et huit autres pistes.</p>
+      <button type="button" class="btn btn-gold" data-action="pool">Mettre en commun</button>
+    </section>`;
+  }
+  return `<section class="paper" data-screen="mise-en-commun">
+    <h2>Mise en commun des 3 brigades</h2>
+    <p>Les 12 pistes sont au carnet. Il reste :</p>
+    <ul>
+      <li>2 suspects : La Baronne et Colonel RH</li>
+      <li>1 ruse : Un tour de magie</li>
+      <li>1 cachette : Dans un engin mécanique</li>
+    </ul>
+    <p>Fragments : <strong>CO</strong> + <strong>RS</strong> + <strong>E</strong>. Le vôtre est ${esc(pack.fragment)}.</p>
+  </section>`;
+}
+
+function renderFinal(current, meta) {
+  if (!current || !meta) return '<p>Choisissez d’abord votre brigade.</p>';
+  if (current.won) return '<p>La confession est ouverte. <a href="#victoire">La lire ensemble</a>.</p>';
+  if (!current.solved[5] || !current.pooled) {
+    return '<p>Le Final commun commence quand les trois brigades ont mis en commun les douze pistes de la Balad’ et du jardin.</p>';
+  }
+  const cle1 = current.cle1
+    ? `<div class="password-card"><p>Clé 1 — Défi des enfants au jeu de fléchettes</p><p>Les cinq enfants ont joué ensemble et atteint la cible du groupe. Le QG vous remet la Clé 1 : elle indique la minipelle du jardin.</p></div>`
+    : `<button type="button" class="btn btn-gold" data-action="cle1">Les cinq enfants ont atteint la cible</button>`;
+  const cle2 = !current.cle1 ? '' : current.cle2
+    ? `<div class="password-card"><p>Clé 2 — Fausse piste de la minipelle</p><p>Bien essayé, mais ce n’est pas cet engin mécanique-là ! En revanche, voici un dernier témoignage : le coupable adore passer ses étés en Corse…</p><p><strong>Colonel RH est innocenté. Il ne reste que La Baronne.</strong></p></div>`
+    : `<button type="button" class="btn btn-gold" data-action="cle2">Lire l’enveloppe sur la minipelle</button>`;
+  const cle3 = current.cle2 ? `<form data-corse-form>
+      <p>Clé 3 — Assemblez les fragments des trois brigades.</p>
+      <p class="password-phrase">CO + RS + E</p>
+      <div class="code-row">
+        <input name="reponse" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Le mot assemblé" aria-label="Code final">
+        <button class="btn btn-green" type="submit">Ouvrir la confession</button>
+      </div>
+      ${ui.codeError[6] ? `<p class="msg-error">${esc(ui.codeError[6])}</p>` : ''}
+    </form>` : '';
+  return `<p class="where"><strong>Les trois brigades ensemble.</strong></p>${cle1}${cle2}${cle3}`;
 }
 
 function renderHome(current, meta) {
@@ -287,7 +362,7 @@ function renderHome(current, meta) {
   const guide = meta ? `<div class="paper" style="margin-top:1rem">
       <h2>Votre QG</h2>
       <p><strong>${esc(meta.qg)}</strong></p>
-      <p class="fine">Balad’Azergues dans cet ordre : ${meta.outdoorOrder.join(' → ')}. Puis le jardin : ${meta.then.join(' → ')}.</p>
+      <p class="fine">Balad’Azergues dans cet ordre : ${meta.outdoorOrder.join(' → ')}, puis dans le jardin : ${meta.then.join(' → ')}.</p>
       ${routeStrip(meta, current)}
       <div class="btn-row"><a class="btn btn-gold" href="#enigmes">Ouvrir les dossiers</a></div>
     </div>` : '';
@@ -305,6 +380,8 @@ function renderHome(current, meta) {
         <p class="kicker" style="color:var(--laiton-deep)">${esc(game.subtitle)}</p>
         <p>Pendant que toute la famille regardait un vieux film Super 8 dans le garage, tous les cadeaux sous le sapin du salon ont disparu. À la place, une enveloppe scellée lance l’enquête.</p>
         <p><strong>Qui</strong> les a embarqués, <strong>par quelle ruse</strong>, et <strong>dans quelle cachette</strong> ils attendent.</p>
+        <p class="label">La lettre lue à voix haute</p>
+        ${(GAME.story.thiefLetter.paragraphs || []).map((paragraph) => `<p>${esc(paragraph)}</p>`).join('')}
         <p class="fine">QG : ${esc(game.hq.address)}. <a class="map-link" href="${esc(game.hq.mapsUrl)}" target="_blank" rel="noopener">Voir la carte</a></p>
       </div>
     </div>
@@ -454,15 +531,23 @@ function renderPuzzle(puzzle, current, meta) {
   const step = ids.indexOf(puzzle.id) + 1;
   let body = '';
   if (open) {
-    if (solved) {
-      const proofs = (puzzle.proofs || []).map((proof) => `<p class="clue"><b>${esc(proof.title)}</b>${esc(proof.text)}</p>`).join('');
+    if (puzzle.id === 6) {
+      body = `<div class="puzzle-body">${renderFinal(current, meta)}</div>`;
+    } else if (solved) {
+      const reward = meta && GAME.brigadeRewards[String(meta.n)].byPuzzle[String(puzzle.id)];
+      const proof = reward
+        ? `<p class="clue"><b>Innocenté · ${esc(elementById(reward.id).name)}</b>${esc(reward.text)}</p>`
+        : '';
+      const fragment = puzzle.id === 5
+        ? `<aside class="password-card"><p>Votre fragment du code final</p><p class="password-phrase">${esc(GAME.brigadeRewards[String(meta.n)].fragment)}</p><p>Les autres brigades ont le reste. On assemble ça ensemble.</p></aside>`
+        : '';
       const pass = puzzle.unlocks && puzzle.unlocks.witnessPassword
         ? `<aside class="password-card"><p>Mot de passe du témoin</p><p class="password-phrase">« ${esc(puzzle.unlocks.witnessPassword)} »</p><p>À murmurer sur les berges.</p></aside>`
         : '';
       const next = meta && puzzle.id === 1
         ? `<p class="fine">Prochaine étape sur la Balad’Azergues : le poste ${meta.outdoorOrder[0]}.</p>`
         : '';
-      body = `<div class="puzzle-body"><p class="seal${ui.justSolved === puzzle.id && !reducedMotion() ? ' slam' : ''}">Dossier ouvert</p>${pass}${next}${proofs}</div>`;
+      body = `<div class="puzzle-body"><p class="seal${ui.justSolved === puzzle.id && !reducedMotion() ? ' slam' : ''}">Dossier ouvert</p>${pass}${next}${proof}${fragment}</div>`;
     } else {
       const draft = ui.drafts[puzzle.id] || '';
       const numeric = /^[0-9]+$/.test(String(puzzle.code));
@@ -506,7 +591,7 @@ function renderEnigmes(current, meta) {
     ? `<aside class="password-card"><p>Mot de passe du témoin</p><p class="password-phrase">« ${esc(puzzleById(1).unlocks.witnessPassword)} »</p></aside>`
     : '';
   const intro = meta
-    ? `<p class="lede">Votre QG : ${esc(meta.qg)}. Sur la Balad’Azergues : ${meta.outdoorOrder.join(' → ')}. Puis le jardin.</p>${routeStrip(meta, current)}`
+    ? `<p class="lede">Votre QG : ${esc(meta.qg)}. Sur la Balad’Azergues : ${meta.outdoorOrder.join(' → ')}, puis dans le jardin.</p>${routeStrip(meta, current)}`
     : '<p class="lede">Choisissez une brigade sur l’accueil pour voir votre ordre.</p>';
   return `<section class="view">
     <header class="view-head">
@@ -516,6 +601,7 @@ function renderEnigmes(current, meta) {
     </header>
     ${readyBanner(current)}
     ${pass}
+    ${poolCard(current, meta)}
     ${ids.map((id) => renderPuzzle(puzzleById(id), current, meta)).join('')}
   </section>`;
 }
@@ -531,7 +617,10 @@ function renderCarnet(current) {
       const status = statusOf(element, map, won);
       const found = proofFor(element.id);
       let meta = 'Encore en jeu';
-      if (status === 'eliminated') meta = `Innocenté · dossier n°${map[element.id]}`;
+      if (status === 'eliminated') {
+        const by = map[element.id];
+        meta = by === 'commun' ? 'Innocenté · mise en commun' : `Innocenté · dossier n°${by}`;
+      }
       if (status === 'guilty') meta = 'Coupable';
       const proof = status === 'eliminated' && found
         ? `<details class="proof"><summary>Voir la preuve</summary><p>${esc(found.proof.text)}</p></details>`
@@ -584,31 +673,17 @@ function choiceButton(element, type, picked) {
   </button>`;
 }
 
-function renderAccusation(current) {
+function renderAccusation(current, meta) {
   if (current && current.won) return renderVictory();
-  const pick = current ? current.pick : { suspect: '', moyen: '', cachette: '' };
-  const groups = [
-    ['suspect', '1 · Le suspect', 'people'],
-    ['moyen', '2 · La ruse', 'wide'],
-    ['cachette', '3 · La cachette', 'wide']
-  ].map(([type, legend, klass]) => {
-    const buttons = GAME.elements.filter((element) => element.type === type)
-      .map((element) => choiceButton(element, type, pick[type])).join('');
-    return `<fieldset class="paper"><legend>${legend}</legend><div class="choices ${klass}">${buttons}</div></fieldset>`;
-  }).join('');
   return `<section class="view" data-screen="accusation">
     <header class="view-head">
       <p class="kicker">Le réquisitoire</p>
-      <h2>Porter l’accusation</h2>
-      <p class="lede">Un suspect, une ruse, une cachette.</p>
+      <h2>La mise en commun</h2>
+      <p class="lede">On n’accuse qu’une fois les trois brigades réunies, après le mot assemblé.</p>
     </header>
     ${readyBanner(current)}
-    <div class="accuse-grid">${groups}</div>
-    ${ui.accuseError ? `<div class="fail" data-accuse-msg><p>${esc(ui.accuseError)}</p></div>` : ''}
-    <div class="btn-row">
-      <button type="button" class="btn btn-green" data-action="accuse">Valider ce trio</button>
-      <a class="btn btn-ghost" href="#carnet">Revenir au carnet</a>
-    </div>
+    ${poolCard(current, meta)}
+    <div class="btn-row"><a class="btn btn-ghost" href="#enigmes">Revenir aux dossiers</a></div>
   </section>`;
 }
 
@@ -617,11 +692,11 @@ function renderVictory() {
     <div class="confetti-layer" id="confetti"></div>
     <div class="victory-card paper">
       <p class="kicker" style="color:var(--laiton-deep)">Affaire classée</p>
-      <h2>Le coffre de La Baronne</h2>
+      <h2>Le coffre de la voiture de Mina</h2>
       <ol class="trio">
         <li><span>Suspect</span>${esc(GAME.solution.suspectName)}</li>
         <li><span>Ruse</span>${esc(GAME.solution.moyenName)}</li>
-        <li><span>Cachette</span>${esc(GAME.solution.cachetteName)}</li>
+        <li><span>Cachette</span>le coffre de la voiture de Mina</li>
       </ol>
       <div class="story"><p>${esc(GAME.accusation.revealText)}</p><p>${esc(GAME.accusation.then)}</p></div>
       <p class="joy">Joyeux Noël.</p>
@@ -644,16 +719,19 @@ function renderQG() {
     </section>`;
   }
   const solution = GAME.solution;
-  const codes = GAME.puzzles.map((puzzle) => {
-    const names = ['suspects', 'moyens', 'cachettes']
-      .flatMap((key) => puzzle.eliminates[key] || [])
-      .map((id) => elementById(id).name)
-      .join(' · ');
-    return `<tr><td>${puzzle.id}. ${esc(puzzle.title)}</td><td><strong>${esc(puzzle.code)}</strong></td><td>${esc(names)}</td></tr>
-      <tr><td colspan="3" class="fine">${esc(puzzle.fieldNotes || '')}</td></tr>`;
+  const codes = GAME.puzzles.map((puzzle) => `<tr><td>${puzzle.id}. ${esc(puzzle.title)}</td><td><strong>${esc(puzzle.code)}</strong></td><td>${esc(puzzle.fieldNotes || '')}</td></tr>`).join('');
+  const split = Object.entries(GAME.brigadeRewards).map(([brigade, pack]) => {
+    const names = Object.entries(pack.byPuzzle).map(([puzzleId, reward]) => `${puzzleId}. ${elementById(reward.id).name}`).join(' · ');
+    return `<p><strong>Brigade ${brigade}</strong> — ${esc(names)}. Fragment <strong>${esc(pack.fragment)}</strong>.</p>`;
   }).join('');
+  const ownerOf = (id) => {
+    for (const [brigade, pack] of Object.entries(GAME.brigadeRewards)) {
+      if (Object.values(pack.byPuzzle).some((reward) => reward.id === id)) return `Brigade ${brigade}`;
+    }
+    return id === 'colonel-rh' ? 'Final commun' : '';
+  };
   const matrix = GAME.elements.filter((element) => !element.guilty).map((element) => `<tr>
-      <td>${esc(element.type)}</td><td>${esc(element.name)}</td><td class="tag-out">Innocenté</td><td>${element.eliminatedByPuzzle}</td>
+      <td>${esc(element.type)}</td><td>${esc(element.name)}</td><td class="tag-out">Innocenté</td><td>${esc(ownerOf(element.id))}</td>
     </tr>`).join('');
   const witness = puzzleById(3);
   const hints = Object.entries(GAME.whatsapp.hints).map(([id, text]) => `<div class="hint-line">
@@ -677,7 +755,8 @@ function renderQG() {
     </div>
     <div class="paper">
       <h2>Les codes</h2>
-      <p class="audit-ok">Contrôle : ${GAME.eliminationMatrix.formula}. Mot-clé audio : ${esc(GAME.mj.audioKeyword)}.</p>
+      <p class="audit-ok">Codes 1 à 5 inchangés. Mot-clé audio : ${esc(GAME.mj.audioKeyword)}. Code final : ${esc(GAME.finalCode.word)}.</p>
+      ${split}
       <table class="qg-table"><thead><tr><th>Dossier</th><th>Code</th><th>Innocente</th></tr></thead><tbody>${codes}</tbody></table>
     </div>
     <div class="paper"><h2>Les 13 éliminations</h2>
@@ -748,7 +827,7 @@ function renderView() {
   if (now === 'suspects') html = renderSuspects(current);
   else if (now === 'enigmes') html = renderEnigmes(current, meta);
   else if (now === 'carnet') html = renderCarnet(current);
-  else if (now === 'accusation') html = renderAccusation(current);
+  else if (now === 'accusation') html = renderAccusation(current, meta);
   else if (now === 'victoire') html = current && current.won ? renderVictory() : renderAccusation(current);
   else if (now === 'qg') html = renderQG();
   else html = renderHome(current, meta);
@@ -860,11 +939,30 @@ function submitCode(form) {
   ui.justSolved = id;
   ui.openPuzzle = id;
   ui.openTouched = true;
-  ui.fresh = ['suspects', 'moyens', 'cachettes'].flatMap((key) => puzzle.eliminates[key] || []);
+  const meta = teamMeta();
+  const reward = meta && GAME.brigadeRewards[String(meta.n)].byPuzzle[String(id)];
+  ui.fresh = reward ? [reward.id] : [];
   save();
   chime('ok');
   pendingScroll = `puzzle:${id}`;
   render();
+}
+
+function submitCorse(form) {
+  const current = progress();
+  if (!current) { requireTeam(); return; }
+  if (normalize(form.elements.reponse.value) !== 'CORSE') {
+    ui.codeError[6] = 'Ce n’est pas le mot des trois fragments.';
+    render();
+    return;
+  }
+  current.solved[6] = Date.now();
+  current.won = true;
+  delete ui.codeError[6];
+  save();
+  chime('win');
+  if (route() !== 'victoire') go('#victoire');
+  else render();
 }
 
 function submitKeyword(form) {
@@ -987,6 +1085,31 @@ function onClick(event) {
     render();
     return;
   }
+  if (action === 'pool') {
+    const current = progress();
+    if (!current) { requireTeam(); return; }
+    current.pooled = true;
+    save();
+    render();
+    return;
+  }
+  if (action === 'cle1') {
+    const current = progress();
+    if (!current) { requireTeam(); return; }
+    current.cle1 = true;
+    save();
+    render();
+    return;
+  }
+  if (action === 'cle2') {
+    const current = progress();
+    if (!current) { requireTeam(); return; }
+    current.cle2 = true;
+    ui.fresh = ['colonel-rh'];
+    save();
+    render();
+    return;
+  }
   if (action === 'accuse') { accuse(); return; }
   if (action === 'goto-qg') { go('#qg'); return; }
   if (action === 'sound-toggle') { db.sound = !db.sound; save(); paintChrome(progress()); return; }
@@ -1042,7 +1165,8 @@ function accuse() {
 
 function onSubmit(event) {
   const form = event.target;
-  if (form.matches('[data-code-form]')) { event.preventDefault(); submitCode(form); }
+  if (form.matches('[data-corse-form]')) { event.preventDefault(); submitCorse(form); }
+  else if (form.matches('[data-code-form]')) { event.preventDefault(); submitCode(form); }
   else if (form.matches('[data-keyword-form]')) { event.preventDefault(); submitKeyword(form); }
   else if (form.matches('[data-holes-form]')) { event.preventDefault(); submitHoles(form); }
   else if (form.matches('[data-qg-form]')) {
