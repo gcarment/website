@@ -815,8 +815,8 @@
         "recordingNote": "Une annonce par brigade (même voix, même code 8772, carte innocentée différente).",
         "forwardScriptByTeam": {
           "1": "Ici le Contrôle des lutins, annonce officielle. Le train numéro huit, sept, sept, deux, a quitté la gare du Pôle Nord avec douze minutes de retard réglementaire. Message pour votre brigade : les lutins-géomètres ont ratissé la pente du jardin ce matin. Des feuilles mortes, une balle perdue, zéro cadeau. Les cadeaux ne sont pas dans la pente du jardin. Je répète : huit, sept, sept, deux. Fin de la communication. Joyeux Noël.",
-          "2": "Ici le Contrôle des lutins, annonce officielle. Le train numéro huit, sept, sept, deux, a quitté la gare du Pôle Nord avec douze minutes de retard réglementaire. Message pour votre brigade : les lutins ont inspecté le sous-sol ce matin. Des bocaux de confiture, un vélo dégonflé, zéro cadeau. Les cadeaux ne sont pas au sous-sol. Je répète : huit, sept, sept, deux. Fin de la communication. Joyeux Noël.",
-          "3": "Ici le Contrôle des lutins, annonce officielle. Le train numéro huit, sept, sept, deux, a quitté la gare du Pôle Nord avec douze minutes de retard réglementaire. Message pour votre brigade : les lutins ont vérifié chez le locataire ce matin. Porte fermée à double tour, volets clos, zéro cadeau. Les cadeaux ne sont pas chez le locataire. Je répète : huit, sept, sept, deux. Fin de la communication. Joyeux Noël."
+          "2": "Ici le Contrôle des lutins, annonce officielle. Le train numéro huit, sept, sept, deux, a quitté la gare du Pôle Nord avec douze minutes de retard réglementaire. Message pour votre brigade : les lutins ont retrouvé la hotte du Père Noël au dépôt ce matin. Complètement vide, pas un seul ruban dedans. Les cadeaux n'ont pas été volés avec la hotte du Père Noël. Je répète : huit, sept, sept, deux. Fin de la communication. Joyeux Noël.",
+          "3": "Ici le Contrôle des lutins, annonce officielle. Le train numéro huit, sept, sept, deux, a quitté la gare du Pôle Nord avec douze minutes de retard réglementaire. Message pour votre brigade : le Commandant des Flammes a un alibi en béton, confirmé par la caserne toute la soirée. Le Commandant des Flammes est hors de cause. Je répète : huit, sept, sept, deux. Fin de la communication. Joyeux Noël."
         },
         "files": {
           "1": {
@@ -840,7 +840,7 @@
       },
       "whatsappHint": "Le train de 14h30 : son nom + son numéro de voie = mot-clé. Débloquez l’annonce, remettez-la à l’endroit et écoutez le numéro à 4 chiffres.",
       "hintAfterMinutes": 8,
-      "fieldNotes": "Mot-clé SAPIN4, code 8772. Annonce B1 : pente du jardin · B2 : sous-sol · B3 : chez le locataire."
+      "fieldNotes": "Mot-clé SAPIN4, code 8772. Annonce B1 : pente du jardin · B2 : une hotte volée au Père Noël · B3 : Commandant des Flammes."
     },
     {
       "id": 5,
