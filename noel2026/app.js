@@ -145,7 +145,7 @@ function eliminatedMap(current) {
   };
   add(meta.n, false);
   if (current.pooled) [1, 2, 3].forEach((n) => { if (n !== meta.n) add(n, true); });
-  if (current.cle2) { map['colonel-rh'] = 6; map['minipelle'] = 6; }
+  if (current.cle2) map['colonel-rh'] = 6;
   return map;
 }
 
@@ -156,11 +156,8 @@ function rewardFor(elementId) {
       if (reward.id === elementId) return reward;
     }
   }
-  if (elementId === 'minipelle') {
-    return { text: 'Clé 2 · Bien essayé, mais ce n’est pas cet engin mécanique-là ! La minipelle est hors de cause.' };
-  }
   if (elementId === 'colonel-rh') {
-    return { text: 'L’enveloppe de la minipelle est formelle : le coupable vient tout juste de s’installer dans un nouvel appartement, au milieu de ses cartons de déménagement. Colonel RH est innocent. Avec la minipelle, ce sont les deux dernières cartes à quitter le carnet.' };
+    return { text: 'L’enveloppe de la minipelle est formelle : le coupable vient tout juste de s’installer dans un nouvel appartement, au milieu de ses cartons de déménagement. Colonel RH est innocent. C’est le dernier nom à quitter le carnet.' };
   }
   return null;
 }
@@ -315,10 +312,10 @@ function readyBanner(current) {
     return '<div class="banner ready"><p>Affaire classée. <a href="#victoire">Revoir la confession</a></p></div>';
   }
   if (current.cle2) {
-    return '<div class="banner ready"><p>Il ne reste que La Baronne, un tour de magie, et un engin mécanique. Assemblez le mot des trois fragments.</p></div>';
+    return '<div class="banner ready"><p>Colonel RH est innocenté. Validez maintenant les trois dernières cartes : La Baronne, un tour de magie et un engin mécanique.</p></div>';
   }
   if (current.pooled) {
-    return '<div class="banner ready"><p>Mise en commun faite. Le Final commun départage encore Colonel RH et la minipelle.</p></div>';
+    return '<div class="banner ready"><p>Mise en commun faite. Assemblez la phrase des trois fragments pour départager Colonel RH et La Baronne.</p></div>';
   }
   if (current.solved[5]) {
     return '<div class="banner"><p>Votre fragment est là. Les trois brigades doivent mettre leurs pistes en commun.</p></div>';
@@ -329,49 +326,65 @@ function readyBanner(current) {
 function poolCard(current, meta) {
   if (!current || !meta || !current.solved[5]) return '';
   const pack = GAME.brigadeRewards[String(meta.n)];
-  const mine = Object.values(pack.byPuzzle).map((reward) => elementById(reward.id).name);
+  const mine = Object.values(pack.byPuzzle).filter((reward) => reward && reward.id).map((reward) => elementById(reward.id).name);
   if (!current.pooled) {
     return `<section class="paper" data-screen="mise-en-commun">
-      <h2>Mise en commun des 3 brigades</h2>
-      <p>Aucune brigade ne peut finir seule. Vous avez innocenté : ${mine.map((name) => esc(name)).join(' · ')}.</p>
-      <p>Votre fragment : <strong>${esc(pack.fragment)}</strong>. Les autres apportent le reste du mot, et ${11 - mine.length} autres pistes.</p>
-      <button type="button" class="btn btn-gold" data-action="pool">Mettre en commun</button>
+      <h2>Étape 6 · Mise en commun des 3 brigades</h2>
+      <p>Cette étape se joue ensemble, uniquement quand <strong>les 3 brigades ont terminé leurs 5 épreuves</strong>.</p>
+      <p>Vous avez innocenté : ${mine.map((name) => esc(name)).join(' · ')}.</p>
+      <p>Votre fragment : <strong>${esc(pack.fragment)}</strong>. Les autres brigades apportent les deux autres fragments et ${12 - mine.length} autres pistes.</p>
+      <button type="button" class="btn btn-gold" data-action="pool">Les 3 brigades sont réunies : mettre en commun</button>
     </section>`;
   }
   return `<section class="paper" data-screen="mise-en-commun">
-    <h2>Mise en commun des 3 brigades</h2>
-    <p>Les 11 pistes sont au carnet. Il reste :</p>
+    <h2>Étape 6 · Mise en commun des 3 brigades</h2>
+    <p>Les 12 pistes sont au carnet. Il reste :</p>
     <ul>
-      <li>2 suspects : La Baronne et Colonel RH</li>
-      <li>2 ruses : Un tour de magie et la minipelle</li>
-      <li>1 cachette : Dans un engin mécanique</li>
+      <li>2 suspects : Le Colonel RH et La Baronne</li>
+      <li>1 ruse : Un tour de magie</li>
+      <li>1 lieu : Dans un engin mécanique <em>(à roues ou à chenilles ?)</em></li>
     </ul>
-    <p>Fragments : <strong>CO</strong> + <strong>RS</strong> + <strong>E</strong>. Le vôtre est ${esc(pack.fragment)}.</p>
+    <p>Fragments : <strong>CHERCHEZ</strong> + <strong>SUR LA</strong> + <strong>MINIPELLE</strong>. Le vôtre est <strong>${esc(pack.fragment)}</strong>.</p>
   </section>`;
 }
 
 function renderFinal(current, meta) {
   if (!current || !meta) return '<p>Choisissez d’abord votre brigade.</p>';
-  if (current.won) return '<p>La confession est ouverte. <a href="#victoire">La lire ensemble</a>.</p>';
+  if (current.won) return '<p>Affaire classée. <a href="#victoire">Revoir le message vidéo de la Baronne</a>.</p>';
   if (!current.solved[5] || !current.pooled) {
-    return '<p>Le Final commun commence quand les trois brigades ont mis en commun les onze pistes de la Balad’ et du jardin.</p>';
+    return '<p><strong>Étape 6 · Mise en commun.</strong> Elle se joue ensemble, une fois que les 3 brigades ont terminé leurs 5 épreuves : ouvrez l’onglet Mise en commun et mettez vos 12 pistes en commun.</p>';
   }
-  const cle1 = current.cle1
-    ? `<div class="password-card"><p>Clé 1 — Défi des enfants au jeu de fléchettes</p><p>Les cinq enfants ont joué ensemble et atteint la cible du groupe. Le QG vous remet la Clé 1 : elle indique la minipelle du jardin.</p></div>`
-    : `<button type="button" class="btn btn-gold" data-action="cle1">Les cinq enfants ont atteint la cible</button>`;
-  const cle2 = !current.cle1 ? '' : current.cle2
-    ? `<div class="password-card"><p>Clé 2 — Fausse piste de la minipelle</p><p>Bien essayé, mais ce n’est pas cet engin mécanique-là ! En revanche, voici un dernier témoignage : le coupable vient tout juste de s’installer dans un nouvel appartement, au milieu de ses cartons de déménagement…</p><p><strong>Colonel RH est innocenté. Il ne reste que La Baronne.</strong></p></div>`
-    : `<button type="button" class="btn btn-gold" data-action="cle2">Lire l’enveloppe sur la minipelle</button>`;
-  const cle3 = current.cle2 ? `<form data-corse-form>
-      <p>Clé 3 — Assemblez les fragments des trois brigades.</p>
-      <p class="password-phrase">CO + RS + E</p>
+  const step1 = `<div class="password-card"><p>1 · Mise en commun faite</p><p>Il reste Le Colonel RH, La Baronne, Un tour de magie et Dans un engin mécanique <em>(à roues ou à chenilles ?)</em>.</p></div>`;
+  const step2 = current.cle1
+    ? `<div class="password-card"><p>2 · La phrase des trois fragments</p><p class="password-phrase">CHERCHEZ SUR LA MINIPELLE</p><p>Allez sur la minipelle du jardin : la Clé 2 vous y attend.</p></div>`
+    : `<form data-corse-form>
+      <p>2 · Assemblez les fragments des trois brigades.</p>
+      <p class="password-phrase">CHERCHEZ + SUR LA + MINIPELLE</p>
       <div class="code-row">
-        <input name="reponse" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Le mot assemblé" aria-label="Code final">
-        <button class="btn btn-green" type="submit">Ouvrir la confession</button>
+        <input name="reponse" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ex. CHERCHEZ SUR LA MINIPELLE" aria-label="Phrase assemblée">
+        <button class="btn btn-green" type="submit">Valider</button>
       </div>
       ${ui.codeError[6] ? `<p class="msg-error">${esc(ui.codeError[6])}</p>` : ''}
-    </form>` : '';
-  return `<p class="where"><strong>Les trois brigades ensemble.</strong></p>${cle1}${cle2}${cle3}`;
+    </form>`;
+  const step3 = !current.cle1 ? '' : current.cle2
+    ? `<div class="password-card"><p>Clé 2 — Fausse piste de la minipelle</p><p>Bien essayé, mais ce n’est pas cet engin mécanique-là ! En revanche, voici un dernier témoignage : le coupable vient tout juste de s’installer dans un nouvel appartement, au milieu de ses cartons de déménagement…</p><p><strong>Colonel RH est innocenté. Il ne reste que La Baronne.</strong></p></div>`
+    : `<button type="button" class="btn btn-gold" data-action="cle2">Nous avons trouvé la Clé 2 sur la minipelle</button>`;
+  const step4 = current.cle2 ? renderFinalPick(current) : '';
+  return `<p class="where"><strong>Étape 6 · Les trois brigades ensemble.</strong></p>${step1}${step2}${step3}${step4}`;
+}
+
+function renderFinalPick(current) {
+  const pick = current.pick || {};
+  const group = (type, label) => {
+    const items = GAME.elements.filter((element) => element.type === type && (element.id !== 'colonel-rh')).filter((element) => !eliminatedMap(current)[element.id]);
+    return `<div class="final-group"><p class="label">${label}</p><div class="choices">${items.map((element) => choiceButton(element, type, pick[type])).join('')}</div></div>`;
+  };
+  return `<div class="final-pick">
+    <p>3 · Validez les trois cartes finales.</p>
+    ${group('suspect', 'Le coupable')}${group('moyen', 'La ruse')}${group('cachette', 'Le lieu')}
+    <button type="button" class="btn btn-green" data-action="accuse">Valider les 3 cartes</button>
+    ${ui.accuseError ? `<p class="msg-error">${esc(ui.accuseError)}</p>` : ''}
+  </div>`;
 }
 
 function renderHome(current, meta) {
@@ -686,7 +699,7 @@ function renderCarnet(current) {
         </div>`;
       }
       return `<div class="row is-${status === 'eliminated' ? 'out' : status}" data-element="${esc(element.id)}" data-official="${status}" data-by="${map[element.id] || ''}">
-        <p class="ename">${element.card ? `N° ${esc(element.card)} · ` : ''}${esc(element.name)}</p>
+        <p class="ename">${element.card ? `N° ${esc(element.card)} · ` : ''}${esc(element.name)}${element.subtitle ? `<br><small class="esub">${esc(element.subtitle)}</small>` : ''}</p>
         <p class="row-meta">${meta}</p>
         ${actions}
         ${proof}
@@ -721,7 +734,7 @@ function choiceButton(element, type, picked) {
     ? `<img src="./portraits/${esc(element.publicPortraitName)}" alt="" width="42" height="56">`
     : '';
   return `<button type="button" class="choice" data-action="pick" data-type="${type}" data-id="${esc(element.id)}" aria-pressed="${picked === element.id ? 'true' : 'false'}">
-    ${portrait}<span><b>${esc(element.name)}</b></span>
+    ${portrait}<span><b>${esc(element.name)}</b>${element.subtitle ? `<br><small class="esub">${esc(element.subtitle)}</small>` : ''}</span>
   </button>`;
 }
 
@@ -731,7 +744,7 @@ function renderAccusation(current, meta) {
     <header class="view-head">
       <p class="kicker">Le réquisitoire</p>
       <h2>La mise en commun</h2>
-      <p class="lede">On n’accuse qu’une fois les trois brigades réunies, après le mot assemblé.</p>
+      <p class="lede">Étape 6 : on la joue ensemble, quand les 3 brigades ont terminé leurs 5 épreuves.</p>
     </header>
     ${readyBanner(current)}
     ${poolCard(current, meta)}
@@ -751,6 +764,7 @@ function renderVictory() {
         <li><span>Cachette</span>le coffre de la voiture de Mina</li>
       </ol>
       <div class="story"><p>${esc(GAME.accusation.revealText)}</p><p>${esc(GAME.accusation.then)}</p></div>
+      <div class="baronne-video"><p class="kicker" style="color:var(--laiton-deep)">Message vidéo de la Baronne</p><video controls playsinline preload="metadata" src="./video-baronne.mp4" style="width:100%;max-width:420px;border-radius:12px;display:block;margin:1rem auto;"></video></div>
       <p class="joy">Joyeux Noël.</p>
     </div>
   </section>`;
@@ -1009,18 +1023,18 @@ function submitCode(form) {
 function submitCorse(form) {
   const current = progress();
   if (!current) { requireTeam(); return; }
-  if (normalize(form.elements.reponse.value) !== 'CORSE') {
-    ui.codeError[6] = 'Ce n’est pas le mot des trois fragments.';
+  const value = normalize(form.elements.reponse.value);
+  const ok = (GAME.finalCode.accepted || []).includes(value);
+  if (!ok) {
+    ui.codeError[6] = 'Ce n’est pas la phrase des trois fragments.';
     render();
     return;
   }
-  current.solved[6] = Date.now();
-  current.won = true;
+  current.cle1 = true;
   delete ui.codeError[6];
   save();
-  chime('win');
-  if (route() !== 'victoire') go('#victoire');
-  else render();
+  chime('ok');
+  render();
 }
 
 function submitKeyword(form) {
@@ -1171,7 +1185,7 @@ function onClick(event) {
     const current = progress();
     if (!current) { requireTeam(); return; }
     current.cle2 = true;
-    ui.fresh = ['minipelle', 'colonel-rh'];
+    ui.fresh = ['colonel-rh'];
     save();
     render();
     return;
@@ -1208,7 +1222,7 @@ function accuse() {
   if (!current) { requireTeam(); return; }
   const pick = current.pick;
   if (!pick.suspect || !pick.moyen || !pick.cachette) {
-    ui.accuseError = 'Il manque un choix : un suspect, une ruse et une cachette.';
+    ui.accuseError = 'Il manque un choix : un coupable, une ruse et un lieu.';
     render();
     return;
   }
@@ -1217,6 +1231,7 @@ function accuse() {
   const ok = pick.suspect === expected.suspect && pick.moyen === expected.moyen && pick.cachette === expected.cachette;
   if (ok) {
     current.won = true;
+    current.solved[6] = Date.now();
     ui.accuseError = '';
     save();
     chime('win');

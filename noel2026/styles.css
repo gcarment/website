@@ -962,7 +962,7 @@ legend {
 .temp.t5 { background: #ffd0d4; color: #7a1f32; }
 .dist { font-family: var(--display); font-size: 2rem; }
 .map-frame { width: 100%; height: 220px; border: 0; border-radius: 12px; margin-top: .6rem; }
-.photo-box img { width: 100%; height: auto; border-radius: 12px; aspect-ratio: 4/3; object-fit: contain; }
+.photo-box img { width: 100%; border-radius: 12px; aspect-ratio: 4/3; object-fit: cover; }
 .alibi { margin: .45rem 0 0; font-family: var(--display); font-style: italic; }
 .clue-hunt { margin: .8rem 0; padding-left: 1.2rem; display: grid; gap: .65rem; }
 .clue-hunt li { background: white; border-radius: 12px; padding: .7rem .8rem; }
@@ -975,3 +975,9 @@ legend {
   }
   .guirlande i { opacity: 1; }
 }
+
+.esub { display:block; font-weight:400; font-style:italic; opacity:.8; font-size:.85em; }
+.final-pick { margin-top:1rem; }
+.final-group { margin:.6rem 0; }
+.final-group .choices { display:grid; gap:.5rem; }
+.baronne-video { margin:1rem 0; text-align:center; }
