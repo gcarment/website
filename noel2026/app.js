@@ -488,11 +488,8 @@ function accessBlock(puzzle, current, meta) {
     </div>`;
   }
   if (puzzle.accessMode === 'photo-mystery') {
-    const spot = GAME.gpsModes.puzzle4;
     return `<div class="photo-box">
-      <img src="./poste4-photo-mystere.jpg" alt="Photo mystère très zoomée du poste" width="1200" height="900">
-      <p class="fine">${esc(spot.tag)}</p>
-      ${geoBlock('distance', spot.lat, spot.lon)}
+      <img src="./poste4-photo-mystere.jpg" alt="Photo du lieu où se trouve le prochain indice" width="600" height="450">
     </div>${renderAudio(current)}`;
   }
   const note = puzzle.id === 5 ? GAME.gpsModes.returnToBase.puzzle5 : GAME.gpsModes.returnToBase.puzzle6;
