@@ -145,7 +145,7 @@ function eliminatedMap(current) {
   };
   add(meta.n, false);
   if (current.pooled) [1, 2, 3].forEach((n) => { if (n !== meta.n) add(n, true); });
-  if (current.cle2) map['colonel-rh'] = 6;
+  if (current.cle2) { map['colonel-rh'] = 6; map['minipelle'] = 6; }
   return map;
 }
 
@@ -156,8 +156,11 @@ function rewardFor(elementId) {
       if (reward.id === elementId) return reward;
     }
   }
+  if (elementId === 'minipelle') {
+    return { text: 'Clé 2 · Bien essayé, mais ce n’est pas cet engin mécanique-là ! La minipelle est hors de cause.' };
+  }
   if (elementId === 'colonel-rh') {
-    return { text: 'L’enveloppe de la minipelle est formelle : le coupable vient tout juste de s’installer dans un nouvel appartement, au milieu de ses cartons de déménagement. Colonel RH est innocent. C’est le dernier nom à quitter le carnet.' };
+    return { text: 'L’enveloppe de la minipelle est formelle : le coupable vient tout juste de s’installer dans un nouvel appartement, au milieu de ses cartons de déménagement. Colonel RH est innocent. Avec la minipelle, ce sont les deux dernières cartes à quitter le carnet.' };
   }
   return null;
 }
@@ -315,7 +318,7 @@ function readyBanner(current) {
     return '<div class="banner ready"><p>Il ne reste que La Baronne, un tour de magie, et un engin mécanique. Assemblez le mot des trois fragments.</p></div>';
   }
   if (current.pooled) {
-    return '<div class="banner ready"><p>Mise en commun faite. Le Final commun départage encore Colonel RH.</p></div>';
+    return '<div class="banner ready"><p>Mise en commun faite. Le Final commun départage encore Colonel RH et la minipelle.</p></div>';
   }
   if (current.solved[5]) {
     return '<div class="banner"><p>Votre fragment est là. Les trois brigades doivent mettre leurs pistes en commun.</p></div>';
@@ -331,7 +334,7 @@ function poolCard(current, meta) {
     return `<section class="paper" data-screen="mise-en-commun">
       <h2>Mise en commun des 3 brigades</h2>
       <p>Aucune brigade ne peut finir seule. Vous avez innocenté : ${mine.map((name) => esc(name)).join(' · ')}.</p>
-      <p>Votre fragment : <strong>${esc(pack.fragment)}</strong>. Les autres apportent le reste du mot, et huit autres pistes.</p>
+      <p>Votre fragment : <strong>${esc(pack.fragment)}</strong>. Les autres apportent le reste du mot, et ${11 - mine.length} autres pistes.</p>
       <button type="button" class="btn btn-gold" data-action="pool">Mettre en commun</button>
     </section>`;
   }
@@ -351,7 +354,7 @@ function renderFinal(current, meta) {
   if (!current || !meta) return '<p>Choisissez d’abord votre brigade.</p>';
   if (current.won) return '<p>La confession est ouverte. <a href="#victoire">La lire ensemble</a>.</p>';
   if (!current.solved[5] || !current.pooled) {
-    return '<p>Le Final commun commence quand les trois brigades ont mis en commun les douze pistes de la Balad’ et du jardin.</p>';
+    return '<p>Le Final commun commence quand les trois brigades ont mis en commun les onze pistes de la Balad’ et du jardin.</p>';
   }
   const cle1 = current.cle1
     ? `<div class="password-card"><p>Clé 1 — Défi des enfants au jeu de fléchettes</p><p>Les cinq enfants ont joué ensemble et atteint la cible du groupe. Le QG vous remet la Clé 1 : elle indique la minipelle du jardin.</p></div>`
@@ -583,6 +586,10 @@ function renderPuzzle(puzzle, current, meta) {
       } else if (reward && (puzzle.id === 3 || puzzle.id === 4)) {
         const element = elementById(reward.id);
         proof = `<p class="clue"><b>Carte N° ${esc(element.card || '')} · ${esc(element.name)}</b>Hors de cause : mettez la carte de côté et barrez-la dans votre carnet.</p>`;
+      } else if (!reward && puzzle.id >= 1 && puzzle.id <= 4) {
+        const notes = meta && GAME.brigadeRewards[String(meta.n)].noRewardNote;
+        const note = (notes && notes[String(puzzle.id)]) || 'Aucune carte innocentée à cette étape pour votre brigade : passez à la suite, chaque indice comptera pour le final !';
+        proof = `<p class="clue"><b>Pas de carte à écarter</b>${esc(note)}</p>`;
       }
       const fragment = puzzle.id === 5
         ? `<aside class="password-card"><p>Votre fragment du code final</p><p class="password-phrase">${esc(GAME.brigadeRewards[String(meta.n)].fragment)}</p><p>Les autres brigades ont le reste. On assemble ça ensemble.</p></aside>`
@@ -769,7 +776,7 @@ function renderQG() {
   const solution = GAME.solution;
   const codes = GAME.puzzles.map((puzzle) => `<tr><td>${puzzle.id}. ${esc(puzzle.title)}</td><td><strong>${esc((GAME.mj.codes && GAME.mj.codes[String(puzzle.id)]) || puzzle.code)}</strong></td><td>${esc(puzzle.fieldNotes || '')}</td></tr>`).join('');
   const split = Object.entries(GAME.brigadeRewards).map(([brigade, pack]) => {
-    const names = Object.entries(pack.byPuzzle).map(([puzzleId, reward]) => `${puzzleId}. ${elementById(reward.id).name}`).join(' · ');
+    const names = Object.entries(pack.byPuzzle).filter(([, reward]) => reward && reward.id).map(([puzzleId, reward]) => `${puzzleId}. ${elementById(reward.id).name}`).join(' · ');
     return `<p><strong>Brigade ${brigade}</strong> — ${esc(names)}. Fragment <strong>${esc(pack.fragment)}</strong>.</p>`;
   }).join('');
   const ownerOf = (id) => {
@@ -1167,7 +1174,7 @@ function onClick(event) {
     const current = progress();
     if (!current) { requireTeam(); return; }
     current.cle2 = true;
-    ui.fresh = ['colonel-rh'];
+    ui.fresh = ['minipelle', 'colonel-rh'];
     save();
     render();
     return;
