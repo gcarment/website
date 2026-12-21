@@ -1,5 +1,5 @@
 /* Cache local : après une première ouverture, l’enquête reste disponible hors réseau. */
-const CACHE = 'cadeaux-disparus-2026-v4';
+const CACHE = 'cadeaux-disparus-2026-v5';
 
 const ASSETS = [
   './',
@@ -19,7 +19,13 @@ const ASSETS = [
   './portraits/suspect-06.jpg',
   './poste4-photo-mystere.jpg',
   './audio/appel-endroit.mp3',
-  './audio/appel-envers.mp3'
+  './audio/appel-envers.mp3',
+  './audio/annonce-b1-endroit.mp3',
+  './audio/annonce-b1-envers.mp3',
+  './audio/annonce-b2-endroit.mp3',
+  './audio/annonce-b2-envers.mp3',
+  './audio/annonce-b3-endroit.mp3',
+  './audio/annonce-b3-envers.mp3'
 ];
 
 self.addEventListener('install', (event) => {
