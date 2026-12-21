@@ -340,10 +340,10 @@ function poolCard(current, meta) {
   }
   return `<section class="paper" data-screen="mise-en-commun">
     <h2>Mise en commun des 3 brigades</h2>
-    <p>Les 12 pistes sont au carnet. Il reste :</p>
+    <p>Les 11 pistes sont au carnet. Il reste :</p>
     <ul>
       <li>2 suspects : La Baronne et Colonel RH</li>
-      <li>1 ruse : Un tour de magie</li>
+      <li>2 ruses : Un tour de magie et la minipelle</li>
       <li>1 cachette : Dans un engin mécanique</li>
     </ul>
     <p>Fragments : <strong>CO</strong> + <strong>RS</strong> + <strong>E</strong>. Le vôtre est ${esc(pack.fragment)}.</p>
