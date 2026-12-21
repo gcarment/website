@@ -1,8 +1,8 @@
 /* L’Affaire des Cadeaux Disparus — enquête statique, données dans enigmes.json. */
 'use strict';
 
-const STORAGE_KEY = 'cadeaux-disparus-2026-v3';
-const LEGACY_KEYS = ['bobine-noel-2026', 'cadeaux-disparus-2026', 'cadeaux-disparus-2026-v2'];
+const STORAGE_KEY = 'cadeaux-disparus-2026-v4';
+const LEGACY_KEYS = ['bobine-noel-2026', 'cadeaux-disparus-2026', 'cadeaux-disparus-2026-v2', 'cadeaux-disparus-2026-v3'];
 
 let GAME = null;
 let db = { active: 0, sound: true, teams: {} };
@@ -157,7 +157,7 @@ function rewardFor(elementId) {
     }
   }
   if (elementId === 'colonel-rh') {
-    return { text: 'L’enveloppe de la minipelle est formelle : le coupable adore passer ses étés en Corse. Colonel RH est innocent. C’est le dernier nom à quitter le carnet.' };
+    return { text: 'L’enveloppe de la minipelle est formelle : le coupable vient tout juste de s’installer dans un nouvel appartement, au milieu de ses cartons de déménagement. Colonel RH est innocent. C’est le dernier nom à quitter le carnet.' };
   }
   return null;
 }
@@ -191,10 +191,28 @@ function proofFor(id) {
   return { proof: { title: element ? element.name : id, text: reward.text } };
 }
 
+function isUnlocked(id, current, meta) {
+  if (!current || !meta) return id === 1;
+  const ids = routeIds(meta);
+  const index = ids.indexOf(Number(id));
+  if (index <= 0) return true;
+  return ids.slice(0, index).every((prev) => current.solved[prev]);
+}
+
+function nextHintAfter(id, meta) {
+  if (!meta || !GAME.nextHints) return '';
+  const ids = routeIds(meta);
+  const index = ids.indexOf(Number(id));
+  const nextId = ids[index + 1];
+  return nextId ? (GAME.nextHints[String(nextId)] || '') : '';
+}
+
 function accepts(puzzle, input) {
   const needle = normalize(input);
   if (!needle) return false;
-  const variants = puzzle.codeAccepted && puzzle.codeAccepted.length ? puzzle.codeAccepted : [puzzle.code];
+  const meta = teamMeta();
+  const byTeam = puzzle.codeByTeam && meta ? puzzle.codeByTeam[String(meta.n)] : null;
+  const variants = byTeam && byTeam.length ? byTeam : (puzzle.codeAccepted && puzzle.codeAccepted.length ? puzzle.codeAccepted : [puzzle.code]);
   return variants.some((variant) => normalize(variant) === needle);
 }
 
@@ -339,7 +357,7 @@ function renderFinal(current, meta) {
     ? `<div class="password-card"><p>Clé 1 — Défi des enfants au jeu de fléchettes</p><p>Les cinq enfants ont joué ensemble et atteint la cible du groupe. Le QG vous remet la Clé 1 : elle indique la minipelle du jardin.</p></div>`
     : `<button type="button" class="btn btn-gold" data-action="cle1">Les cinq enfants ont atteint la cible</button>`;
   const cle2 = !current.cle1 ? '' : current.cle2
-    ? `<div class="password-card"><p>Clé 2 — Fausse piste de la minipelle</p><p>Bien essayé, mais ce n’est pas cet engin mécanique-là ! En revanche, voici un dernier témoignage : le coupable adore passer ses étés en Corse…</p><p><strong>Colonel RH est innocenté. Il ne reste que La Baronne.</strong></p></div>`
+    ? `<div class="password-card"><p>Clé 2 — Fausse piste de la minipelle</p><p>Bien essayé, mais ce n’est pas cet engin mécanique-là ! En revanche, voici un dernier témoignage : le coupable vient tout juste de s’installer dans un nouvel appartement, au milieu de ses cartons de déménagement…</p><p><strong>Colonel RH est innocenté. Il ne reste que La Baronne.</strong></p></div>`
     : `<button type="button" class="btn btn-gold" data-action="cle2">Lire l’enveloppe sur la minipelle</button>`;
   const cle3 = current.cle2 ? `<form data-corse-form>
       <p>Clé 3 — Assemblez les fragments des trois brigades.</p>
@@ -378,7 +396,7 @@ function renderHome(current, meta) {
       </div>
       <div class="paper intro">
         <p class="kicker" style="color:var(--laiton-deep)">${esc(game.subtitle)}</p>
-        <p>Pendant que toute la famille regardait un vieux film Super 8 dans le garage, tous les cadeaux sous le sapin du salon ont disparu. À la place, une enveloppe scellée lance l’enquête.</p>
+        <p>Pendant que toute la famille était occupée en dehors du salon, tous les cadeaux sous le sapin du salon ont disparu. À la place, une enveloppe scellée lance l’enquête.</p>
         <p><strong>Qui</strong> les a embarqués, <strong>par quelle ruse</strong>, et <strong>dans quelle cachette</strong> ils attendent.</p>
         <p class="label">La lettre lue à voix haute</p>
         ${(GAME.story.thiefLetter.paragraphs || []).map((paragraph) => `<p>${esc(paragraph)}</p>`).join('')}
@@ -388,7 +406,7 @@ function renderHome(current, meta) {
     <div class="paper team-block" style="margin-top:1rem">
       <h2>Quelle brigade êtes-vous ?</h2>
       <div class="team-row">${buttons}</div>
-      ${current ? `<p class="fine">${solvedCount(current)} dossier${solvedCount(current) > 1 ? 's' : ''} ouvert${solvedCount(current) > 1 ? 's' : ''} sur 6. Progression gardée sur cet appareil.</p>` : ''}
+      ${current ? `<p class="fine">${solvedCount(current)} épreuve${solvedCount(current) > 1 ? 's' : ''} validée${solvedCount(current) > 1 ? 's' : ''} sur 6. Progression gardée sur cet appareil.</p>` : ''}
     </div>
     ${guide}
   </section>`;
@@ -418,7 +436,7 @@ function renderSuspects(current) {
       </div>
       <div class="suspect-body">
         ${ribbon}
-        <p class="nick">Dossier ${esc(element.dossier)}</p>
+        <p class="nick">Carte N° ${esc(element.card || element.dossier)}</p>
         <h3>${esc(element.name)}</h3>
         <p class="bio">${esc(element.bio)}</p>
         <p class="label">Alibi</p>
@@ -462,7 +480,7 @@ function accessBlock(puzzle, current, meta) {
     return `<div class="base-note witness-card">
       <p>Pas de coordonnées. Marchez le long de la boucle de la Balad’Azergues pour croiser l’informateur, qui avance en sens inverse.</p>
       <p>Il porte <strong>un manteau long marron foncé, un chapeau et une canne</strong>.</p>
-      <p>Abordez-le et donnez-lui le mot de passe du QG. Il vous remet le masque découpé.</p>
+      <p>Abordez-le et murmurez-lui le mot de passe donné par l’appli à l’épreuve 1. Il vous remet l’enveloppe de votre brigade.</p>
       <p class="password-phrase">« ${esc(password)} »</p>
     </div>`;
   }
@@ -498,6 +516,12 @@ function renderAudio(current) {
 }
 
 function renderExtraClues(puzzle) {
+  if (Array.isArray(puzzle.appSteps)) {
+    const steps = puzzle.appSteps.map((step) => `<li>${esc(step)}</li>`).join('');
+    const phrase = puzzle.thiefPhrase ? `<aside class="password-card"><p>La phrase du Voleur</p><p class="password-phrase">« ${esc(puzzle.thiefPhrase)} »</p></aside>` : '';
+    const safety = Array.isArray(puzzle.safety) ? `<div class="hint-box"><p><strong>Sécurité de tir.</strong> ${puzzle.safety.map((line) => esc(line)).join(' ')}</p></div>` : '';
+    return `<ol class="clue-hunt">${steps}</ol>${phrase}${safety}`;
+  }
   const mechanic = puzzle.mechanic || {};
   if (Array.isArray(mechanic.clues) && mechanic.displayOrder) {
     const byN = Object.fromEntries(mechanic.clues.map((clue) => [clue.n, clue]));
@@ -534,28 +558,43 @@ function renderHint(puzzle, current) {
 
 function renderPuzzle(puzzle, current, meta) {
   const solved = !!(current && current.solved[puzzle.id]);
-  const open = ui.openPuzzle === puzzle.id;
   const ids = routeIds(meta);
   const step = ids.indexOf(puzzle.id) + 1;
+  if (!solved && !isUnlocked(puzzle.id, current, meta)) {
+    return `<article class="puzzle paper" id="dossier-${puzzle.id}" data-puzzle="${puzzle.id}" data-status="verrouille" aria-disabled="true">
+    <div class="puzzle-head" style="opacity:.55">
+      <span class="dossier-no">?</span>
+      <span class="puzzle-titles"><small>Étape ${step}</small><strong>Épreuve verrouillée</strong></span>
+      <span class="badges"><span class="badge lock">Verrouillé</span></span>
+    </div>
+    <p class="fine" style="padding:0 1rem 1rem">Elle s’ouvrira quand l’épreuve précédente sera validée.</p>
+  </article>`;
+  }
+  const open = ui.openPuzzle === puzzle.id;
   let body = '';
   if (open) {
     if (puzzle.id === 6) {
       body = `<div class="puzzle-body">${renderFinal(current, meta)}</div>`;
     } else if (solved) {
       const reward = meta && GAME.brigadeRewards[String(meta.n)].byPuzzle[String(puzzle.id)];
-      const proof = reward
-        ? `<p class="clue"><b>Innocenté · ${esc(elementById(reward.id).name)}</b>${esc(reward.text)}</p>`
-        : '';
+      let proof = '';
+      if (reward && puzzle.id === 1) {
+        proof = '<p class="clue"><b>L’alibi est au dos de vos cartes rouges</b>Relisez la phrase : elle innocente un suspect. Mettez sa carte de côté et barrez-le dans votre carnet.</p>';
+      } else if (reward && (puzzle.id === 3 || puzzle.id === 4)) {
+        const element = elementById(reward.id);
+        proof = `<p class="clue"><b>Carte N° ${esc(element.card || '')} · ${esc(element.name)}</b>Hors de cause : mettez la carte de côté et barrez-la dans votre carnet.</p>`;
+      }
       const fragment = puzzle.id === 5
         ? `<aside class="password-card"><p>Votre fragment du code final</p><p class="password-phrase">${esc(GAME.brigadeRewards[String(meta.n)].fragment)}</p><p>Les autres brigades ont le reste. On assemble ça ensemble.</p></aside>`
         : '';
       const pass = puzzle.unlocks && puzzle.unlocks.witnessPassword
-        ? `<aside class="password-card"><p>Mot de passe du témoin</p><p class="password-phrase">« ${esc(puzzle.unlocks.witnessPassword)} »</p><p>À donner à l’informateur, sur la boucle.</p></aside>`
+        ? `<aside class="password-card"><p>Mot de passe de l’informateur (épreuve 3)</p><p class="password-phrase">« ${esc(puzzle.unlocks.witnessPassword)} »</p><p>À lui murmurer quand vous le croiserez sur la boucle.</p></aside>`
         : '';
-      const next = meta && puzzle.id === 1
-        ? `<p class="fine">Prochaine étape sur la Balad’Azergues : le poste ${meta.outdoorOrder[0]}.</p>`
+      const hintText = nextHintAfter(puzzle.id, meta);
+      const next = hintText
+        ? `<aside class="password-card"><p>Indice pour la suite</p><p>${esc(hintText)}</p></aside>`
         : '';
-      body = `<div class="puzzle-body"><p class="seal${ui.justSolved === puzzle.id && !reducedMotion() ? ' slam' : ''}">Dossier ouvert</p>${pass}${next}${proof}${fragment}</div>`;
+      body = `<div class="puzzle-body"><p class="seal${ui.justSolved === puzzle.id && !reducedMotion() ? ' slam' : ''}">Épreuve validée</p>${pass}${proof}${fragment}${next}</div>`;
     } else {
       const draft = ui.drafts[puzzle.id] || '';
       const numeric = /^[0-9]+$/.test(String(puzzle.code));
@@ -567,7 +606,7 @@ function renderPuzzle(puzzle, current, meta) {
         <form data-code-form="${puzzle.id}">
           <label class="sr-only" for="code-${puzzle.id}">Code du dossier ${puzzle.id}</label>
           <div class="code-row">
-            <input id="code-${puzzle.id}" name="reponse" data-code-input="${puzzle.id}" value="${esc(draft)}" placeholder="Le code du dossier" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" inputmode="${numeric ? 'numeric' : 'text'}" enterkeyhint="go">
+            <input id="code-${puzzle.id}" name="reponse" data-code-input="${puzzle.id}" value="${esc(draft)}" placeholder="${puzzle.id === 2 ? 'Le mot trouvé' : puzzle.id === 3 ? 'Le nom de la carte' : 'Le code'}" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" inputmode="${numeric ? 'numeric' : 'text'}" enterkeyhint="go">
             <button class="btn btn-green" type="submit">Ouvrir</button>
           </div>
         </form>
@@ -583,7 +622,7 @@ function renderPuzzle(puzzle, current, meta) {
         <small>Étape ${step} · ${esc(puzzle.durationMinutes)} min</small>
         <strong>${esc(puzzle.title)}</strong>
       </span>
-      <span class="badges">${solved ? '<span class="badge ok">Résolu</span>' : '<span class="badge lock">Verrouillé</span>'}</span>
+      <span class="badges">${solved ? '<span class="badge ok">Résolu</span>' : '<span class="badge lock">À résoudre</span>'}</span>
     </button>
     ${body}
   </article>`;
@@ -597,7 +636,7 @@ function renderEnigmes(current, meta) {
     ui.openTouched = true;
   }
   const pass = current && current.solved[1]
-    ? `<aside class="password-card"><p>Mot de passe du témoin</p><p class="password-phrase">« ${esc(puzzleById(1).unlocks.witnessPassword)} »</p></aside>`
+    ? `<aside class="password-card"><p>Mot de passe de l’informateur</p><p class="password-phrase">« ${esc(puzzleById(1).unlocks.witnessPassword)} »</p></aside>`
     : '';
   const intro = meta
     ? `<p class="lede">Votre QG : ${esc(meta.qg)}. Sur la Balad’Azergues : ${meta.outdoorOrder.join(' → ')}, puis dans le jardin.</p>${routeStrip(meta, current)}`
@@ -605,7 +644,7 @@ function renderEnigmes(current, meta) {
   return `<section class="view">
     <header class="view-head">
       <p class="kicker">Carnet de terrain</p>
-      <h2>Les six dossiers</h2>
+      <h2>Les épreuves</h2>
       ${intro}
     </header>
     ${readyBanner(current)}
@@ -643,7 +682,7 @@ function renderCarnet(current) {
         </div>`;
       }
       return `<div class="row is-${status === 'eliminated' ? 'out' : status}" data-element="${esc(element.id)}" data-official="${status}" data-by="${map[element.id] || ''}">
-        <p class="ename">${esc(element.name)}</p>
+        <p class="ename">${element.card ? `N° ${esc(element.card)} · ` : ''}${esc(element.name)}</p>
         <p class="row-meta">${meta}</p>
         ${actions}
         ${proof}
@@ -728,7 +767,7 @@ function renderQG() {
     </section>`;
   }
   const solution = GAME.solution;
-  const codes = GAME.puzzles.map((puzzle) => `<tr><td>${puzzle.id}. ${esc(puzzle.title)}</td><td><strong>${esc(puzzle.code)}</strong></td><td>${esc(puzzle.fieldNotes || '')}</td></tr>`).join('');
+  const codes = GAME.puzzles.map((puzzle) => `<tr><td>${puzzle.id}. ${esc(puzzle.title)}</td><td><strong>${esc((GAME.mj.codes && GAME.mj.codes[String(puzzle.id)]) || puzzle.code)}</strong></td><td>${esc(puzzle.fieldNotes || '')}</td></tr>`).join('');
   const split = Object.entries(GAME.brigadeRewards).map(([brigade, pack]) => {
     const names = Object.entries(pack.byPuzzle).map(([puzzleId, reward]) => `${puzzleId}. ${elementById(reward.id).name}`).join(' · ');
     return `<p><strong>Brigade ${brigade}</strong> — ${esc(names)}. Fragment <strong>${esc(pack.fragment)}</strong>.</p>`;
@@ -781,7 +820,7 @@ function renderQG() {
       ${(witness.proofs || []).map((proof) => `<p class="clue"><b>${esc(proof.title)}</b>${esc(proof.text)}</p>`).join('')}
     </div>
     <div class="paper"><h2>Indices WhatsApp</h2>${hints}</div>
-    <div class="paper"><h2>Script du contrôleur</h2><pre class="script">${esc(puzzleById(4).audio.forwardScript)}</pre></div>
+    <div class="paper"><h2>Annonces du contrôleur</h2>${Object.entries(puzzleById(4).audio.forwardScriptByTeam || { 1: puzzleById(4).audio.forwardScript }).map(([n, text]) => `<p><strong>Brigade ${esc(n)}</strong></p><pre class="script">${esc(text)}</pre>`).join('')}</div>
     <div class="paper">
       <h2>Réinitialiser la partie</h2>
       ${ui.confirmReset
@@ -938,8 +977,13 @@ function submitCode(form) {
   const current = progress();
   if (!current) { requireTeam(); return; }
   const puzzle = puzzleById(id);
+  if (!isUnlocked(id, current, teamMeta())) {
+    ui.codeError[id] = 'Validez d’abord l’épreuve précédente.';
+    render();
+    return;
+  }
   if (!accepts(puzzle, value)) {
-    ui.codeError[id] = 'Ce code ne correspond pas à ce dossier.';
+    ui.codeError[id] = id === 3 ? 'Ce n’est pas la carte désignée par votre grille.' : 'Ce n’est pas la bonne réponse pour cette épreuve.';
     render();
     return;
   }
@@ -1022,6 +1066,12 @@ function playAudio(which) {
     return;
   }
   other.pause();
+  const meta = teamMeta();
+  const files = puzzleById(4).audio.files;
+  if (meta && files && files[String(meta.n)]) {
+    const wanted = files[String(meta.n)][which];
+    if (target.getAttribute('src') !== wanted) target.setAttribute('src', wanted);
+  }
   playingClip = which;
   target.currentTime = 0;
   const promise = target.play();
@@ -1059,6 +1109,7 @@ function onClick(event) {
   if (action === 'select-team') { selectTeam(button.dataset.id); return; }
   if (action === 'toggle-puzzle') {
     const id = Number(button.dataset.id);
+    if (!isUnlocked(id, progress(), teamMeta()) && !(progress() && progress().solved[id])) return;
     ui.openTouched = true;
     ui.openPuzzle = ui.openPuzzle === id ? null : id;
     render();
