@@ -556,7 +556,7 @@
         "witnessPassword": "Les carpes ont vu le Père Noël",
         "nextOutdoorLocation": "selon la brigade (voir teams[].route)"
       },
-      "whatsappHint": "Comptez d’abord : il doit y avoir 20 cartes. Une paire, ce n’est pas seulement deux cartes de même valeur : il faut aussi la même couleur, toutes les deux rouges ou toutes les deux noires. Un cœur et un pique de même valeur restent en jeu. Après les trois filtres, il doit rester exactement 6 cartes. Au dos des 14 cartes écartées, les phrases sont trompeuses.",
+      "whatsappHint": "Les figures, ce sont seulement les valets, les dames et les rois : il doit y en avoir 4. Une paire exige la même valeur et la même couleur : deux cœurs identiques s’annulent, un cœur et un pique de même valeur restent. Ensuite, tout ce qui est encore noir s’écarte. S’il ne reste pas 6 cartes, un filtre a été sauté. Ne retournez que ces 6 cartes : les autres phrases mentent.",
       "hintAfterMinutes": 6,
       "fieldNotes": "Code commun 852379. 20 cartes, trois filtres. La phrase au dos des 6 cartes conservées innocente une carte différente par brigade ; l’appli donne le mot de passe de l’informateur."
     },
@@ -582,7 +582,7 @@
         "les 16 cartes d’enquête et la galerie des 18 portraits (déjà dans l’enveloppe)"
       ],
       "mechanic": {},
-      "whatsappHint": "Ne partez pas de la galerie au hasard : la fiche montre déjà les portraits utiles. Pour chaque charade, trouvez l’objet que le personnage tient ou porte, puis ne gardez que la première lettre de cet objet. Recopiez ensuite les lettres dans l’ordre 1, 2, 3… jusqu’à la dernière charade, sans les mélanger.",
+      "whatsappHint": "Si une charade bloque, lisez-la jusqu’au « tout » : c’est presque toujours un objet que le personnage tient ou porte. Une charade peut n’avoir aucun portrait : elle se résout alors uniquement avec ses petits mots. Le mot final se tape sans accent, même si une lettre en porte un.",
       "hintAfterMinutes": 8,
       "fieldNotes": "3 fiches plastifiées au point GPS (B1, B2, B3). Mots : B1 PROFESSEUR · B2 SOUSSOL · B3 LUTINS. Charades sur les portraits, première lettre, ordre des numéros.",
       "codeByTeam": {
@@ -635,7 +635,7 @@
           "3": "HAUTEUR"
         }
       },
-      "whatsappHint": "Chaque énigme donne une case : une colonne (A à F) et une ligne (1 à 6). Rien n’oblige à les résoudre dans l’ordre. Une fois toutes les cases de votre enveloppe entourées, le mot se lit dans la grille, ligne par ligne, de gauche à droite. La brigade 2 a 11 énigmes ; les brigades 1 et 3 en ont 7.",
+      "whatsappHint": "Si une énigme résiste, passez à la suivante : le mot se construit avec toutes les cases, pas dans l’ordre des questions. Relisez l’exemple de la fiche : une case comme C4 croise la colonne C et la ligne 4. Dans les calculs, le point d’exclamation est une factorielle, et le symbole √ demande une racine carrée.",
       "hintAfterMinutes": 8,
       "fieldNotes": "Le complice remet l’enveloppe B1/B2/B3. Mots : B1 MACHINE · B2 CONTROLEUSE · B3 HAUTEUR. B1 et B3 : 7 énigmes ; B2 : 11 énigmes.",
       "codeByTeam": {
@@ -946,9 +946,9 @@
   "whatsapp": {
     "hintDelayDefaultMinutes": 8,
     "hints": {
-      "1": "Comptez d’abord : il doit y avoir 20 cartes. Une paire, ce n’est pas seulement deux cartes de même valeur : il faut aussi la même couleur, toutes les deux rouges ou toutes les deux noires. Un cœur et un pique de même valeur restent en jeu. Après les trois filtres, il doit rester exactement 6 cartes. Au dos des 14 cartes écartées, les phrases sont trompeuses.",
-      "2": "Ne partez pas de la galerie au hasard : la fiche montre déjà les portraits utiles. Pour chaque charade, trouvez l’objet que le personnage tient ou porte, puis ne gardez que la première lettre de cet objet. Recopiez ensuite les lettres dans l’ordre 1, 2, 3… jusqu’à la dernière charade, sans les mélanger.",
-      "3": "Chaque énigme donne une case : une colonne (A à F) et une ligne (1 à 6). Rien n’oblige à les résoudre dans l’ordre. Une fois toutes les cases de votre enveloppe entourées, le mot se lit dans la grille, ligne par ligne, de gauche à droite. La brigade 2 a 11 énigmes ; les brigades 1 et 3 en ont 7.",
+      "1": "Les figures, ce sont seulement les valets, les dames et les rois : il doit y en avoir 4. Une paire exige la même valeur et la même couleur : deux cœurs identiques s’annulent, un cœur et un pique de même valeur restent. Ensuite, tout ce qui est encore noir s’écarte. S’il ne reste pas 6 cartes, un filtre a été sauté. Ne retournez que ces 6 cartes : les autres phrases mentent.",
+      "2": "Si une charade bloque, lisez-la jusqu’au « tout » : c’est presque toujours un objet que le personnage tient ou porte. Une charade peut n’avoir aucun portrait : elle se résout alors uniquement avec ses petits mots. Le mot final se tape sans accent, même si une lettre en porte un.",
+      "3": "Si une énigme résiste, passez à la suivante : le mot se construit avec toutes les cases, pas dans l’ordre des questions. Relisez l’exemple de la fiche : une case comme C4 croise la colonne C et la ligne 4. Dans les calculs, le point d’exclamation est une factorielle, et le symbole √ demande une racine carrée.",
       "4": "Sur place, la fiche mélange 5 trains, 5 horaires et 5 voies. Un seul train est celui du Père Noël : celui de 14h30. Assemblez son nom et son numéro de voie, sans espace, pour ouvrir l’annonce. Écoutez-la ensuite à l’endroit : le code est le numéro à 4 chiffres qu’elle répète.",
       "5": "Cinq papiers peuvent sortir des ballons blancs et or, mais la phrase du Voleur n’en cite que quatre. Un symbole est un leurre : ne le mettez pas dans le code. Relisez la phrase à voix haute et notez les symboles dans l’ordre où ils apparaissent.",
       "6": "Chaque brigade n’a innocenté que 4 cartes : réunissez les 12 sur un même carnet. Les trois fragments se lisent dans l’ordre des brigades 1, puis 2, puis 3. La phrase vous envoie chercher une enveloppe : lisez-la avant de départager les deux suspects encore en jeu."
