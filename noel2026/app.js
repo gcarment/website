@@ -1208,6 +1208,16 @@ function onClick(event) {
     ui.resetDone = true;
     ui.openTouched = false;
     render();
+    return;
+  }
+  if (action === 'quick-reset') {
+    if (!window.confirm('Réinitialiser toute la partie sur cet appareil et revenir au début ?')) return;
+    db = { active: 0, sound: db.sound, teams: {} };
+    save();
+    ui.confirmReset = false;
+    ui.resetDone = false;
+    go('#accueil');
+    render();
   }
 }
 
@@ -1278,6 +1288,11 @@ document.addEventListener('input', (event) => {
 window.addEventListener('hashchange', () => { pendingScroll = 'top'; render(); });
 
 async function boot() {
+  if (new URLSearchParams(window.location.search).get('reset') === '1') {
+    localStorage.removeItem(STORAGE_KEY);
+    LEGACY_KEYS.forEach((key) => localStorage.removeItem(key));
+    history.replaceState(null, '', window.location.pathname + '#accueil');
+  }
   load();
   ui.qgUnlocked = sessionStorage.getItem('cadeaux-qg') === '1';
   try {
