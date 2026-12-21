@@ -46,7 +46,8 @@
     "allChecksPassed": true,
     "previousTitleReplaced": "L’Affaire de la Bobine de Noël",
     "update": "16/12/2026 : 16 cartes numérotées dans l’enveloppe, verrouillage séquentiel par circuit, épreuves 2 et 3 propres à chaque brigade, annonce de l’épreuve 4 par brigade, épreuve 5 entièrement dans l’appli.",
-    "update21": "21/12/2026 : données du 18/12 validées (E2 B2 SOUSSOL, E3 B2 CONTROLEUSE, répartition des innocentés, ballons blancs et or, clé 2 déménagement, lettre du Voleur)."
+    "update21": "21/12/2026 : données du 18/12 validées (E2 B2 SOUSSOL, E3 B2 CONTROLEUSE, répartition des innocentés, ballons blancs et or, clé 2 déménagement, lettre du Voleur).",
+    "update21b": "21/12/2026 : la minipelle reste en jeu jusqu’à la clé 2 (11 cartes innocentées aux épreuves 1 à 4, clé 2 = minipelle + Colonel RH)."
   },
   "game": {
     "id": "affaire-cadeaux-disparus",
@@ -1205,7 +1206,7 @@
         "uniqueSolutionCount": 1,
         "allCluesNecessary": true
       },
-      "whatsappHint": "Mettez en commun les 12 cartes innocentées, réussissez les fléchettes, lisez l’enveloppe de la minipelle, puis assemblez CO + RS + E.",
+      "whatsappHint": "Mettez en commun les 11 cartes innocentées, réussissez les fléchettes, lisez l’enveloppe de la minipelle, puis assemblez CO + RS + E.",
       "hintAfterMinutes": 10,
       "fieldNotes": "Poste 6 peut accueillir les 3 brigades en même temps (3 enveloppes). Le poste 5 (arc) accueille une brigade à la fois."
     }
@@ -1227,7 +1228,7 @@
       "3": "L’informateur porte un manteau long marron foncé, un chapeau et une canne. Donnez-lui le mot de passe. Entourez les 7 cases, lisez les lettres entourées ligne par ligne, puis tapez le nom de la carte.",
       "4": "Le train de 14h30 : son nom + son numéro de voie = mot-clé. Débloquez l’annonce, remettez-la à l’endroit et écoutez le numéro à 4 chiffres.",
       "5": "Seulement les ballons BLANCS et OR. Chaque papier : un symbole + un chiffre. Suivez la phrase du Voleur : cloche, flocon, renne, sapin.",
-      "6": "Mettez en commun les 12 cartes innocentées, réussissez les fléchettes, lisez l’enveloppe de la minipelle, puis assemblez CO + RS + E."
+      "6": "Mettez en commun les 11 cartes innocentées, réussissez les fléchettes, lisez l’enveloppe de la minipelle, puis assemblez CO + RS + E."
     }
   },
   "mj": {
@@ -1275,10 +1276,6 @@
     "2": {
       "fragment": "RS",
       "byPuzzle": {
-        "1": {
-          "id": "minipelle",
-          "text": "Carte N° 08 · Une minipelle pour transporter les cadeaux : hors de cause. Alibi au dos de vos cartes rouges (épreuve 1)."
-        },
         "2": {
           "id": "sous-sol",
           "text": "Carte N° 15 · Au sous-sol : hors de cause. Désigné par le mot de la Balise Fantôme (épreuve 2)."
@@ -1291,6 +1288,9 @@
           "id": "hotte",
           "text": "Carte N° 10 · Une hotte volée au Père Noël : hors de cause. Le Contrôleur des lutins (épreuve 4)."
         }
+      },
+      "noRewardNote": {
+        "1": "Aucune carte innocentée à cette étape pour votre brigade : passez à la suite, chaque indice comptera pour le final !"
       }
     },
     "3": {

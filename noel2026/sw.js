@@ -1,5 +1,5 @@
 /* Cache local : après une première ouverture, l’enquête reste disponible hors réseau. */
-const CACHE = 'cadeaux-disparus-2026-v5';
+const CACHE = 'cadeaux-disparus-2026-v6';
 
 const ASSETS = [
   './',
