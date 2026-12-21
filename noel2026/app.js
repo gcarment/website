@@ -340,9 +340,9 @@ function poolCard(current, meta) {
     <h2>Étape 6 · Mise en commun des 3 brigades</h2>
     <p>Les 12 pistes sont au carnet. Il reste :</p>
     <ul>
-      <li>2 suspects : Le Colonel RH et La Baronne</li>
-      <li>1 ruse : Un tour de magie</li>
-      <li>1 lieu : Dans un engin mécanique <em>(à roues ou à chenilles ?)</em></li>
+      <li>2 suspects : Colonel RH et La Baronne</li>
+      <li>1 moyen : Un tour de magie</li>
+      <li>1 lieu : Dans un engin mécanique <em>(À roues ou à chenilles ?)</em></li>
     </ul>
     <p>Fragments : <strong>CHERCHEZ</strong> + <strong>SUR LA</strong> + <strong>MINIPELLE</strong>. Le vôtre est <strong>${esc(pack.fragment)}</strong>.</p>
   </section>`;
@@ -354,7 +354,7 @@ function renderFinal(current, meta) {
   if (!current.solved[5] || !current.pooled) {
     return '<p><strong>Étape 6 · Mise en commun.</strong> Elle se joue ensemble, une fois que les 3 brigades ont terminé leurs 5 épreuves : ouvrez l’onglet Mise en commun et mettez vos 12 pistes en commun.</p>';
   }
-  const step1 = `<div class="password-card"><p>1 · Mise en commun faite</p><p>Il reste Le Colonel RH, La Baronne, Un tour de magie et Dans un engin mécanique <em>(à roues ou à chenilles ?)</em>.</p></div>`;
+  const step1 = `<div class="password-card"><p>1 · Mise en commun faite</p><p>Il reste Colonel RH, La Baronne, Un tour de magie et Dans un engin mécanique <em>(À roues ou à chenilles ?)</em>.</p></div>`;
   const step2 = current.cle1
     ? `<div class="password-card"><p>2 · La phrase des trois fragments</p><p class="password-phrase">CHERCHEZ SUR LA MINIPELLE</p><p>Allez sur la minipelle du jardin : la Clé 2 vous y attend.</p></div>`
     : `<form data-corse-form>
@@ -367,7 +367,7 @@ function renderFinal(current, meta) {
       ${ui.codeError[6] ? `<p class="msg-error">${esc(ui.codeError[6])}</p>` : ''}
     </form>`;
   const step3 = !current.cle1 ? '' : current.cle2
-    ? `<div class="password-card"><p>Clé 2 — Fausse piste de la minipelle</p><p>Bien essayé, mais ce n’est pas cet engin mécanique-là ! En revanche, voici un dernier témoignage : le coupable vient tout juste de s’installer dans un nouvel appartement, au milieu de ses cartons de déménagement…</p><p><strong>Colonel RH est innocenté. Il ne reste que La Baronne.</strong></p></div>`
+    ? `<div class="password-card"><p>Clé 2 — Fausse piste de la minipelle</p><p>Bien essayé, ce n’est pas dans la minipelle que sont les cadeaux ! En revanche, voici un dernier témoignage qui innocente Colonel RH : le coupable vient tout juste de s’installer dans un nouvel appartement, au milieu de ses cartons de déménagement…</p><p><strong>Colonel RH est innocenté. Il ne reste que La Baronne.</strong></p></div>`
     : `<button type="button" class="btn btn-gold" data-action="cle2">Nous avons trouvé la Clé 2 sur la minipelle</button>`;
   const step4 = current.cle2 ? renderFinalPick(current) : '';
   return `<p class="where"><strong>Étape 6 · Les trois brigades ensemble.</strong></p>${step1}${step2}${step3}${step4}`;
@@ -381,7 +381,7 @@ function renderFinalPick(current) {
   };
   return `<div class="final-pick">
     <p>3 · Validez les trois cartes finales.</p>
-    ${group('suspect', 'Le coupable')}${group('moyen', 'La ruse')}${group('cachette', 'Le lieu')}
+    ${group('suspect', 'Le coupable')}${group('moyen', 'Le moyen')}${group('cachette', 'Le lieu')}
     <button type="button" class="btn btn-green" data-action="accuse">Valider les 3 cartes</button>
     ${ui.accuseError ? `<p class="msg-error">${esc(ui.accuseError)}</p>` : ''}
   </div>`;
@@ -391,7 +391,7 @@ function renderHome(current, meta) {
   const game = GAME.game;
   const buttons = GAME.teams.map((item) => {
     const pressed = meta && meta.n === item.n;
-    return `<button type="button" class="team-btn" data-action="select-team" data-id="${item.n}" aria-pressed="${pressed ? 'true' : 'false'}">Équipe ${item.n} — ${esc(item.envelopeName)}</button>`;
+    return `<button type="button" class="team-btn" data-action="select-team" data-id="${item.n}" aria-pressed="${pressed ? 'true' : 'false'}">Brigade ${item.n} — ${esc(item.envelopeName)}</button>`;
   }).join('');
   const guide = meta ? `<div class="paper" style="margin-top:1rem">
       <h2>Votre QG</h2>
@@ -412,8 +412,8 @@ function renderHome(current, meta) {
       </div>
       <div class="paper intro">
         <p class="kicker" style="color:var(--laiton-deep)">${esc(game.subtitle)}</p>
-        <p>Pendant que toute la famille était occupée en dehors du salon, tous les cadeaux sous le sapin du salon ont disparu. À la place, une enveloppe scellée lance l’enquête.</p>
-        <p><strong>Qui</strong> les a embarqués, <strong>par quelle ruse</strong>, et <strong>dans quelle cachette</strong> ils attendent.</p>
+        <p>Pendant que toute la famille était occupée en dehors du salon, tous les cadeaux sous le sapin ont disparu. À la place, un paquet au nom d’Arthur lance l’enquête.</p>
+        <p><strong>Qui</strong> a aidé à les prendre, <strong>avec quel moyen</strong>, et <strong>où</strong> ils sont cachés.</p>
         <p class="label">La lettre lue à voix haute</p>
         ${(GAME.story.thiefLetter.paragraphs || []).map((paragraph) => `<p>${esc(paragraph)}</p>`).join('')}
         <p class="fine">QG : ${esc(game.hq.address)}. <a class="map-link" href="${esc(game.hq.mapsUrl)}" target="_blank" rel="noopener">Voir la carte</a></p>
@@ -421,6 +421,7 @@ function renderHome(current, meta) {
     </div>
     <div class="paper team-block" style="margin-top:1rem">
       <h2>Quelle brigade êtes-vous ?</h2>
+      <p class="fine">Comme sur l’enveloppe : choisissez Brigade 1, 2 ou 3.</p>
       <div class="team-row">${buttons}</div>
       ${current ? `<p class="fine">${solvedCount(current)} épreuve${solvedCount(current) > 1 ? 's' : ''} validée${solvedCount(current) > 1 ? 's' : ''} sur 6. Progression gardée sur cet appareil.</p>` : ''}
     </div>
@@ -587,13 +588,13 @@ function renderPuzzle(puzzle, current, meta) {
   let body = '';
   if (open) {
     if (puzzle.id === 6) {
-      body = `<div class="puzzle-body">${renderFinal(current, meta)}</div>`;
+      body = `<div class="puzzle-body">${renderFinal(current, meta)}${current && !current.won ? renderHint(puzzle, current) : ''}</div>`;
     } else if (solved) {
       const reward = meta && GAME.brigadeRewards[String(meta.n)].byPuzzle[String(puzzle.id)];
       let proof = '';
       if (reward && puzzle.id === 1) {
-        proof = '<p class="clue"><b>L’alibi est au dos de vos cartes rouges</b>Relisez la phrase : elle innocente un suspect. Mettez sa carte de côté et barrez-le dans votre carnet.</p>';
-      } else if (reward && (puzzle.id === 3 || puzzle.id === 4)) {
+        proof = '<p class="clue"><b>La phrase est au dos des 6 cartes conservées</b>Relisez-la dans l’ordre : elle innocente une carte, un suspect, un moyen ou un lieu. Mettez-la de côté et barrez-la dans votre carnet. L’appli ne répète pas cette phrase.</p>';
+      } else if (reward && (puzzle.id === 2 || puzzle.id === 3 || puzzle.id === 4)) {
         const element = elementById(reward.id);
         proof = `<p class="clue"><b>Carte N° ${esc(element.card || '')} · ${esc(element.name)}</b>Hors de cause : mettez la carte de côté et barrez-la dans votre carnet.</p>`;
       } else if (!reward && puzzle.id >= 1 && puzzle.id <= 4) {
@@ -602,7 +603,7 @@ function renderPuzzle(puzzle, current, meta) {
         proof = `<p class="clue"><b>Pas de carte à écarter</b>${esc(note)}</p>`;
       }
       const fragment = puzzle.id === 5
-        ? `<aside class="password-card"><p>Votre fragment du code final</p><p class="password-phrase">${esc(GAME.brigadeRewards[String(meta.n)].fragment)}</p><p>Les autres brigades ont le reste. On assemble ça ensemble.</p></aside>`
+        ? `<aside class="password-card"><p>Votre fragment de la phrase secrète</p><p class="password-phrase">${esc(GAME.brigadeRewards[String(meta.n)].fragment)}</p><p>Ce morceau ne veut rien dire seul. Gardez-le pour le Final commun, et restez au jardin.</p></aside>`
         : '';
       const pass = puzzle.unlocks && puzzle.unlocks.witnessPassword
         ? `<aside class="password-card"><p>Mot de passe de l’informateur (épreuve 3)</p><p class="password-phrase">« ${esc(puzzle.unlocks.witnessPassword)} »</p><p>À lui murmurer quand vous le croiserez sur la boucle.</p></aside>`
@@ -623,7 +624,7 @@ function renderPuzzle(puzzle, current, meta) {
         <form data-code-form="${puzzle.id}">
           <label class="sr-only" for="code-${puzzle.id}">Code du dossier ${puzzle.id}</label>
           <div class="code-row">
-            <input id="code-${puzzle.id}" name="reponse" data-code-input="${puzzle.id}" value="${esc(draft)}" placeholder="${puzzle.id === 2 ? 'Le mot trouvé' : puzzle.id === 3 ? 'Le nom de la carte' : 'Le code'}" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" inputmode="${numeric ? 'numeric' : 'text'}" enterkeyhint="go">
+            <input id="code-${puzzle.id}" name="reponse" data-code-input="${puzzle.id}" value="${esc(draft)}" placeholder="${puzzle.id === 2 || puzzle.id === 3 ? 'Le mot trouvé' : 'Le code'}" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" inputmode="${numeric ? 'numeric' : 'text'}" enterkeyhint="go">
             <button class="btn btn-green" type="submit">Ouvrir</button>
           </div>
         </form>
@@ -676,7 +677,7 @@ function renderCarnet(current) {
   const won = !!(current && current.won);
   const left = tally(map);
   const ready = allSolved(current) && left.suspect === 1 && left.moyen === 1 && left.cachette === 1;
-  const heads = [['suspect', 'Les suspects'], ['moyen', 'Les ruses'], ['cachette', 'Les cachettes']];
+  const heads = [['suspect', 'Les suspects'], ['moyen', 'Les moyens'], ['cachette', 'Les lieux']];
   const sections = heads.map(([type, title]) => {
     const rows = GAME.elements.filter((element) => element.type === type).map((element) => {
       const status = statusOf(element, map, won);
@@ -721,8 +722,8 @@ function renderCarnet(current) {
     ${readyBanner(current)}
     <div class="counters" data-remaining data-suspects="${left.suspect}" data-moyens="${left.moyen}" data-cachettes="${left.cachette}">
       <div class="counter"><b>${left.suspect}</b><span>${word(left.suspect, 'suspect', 'suspects')}</span></div>
-      <div class="counter"><b>${left.moyen}</b><span>${word(left.moyen, 'ruse', 'ruses')}</span></div>
-      <div class="counter"><b>${left.cachette}</b><span>${word(left.cachette, 'cachette', 'cachettes')}</span></div>
+      <div class="counter"><b>${left.moyen}</b><span>${word(left.moyen, 'moyen', 'moyens')}</span></div>
+      <div class="counter"><b>${left.cachette}</b><span>${word(left.cachette, 'lieu', 'lieux')}</span></div>
     </div>
     <div class="sheet${ready ? ' is-ready' : ''}">${sections}</div>
     ${notes}
@@ -760,8 +761,8 @@ function renderVictory() {
       <h2>Le coffre de la voiture de Mina</h2>
       <ol class="trio">
         <li><span>Suspect</span>${esc(GAME.solution.suspectName)}</li>
-        <li><span>Ruse</span>${esc(GAME.solution.moyenName)}</li>
-        <li><span>Cachette</span>le coffre de la voiture de Mina</li>
+        <li><span>Moyen</span>${esc(GAME.solution.moyenName)}</li>
+        <li><span>Lieu</span>le coffre de la voiture de Mina</li>
       </ol>
       <div class="story"><p>${esc(GAME.accusation.revealText)}</p><p>${esc(GAME.accusation.then)}</p></div>
       <div class="baronne-video"><p class="kicker" style="color:var(--laiton-deep)">Message vidéo de la Baronne</p><video controls playsinline preload="metadata" src="./video-baronne.mp4" style="width:100%;max-width:420px;border-radius:12px;display:block;margin:1rem auto;"></video></div>
@@ -809,7 +810,7 @@ function renderQG() {
     const where = spot.lat ? `${esc(spot.label)} — ${spot.lat}, ${spot.lon}` : esc(spot.label);
     return `<p><strong>Poste ${key.slice(-1)}.</strong> ${where}<br><span class="fine">${esc(spot.tag || spot.description || '')}</span></p>`;
   }).join('');
-  const routes = GAME.teams.map((item) => `<p>Équipe ${item.n} — ${esc(item.envelopeName)} · ${esc(item.qg)} · ${item.outdoorOrder.join(' → ')} puis ${item.then.join(' → ')}</p>`).join('');
+  const routes = GAME.teams.map((item) => `<p>Brigade ${item.n} — ${esc(item.envelopeName)} · ${esc(item.qg)} · ${item.outdoorOrder.join(' → ')} puis ${item.then.join(' → ')}</p>`).join('');
   return `<section class="view" data-screen="qg">
     <p class="warn">Écran du maître du jeu. Ne pas montrer aux brigades avant 16h40.</p>
     ${ui.resetDone ? '<div class="banner"><p>Partie réinitialisée sur cet appareil.</p></div>' : ''}
@@ -912,7 +913,7 @@ function renderView() {
 function paintChrome(current) {
   const meta = teamMeta();
   const pill = document.querySelector('.team-pill');
-  if (pill) pill.textContent = meta ? `Équipe ${meta.n}` : 'Sans brigade';
+  if (pill) pill.textContent = meta ? `Brigade ${meta.n}` : 'Sans brigade';
   const sprockets = document.querySelector('.sprockets');
   if (sprockets && GAME) {
     sprockets.innerHTML = GAME.puzzles.map((puzzle) => `<i class="${current && current.solved[puzzle.id] ? 'on' : ''}"></i>`).join('');
@@ -1232,7 +1233,7 @@ function accuse() {
   if (!current) { requireTeam(); return; }
   const pick = current.pick;
   if (!pick.suspect || !pick.moyen || !pick.cachette) {
-    ui.accuseError = 'Il manque un choix : un coupable, une ruse et un lieu.';
+    ui.accuseError = 'Il manque un choix : un coupable, un moyen et un lieu.';
     render();
     return;
   }
