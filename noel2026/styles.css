@@ -900,8 +900,13 @@ legend {
   text-align: center;
   color: #f0e2c8;
   font-size: .85rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .1rem .15rem;
 }
-.colophon p { margin: 0; }
+.colophon p { margin: 0; width: 100%; }
 .qg-link {
   background: none;
   border: 0;
@@ -910,6 +915,20 @@ legend {
   text-underline-offset: 3px;
   font-size: .78rem;
   padding: .7rem;
+}
+.reset-hidden {
+  background: none;
+  border: 0;
+  color: #f0e2c8;
+  font-size: .72rem;
+  line-height: 1;
+  padding: .35rem .4rem;
+  opacity: .28;
+  vertical-align: middle;
+}
+.reset-hidden:hover,
+.reset-hidden:focus-visible {
+  opacity: .85;
 }
 
 :focus-visible {
